@@ -1187,8 +1187,9 @@ function renderPracticeAccount(){
         }
         const {user}=await sdk.signInWithEmailAndPassword(auth,email,password);
         if(!user.emailVerified){
+          try{await sdk.sendEmailVerification(user)}catch(error){if(error.code!=='auth/too-many-requests')throw error}
           await sdk.signOut(auth);
-          message.textContent='Verify your email before signing in.';
+          message.textContent='Verify your email before signing in. A verification email was requested; check your inbox and spam folder.';
           return;
         }
         await renderPracticeHistory();
@@ -1203,6 +1204,9 @@ function renderPracticeAccount(){
       }finally{controls.forEach(control=>control.disabled=false)}
     };
     practiceAccountBox.append(heading,form);
+    const recoveryNote=document.createElement('p');
+    recoveryNote.textContent='Existing practice accounts: use your original email. If you never set a Firebase password, create a sign-in with that same email and verify it; the existing database account will be linked after verification. If you already registered, reset your password. Do not use a different email.';
+    practiceAccountBox.append(recoveryNote);
     button('Reset password',async()=>{
       const field=form.elements.email;
       if(!field.reportValidity())return;
@@ -1212,6 +1216,31 @@ function renderPracticeAccount(){
       message.textContent='If an account exists for that email, check your inbox for reset instructions.';
     });
   }
+  // Explicit local recovery is read-only and never mixes browser tickets with an authenticated account.
+  button('Recover history from this browser',()=>{
+    const raw=localStorage.getItem(practiceKey);
+    if(raw===null){message.textContent='No original history was found in this browser. Try the browser and profile where you placed your bets.';return}
+    const old=readBrowserTickets();
+    const panel=document.createElement('section');
+    panel.setAttribute('aria-label','Local practice history recovery');
+    const title=document.createElement('h3');title.textContent='Original browser history (read-only)';
+    const active=old.filter(t=>!t.canceledAt);
+    const wins=active.filter(t=>t.result==='win'), losses=active.filter(t=>t.result==='loss');
+    const net=wins.reduce((n,t)=>n+t.units,0)-losses.reduce((n,t)=>n+t.units,0);
+    const pending=active.filter(t=>!['win','loss','push'].includes(t.result)).reduce((n,t)=>n+t.units,0);
+    const summary=document.createElement('p');
+    summary.textContent=old.length+' original tickets · '+wins.length+'W / '+losses.length+'L · Historical net '+usd(net)+' · Estimated available '+usd(10000+net-pending)+' (browser records only; not verified or combined with account balance).';
+    const download=document.createElement('button');download.type='button';download.textContent='Export original history (JSON)';
+    download.onclick=()=>{const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='sportsiq-original-practice-history.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+    const daily=document.createElement('ul');const days=new Map();
+    for(const t of active){if(!['win','loss','push'].includes(t.result))continue;const d=calendarGameDay(t)||'Date unavailable';days.set(d,(days.get(d)||0)+(t.result==='win'?t.units:t.result==='loss'?-t.units:0))}
+    for(const [d,n] of [...days].sort((a,b)=>b[0].localeCompare(a[0]))){const li=document.createElement('li');li.textContent=d+' · Net '+usd(n);daily.append(li)}
+    const records=document.createElement('ul');
+    for(const t of old){const li=document.createElement('li');li.textContent=[t.date||t.placedAt||'',t.sport||'',t.matchup,t.pick,usd(t.units),t.canceledAt?'Canceled':t.result||'Pending'].join(' · ');records.append(li)}
+    panel.append(title,summary,download,daily,records);
+    practiceAccountBox.querySelector('[aria-label="Local practice history recovery"]')?.remove();
+    practiceAccountBox.append(panel);
+  });
   practiceAccountBox.append(message);
 }
 function updateCountdown(){
@@ -1479,7 +1508,7 @@ async function renderPracticeHistory(){
     }
     if(!bets.length)practiceEntries.textContent='No practice bets placed. Choose a future game to play.';
   }catch{
-    if(request===practiceRender){if(practiceCalendar.open)document.getElementById('calendarDay').textContent='Practice history is unavailable.';practiceEntries.textContent='Practice accounts are temporarily unavailable.';totals.textContent='No practice totals available.'}
+    if(request===practiceRender){practiceAccount=null;renderPracticeAccount();if(practiceCalendar.open)document.getElementById('calendarDay').textContent='Practice history is unavailable.';practiceEntries.textContent='Practice accounts are temporarily unavailable.';totals.textContent='No practice totals available.'}
   }
 }
 function renderPracticeTicket(bet){
