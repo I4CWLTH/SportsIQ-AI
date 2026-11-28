@@ -1421,6 +1421,9 @@ for(const [id,offset] of [['calendarPrevious',-1],['calendarNext',1]]){
 function isSettledPracticeBet(bet){
   return ['win','loss','push'].includes(bet.result);
 }
+function isOpenPracticeBet(bet,now=Date.now()){
+  return !bet.imported&&!bet.canceledAt&&!isSettledPracticeBet(bet)&&Number.isFinite(Date.parse(bet.kickoff))&&Date.parse(bet.kickoff)>now;
+}
 function practicePlacedDay(bet){
   const placed=new Date(bet.placedAt);
   return bet.placedAt&&Number.isFinite(+placed)?calendarDate.format(placed):calendarGameDay(bet);
@@ -1474,7 +1477,7 @@ async function renderPracticeHistory(){
       section.append(heading,list);practiceEntries.append(section);
       const settledDays=new Map();
       for(const bet of groups.get(sport)){
-        if(!isSettledPracticeBet(bet)){
+        if(isOpenPracticeBet(bet)){
           list.append(renderPracticeTicket(bet));
           continue;
         }
@@ -1494,10 +1497,11 @@ async function renderPracticeHistory(){
         const losses=tickets.filter(bet=>bet.result==='loss').length;
         const profit=tickets.reduce((total,bet)=>total+(bet.result==='win'?bet.units:bet.result==='loss'?-bet.units:0),0);
         const dateLabel=day?new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(day+'T00:00:00Z')):'Date unavailable';
-        summary.textContent=dateLabel+' · '+wins+'W / '+losses+'L';
+        const unresolved=tickets.filter(bet=>!isSettledPracticeBet(bet)).length;
+        summary.textContent=dateLabel+' · '+wins+'W / '+losses+'L'+(unresolved?' · '+unresolved+' awaiting verification':'');
         const net=document.createElement('span');
         net.className='practice-day-net '+(profit>0?'win':profit<0?'loss':'');
-        net.textContent='Net '+calendarSigned(profit);
+        net.textContent=unresolved?'Verified net '+calendarSigned(profit):'Net '+calendarSigned(profit);
         summary.append(net);
         const history=document.createElement('ul');
         history.className='practice-ledger';
@@ -1517,7 +1521,7 @@ function renderPracticeTicket(bet){
   const team=document.createElement('strong');team.textContent='🎟️ '+bet.pick+' to win';
   const amount=document.createElement('span');amount.className='practice-money';amount.textContent=usd(bet.units);
   const amountGroup=document.createElement('div');amountGroup.className='ticket-amount';amountGroup.append(amount);
-  if(!bet.imported&&!isSettledPracticeBet(bet)&&bet.kickoff&&Date.parse(bet.kickoff)>Date.now()){
+  if(isOpenPracticeBet(bet)){
     const cancel=document.createElement('button');
     cancel.type='button';cancel.textContent='Cancel Bet';amountGroup.append(cancel);
     cancel.onclick=async()=>{
@@ -1532,7 +1536,7 @@ function renderPracticeTicket(bet){
   const game=document.createElement('small');game.textContent=bet.matchup;row.append(game);
   const result=document.createElement('div');
   result.className='practice-result '+(bet.result==='win'?'win':bet.result==='loss'?'loss':'pending');
-  result.textContent=bet.result==='win'?'🏆 WON · +'+usd(bet.units):bet.result==='loss'?'✖ LOST · -'+usd(bet.units):bet.result==='push'?'↔ PUSH · '+usd(0):bet.gameId?'⏳ Pending final score':'⏳ Legacy bet · result unavailable';
+  result.textContent=bet.result==='win'?'🏆 WON · +'+usd(bet.units):bet.result==='loss'?'✖ LOST · -'+usd(bet.units):bet.result==='push'?'↔ PUSH · '+usd(0):isOpenPracticeBet(bet)?'⏳ Pending final score':'⏳ Historical result awaiting verification';
   row.append(result);
   if(bet.imported){const legacy=document.createElement('small');legacy.textContent='Imported browser history · excluded from verified balance and totals';row.append(legacy)}
   if(bet.finalScore){const score=document.createElement('small');score.textContent='Final score: '+bet.finalScore+' (away – home)';row.append(score)}
