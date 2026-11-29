@@ -1,4 +1,4 @@
-import {practiceAccounts} from './practice-accounts.js';
+import {practiceAccounts, startNbaPracticeAutoPicks} from './practice-accounts.js';
 import http from 'node:http';
 import {readFileSync} from 'node:fs';
 const sports=['Basketball','Football','Baseball','Soccer','Hockey','Cricket'];
@@ -284,3 +284,12 @@ if(basketballPlayers?.[2]==='roster'){
       score:state==='post'?away.score+' – '+home.score:''});
   }catch{return send(502,{error:'ESPN matchup status unavailable'})}
 }if(u.pathname==='/api/games'){try{const sport=u.searchParams.get('sport')||'Basketball';const date=u.searchParams.get('date')||new Date().toISOString().slice(0,10);const level=u.searchParams.get('level')||'pro';if(!['pro','college'].includes(level))return send(400,{error:'Invalid competition level'});return send(200,await games(sport,date,level))}catch(e){return send(502,{error:'Unable to retrieve verified data: '+e.message})}}res.writeHead(200,{'content-type':'text/html; charset=utf-8'});res.end(html)}).listen(process.env.PORT||10000,'0.0.0.0');
+
+startNbaPracticeAutoPicks(games, async () => {
+  const response = await fetch(
+    'https://raw.githubusercontent.com/I4CWLTH/SportsIQ-AI/main/predictions.json',
+    {signal: AbortSignal.timeout(10000)}
+  );
+  if (!response.ok) throw new Error('Saved predictions are unavailable');
+  return response.json();
+});

@@ -62,6 +62,58 @@ async function grade(rows,loadGames,account){
     [account,bet.ticketId,JSON.stringify({result,finalScore:game.score})]);
   }));
 }
+export function startNbaPracticeAutoPicks(loadGames, loadPicks) {
+  const accountId = process.env.NBA_PRACTICE_AUTO_ACCOUNT_ID;
+  if (!ready || !/^[0-9a-f-]{36}$/i.test(accountId || '')) return;
+
+  let running = false;
+  async function run() {
+    if (running) return;
+    running = true;
+    try {
+      await initialize();
+      const date = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Detroit', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(new Date());
+      const [slate, picks] = await Promise.all([loadGames('Basketball', date, 'pro'), loadPicks()]);
+      await grade(await tickets(pool, accountId), loadGames, accountId);
+      await transaction(async db => {
+        const account = await db.query(
+          'SELECT id FROM practice_accounts WHERE id=$1 AND firebase_uid IS NOT NULL FOR UPDATE',
+          [accountId]
+        );
+        if (!account.rowCount) return;
+        const rows = await tickets(db, accountId);
+        let funds = balance(rows);
+        for (const game of slate.games) {
+          const gameId = String(game.id);
+          const pick = picks['Basketball/pro/' + gameId];
+          if (!pick || !['home', 'away'].includes(pick.side) || game.state !== 'pre' ||
+              !(Date.parse(game.date) > Date.now()) || pick.team !== game[pick.side].name ||
+              !(Date.parse(pick.recorded) < Date.parse(game.date))) continue;
+          if (rows.some(row => row.gameId === gameId && row.sport === 'Basketball' &&
+              row.level === 'pro' && (row.source === 'nba-auto-pick' || !row.canceledAt))) continue;
+          const units = 500;
+          if (funds < units) break;
+          const ticketId = randomUUID();
+          const data = {ticketId, gameId, sport: 'Basketball', level: 'pro', date,
+            side: pick.side, units, pick: pick.team, matchup: game.away.name + ' vs ' + game.home.name,
+            kickoff: game.date, placedAt: new Date().toISOString(), source: 'nba-auto-pick'};
+          await db.query('INSERT INTO practice_tickets VALUES($1,$2,$3)', [accountId, ticketId, data]);
+          funds -= units;
+        }
+      });
+    } catch (error) {
+      console.error('NBA practice auto-picks failed:', error.name, error.code || '');
+    } finally {
+      running = false;
+    }
+  }
+
+  void run();
+  setInterval(run, 5 * 60 * 1000).unref();
+}
+
 export async function practiceAccounts(req,res,url,send,loadGames){
   if(!url.pathname.startsWith('/api/practice/'))return false;
   if(!ready){send(503,{error:'Practice accounts are being set up.'});return true}
