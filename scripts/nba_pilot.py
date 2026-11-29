@@ -1,5 +1,7 @@
 """Capture pregame NBA features and score a shadow model in chronological order."""
 import datetime as dt
+from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 import json
 import math
 from pathlib import Path
@@ -104,26 +106,64 @@ def team_history(team_id, completed, now):
     return margin/20, min(elapsed, 5)/5
 
 
+def player_name(value):
+    return ''.join(char for char in value.casefold() if char.isalnum())
+
+
+@lru_cache(maxsize=30)
+def roster(team_id):
+    return fetch('nba/roster', team=team_id)['players']
+
+
+@lru_cache(maxsize=512)
+def player_points(player_id):
+    stats = fetch('nba/player-stats', player=player_id)['stats']
+    values = {stat['label']: stat['value'] for stat in stats}
+    if 'GP' not in values or 'PTS' not in values or float(values['GP']) <= 0:
+        return None
+    points = float(values['PTS'])
+    return points if math.isfinite(points) and 0 <= points <= 100 else None
+
+
 def unavailable_output(team, report):
     if not report or not report.get('available'):
         return None
     out = [player for player in report.get('players', []) if player.get('out')]
-    return sum(float(leader['value']) for leader in team.get('leaders', [])
-               if leader['category'].lower() == 'points per game'
-               and any(leader['name'].casefold() == player['name'].casefold() for player in out))/30
+    if not out:
+        return 0.
+    try:
+        players = roster(str(team['id']))
+        names = {player_name(p['name']): p['id'] for p in players if p.get('id')}
+        ids = set(names.values())
+        absent_ids = set()
+        for player in out:
+            player_id = player.get('athleteId')
+            if player_id:
+                if player_id in ids:
+                    absent_ids.add(player_id)
+            elif (match := names.get(player_name(player['name']))):
+                absent_ids.add(match)
+        if not absent_ids:
+            return None
+        points = [player_points(player_id) for player_id in sorted(absent_ids)]
+    except (OSError, KeyError, TypeError, ValueError):
+        return None
+    return sum(points)/30 if all(value is not None for value in points) else None
 
 
-def snapshot(game, reports, completed, odds, now):
+def snapshot(game, reports, completed, odds, now, pool):
     away, home = game['away'], game['home']
     away_form, away_rest = team_history(str(away['id']), completed, now)
     home_form, home_rest = team_history(str(home['id']), completed, now)
     away_line, home_line = moneyline(odds.get('away')), moneyline(odds.get('home'))
     market = home_line/(home_line + away_line)-.5 if away_line and home_line else None
+    availability = list(pool.map(
+        lambda team: unavailable_output(team, reports.get(str(team['id']))), (away, home)
+    ))
     features = dict(
         strength=difference(record_rate(home['record']), record_rate(away['record'])),
         form=difference(home_form, away_form),
-        availability=difference(unavailable_output(away, reports.get(str(away['id']))),
-                                unavailable_output(home, reports.get(str(home['id'])))),
+        availability=difference(*availability),
         home_court=None if game.get('neutralSite') is None else float(not game['neutralSite']),
         rest=difference(home_rest, away_rest), market=market,
     )
@@ -132,7 +172,7 @@ def snapshot(game, reports, completed, odds, now):
                 injury_reports=[reports.get(str(team['id'])) for team in (away,home)])
 
 
-def main():
+def capture(pool):
     data = json.loads(ARCHIVE.read_text()) if ARCHIVE.exists() else {'version': 1, 'games': {}, 'completed': {}}
     games, completed = data['games'], data['completed']
     quotes = json.loads(Path('lines.json').read_text()) if Path('lines.json').exists() else {}
@@ -177,7 +217,9 @@ def main():
                 valid = [q for q in quotes.get('basketball/nba/'+key, [])
                          if instant(q['at']) <= observed and moneyline(q.get('away')) and moneyline(q.get('home'))]
                 odds = max(valid, key=lambda q: q['at'], default={})
-                row = snapshot(game, injuries, completed, odds, observed)
+                row = snapshot(game, injuries, completed, odds, observed, pool)
+                if dt.datetime.now(dt.timezone.utc) >= tip:
+                    continue
                 entry = games.setdefault(key, {'slate': day.isoformat(), 'tip': game['date']})
                 entry.pop('closed', None)
                 entry['tip'] = game['date']
@@ -202,4 +244,5 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        capture(pool)
