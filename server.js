@@ -203,6 +203,15 @@ if(arenaPhotos.has(u.pathname)){
 }
 const send=(code,obj)=>{res.writeHead(code,{'content-type':'application/json; charset=utf-8','cache-control':'no-store'});res.end(JSON.stringify(obj))};
 if(await practiceAccounts(req,res,u,send,games))return;
+if(u.pathname==='/api/nba/rim-size-pilot'){
+  const id=u.searchParams.get('id')||'';
+  if(!/^\d{1,12}$/.test(id))return send(400,{error:'Invalid game ID'});
+  try{
+    const archive=JSON.parse(readFileSync(new URL('./nba-pilot.json',import.meta.url),'utf8'));
+    const row=archive.games?.[id]?.rim_size;
+    return send(200,{matchup:row?.matchup??null,evaluation:archive.rim_size_evaluation??{games:0,target:100}});
+  }catch{return send(503,{error:'Pilot data unavailable'})}
+}
 const basketballPlayers=u.pathname.match(/^\/api\/(nba|mens-college-basketball)\/(roster|player-stats)$/);
 if(basketballPlayers?.[2]==='player-stats'){
   const id=u.searchParams.get('player')||'';
@@ -230,6 +239,7 @@ if(basketballPlayers?.[2]==='roster'){
         id:String(player.id||''),
         name:player.displayName||player.fullName,
         position:player.position?.abbreviation||'',
+        heightInches:Number.isFinite(player.height)?player.height:null,
         jersey:player.jersey||'',
         headshot:player.headshot?.href||'',
       }));

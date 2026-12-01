@@ -12,6 +12,7 @@ from predictions import fetch, instant
 ARCHIVE = Path('nba-pilot.json')
 FEATURES = ('strength', 'form', 'availability', 'home_court', 'rest')
 MIN_TRAIN = 100
+RIM_SIZE_TARGET = 100
 
 
 def estimate(weights, features):
@@ -123,6 +124,76 @@ def player_points(player_id):
         return None
     points = float(values['PTS'])
     return points if math.isfinite(points) and 0 <= points <= 100 else None
+
+
+@lru_cache(maxsize=512)
+def player_minutes(player_id):
+    stats = fetch('nba/player-stats', player=player_id)['stats']
+    values = {stat['label']: stat['value'] for stat in stats}
+    if float(values.get('GP', 0)) <= 0:
+        return None
+    minutes = float(values['MIN'])
+    return minutes if math.isfinite(minutes) and 0 < minutes <= 48 else None
+
+
+def interior_height(team, report):
+    if not report or not report.get('available'):
+        return None
+    out = [player for player in report.get('players', []) if player.get('out')]
+    absent_ids = {str(player.get('athleteId') or '') for player in out}
+    absent_names = {player_name(player['name']) for player in out}
+    weighted_height = total_minutes = center_minutes = 0.
+    try:
+        for player in roster(str(team['id'])):
+            position = player.get('position', '').upper()
+            if position not in {'C', 'C-F', 'F-C', 'PF', 'F'}:
+                continue
+            if not player.get('id') or player['id'] in absent_ids or player_name(player['name']) in absent_names:
+                continue
+            height = player.get('heightInches')
+            minutes = player_minutes(player['id'])
+            if not minutes or not isinstance(height, (int, float)) or not 65 <= height <= 95:
+                continue
+            weighted_height += height * minutes
+            total_minutes += minutes
+            if 'C' in position:
+                center_minutes += minutes
+    except (OSError, KeyError, TypeError, ValueError):
+        return None
+    if total_minutes < 48 or center_minutes < 12:
+        return None
+    return round(weighted_height / total_minutes, 2)
+
+
+def rim_size_snapshot(away, home, injuries, baseline, pool):
+    if baseline is None:
+        return None
+    away_height, home_height = pool.map(
+        lambda team: interior_height(team, injuries.get(str(team['id']))), (away, home)
+    )
+    if away_height is None or home_height is None:
+        return None
+    # Freeze a modest hypothesis before evaluating: 1 point per inch, capped at 3.
+    adjustment = max(-.03, min(.03, (home_height - away_height) * .01))
+    return dict(matchup=dict(away=away_height, home=home_height), baseline=baseline,
+                with_size=max(0., min(1., baseline + adjustment)))
+
+
+def rim_size_report(games):
+    samples = sorted(
+        (game for game in games.values()
+         if game.get('result') is not None and game.get('rim_size')),
+        key=lambda game: game['rim_size']['at'],
+    )[:RIM_SIZE_TARGET]
+    result = dict(games=len(samples), target=RIM_SIZE_TARGET)
+    if samples:
+        for key in ('baseline', 'with_size'):
+            values = [(game['rim_size'][key], game['result']) for game in samples]
+            result[key] = dict(
+                accuracy=round(sum((p >= .5) == target for p, target in values) / len(values), 4),
+                brier=round(sum((p - target) ** 2 for p, target in values) / len(values), 4),
+            )
+    return result
 
 
 def unavailable_output(team, report):
@@ -237,8 +308,15 @@ def capture(pool):
                         row['shadow_with_market'] = estimate(fit(rows_with_odds, fields), vector(row, fields))
                 entry.setdefault('initial', row)
                 entry['latest'] = row
+                if 'rim_size' not in entry:
+                    rim = rim_size_snapshot(away=game['away'], home=game['home'],
+                                            injuries=injuries, baseline=row['baseline'], pool=pool)
+                    captured = dt.datetime.now(dt.timezone.utc)
+                    if rim and captured < tip:
+                        entry['rim_size'] = dict(rim, at=captured.isoformat())
     data['evaluation'] = {phase: report(games, phase) for phase in ('initial', 'latest')}
     data['min_training_games'] = MIN_TRAIN
+    data['rim_size_evaluation'] = rim_size_report(games)
     ARCHIVE.write_text(json.dumps(data, sort_keys=True, separators=(',', ':'))+'\n')
     print('NBA pilot:', len(games), 'captured games;', data['evaluation'])
 
