@@ -195,6 +195,21 @@ async function matchupHistory(kind, league, game) {
     schedules.some(schedule => schedule.status === 'rejected'), source: 'ESPN team schedules'};
 }
 
+let rimArchiveCache;
+async function rimPilotArchive(){
+  if(rimArchiveCache && Date.now()-rimArchiveCache.time<120000)return rimArchiveCache.data;
+  try{
+    const response=await fetch('https://raw.githubusercontent.com/I4CWLTH/SportsIQ-AI/main/nba-pilot.json',
+      {signal:AbortSignal.timeout(6000)});
+    if(!response.ok)throw Error('Pilot archive unavailable');
+    rimArchiveCache={time:Date.now(),data:await response.json()};
+  }catch{
+    rimArchiveCache={time:Date.now(),data:rimArchiveCache?.data??
+      JSON.parse(readFileSync(new URL('./nba-pilot.json',import.meta.url),'utf8'))};
+  }
+  return rimArchiveCache.data;
+}
+
 async function externalConsensus(sport,id,home,away){const providers=[{name:'ESPN matchup predictor',url:sport==='Football'?'https://www.espn.com/nfl/game/_/gameId/'+id:'https://www.espn.com/',pick:null,probability:null,verified:false},{name:'Dimers',url:'https://www.dimers.com/',pick:null,probability:null,verified:false},{name:'Machine Learning Ball',url:'https://machinelearningball.com/',pick:null,probability:null,verified:false},{name:'SlipTrack',url:'https://sliptrack.bet/',pick:null,probability:null,verified:false}];if(sport==='Football'&&/^\d{7,12}$/.test(id)){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),7000);try{const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event='+id,{signal:ctrl.signal});if(r.ok){const data=await r.json(),v=Number(data.predictor?.homeTeam?.gameProjection);if(Number.isFinite(v)&&v>=0&&v<=100&&data.predictor?.homeTeam?.gameProjection!=null){providers[0].pick=v>=50?home:away;providers[0].probability=Math.round(Math.max(v,100-v)*10)/10;providers[0].verified=true;providers[0].checkedAt=new Date().toISOString()}}}catch{}finally{clearTimeout(timer)}}return {providers,checkedAt:new Date().toISOString(),note:'Only explicitly returned pregame predictions count; other providers require permitted data access.'}}
 http.createServer(async(req,res)=>{const u=new URL(req.url,'http://localhost');
 if(arenaPhotos.has(u.pathname)){
@@ -207,7 +222,7 @@ if(u.pathname==='/api/nba/rim-size-pilot'){
   const id=u.searchParams.get('id')||'';
   if(!/^\d{1,12}$/.test(id))return send(400,{error:'Invalid game ID'});
   try{
-    const archive=JSON.parse(readFileSync(new URL('./nba-pilot.json',import.meta.url),'utf8'));
+    const archive=await rimPilotArchive();
     const row=archive.games?.[id]?.rim_size;
     return send(200,{matchup:row?.matchup??null,evaluation:archive.rim_size_evaluation??{games:0,target:100}});
   }catch{return send(503,{error:'Pilot data unavailable'})}
