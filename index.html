@@ -386,7 +386,7 @@ function refreshSignalMap(){
     detail: row.children[2].textContent
   }));
   const pilotCount = signalInputs.filter(input => input.value === 'Pilot').length;
-  const used = signalInputs.filter(input => Number.parseFloat(input.value) > 0).length;
+  const used = signalInputs.filter(input => Number.parseFloat(input.value) > 0 || ['High','Medium','Low'].includes(input.value)).length;
   signalStatus.textContent = signalInputs.length
     ? used + ' used in this pick · ' + pilotCount + ' in pilot'
     : document.getElementById('factorStatus').textContent;
@@ -397,7 +397,7 @@ function refreshSignalMap(){
     title.textContent = name;
     const source = document.createElement('small');
     source.className = 'signal-source';
-    const status = value === 'Pilot' ? 'Pilot' : value === '0%' ? 'No contribution' : value + ' of pick edge';
+    const status = value === 'Pilot' ? 'Pilot' : value === '0%' ? 'No contribution' : ['High','Medium','Low'].includes(value) ? value+' weight' : value === 'Not qualified' || value === 'Awaiting data' || value === 'Unavailable' ? value : value + ' of pick edge';
     source.textContent = status + ' · ' + (signalSources[name] || 'Matchup evidence');
     const explanation = document.createElement('small');
     explanation.textContent = detail;
@@ -530,6 +530,15 @@ function showPredictionFactors(game){
       ['shooting_efficiency','Shooting Efficiency Advantage',' percentage points']
     ].map(([key,name,unit])=>({key,unit,detail:addPredictionFactor(rows,name,'Pilot','Loading NBA pilot snapshot…')}));
     showTeamQualityPilot(game,metrics);
+    const names={'Key players out':'availability','Recent form and rest':'form_rest','Pregame moneyline':'market','Matchup Advantage':'matchup_advantage','Rim Size Advantage':'rim_size','Net Rating Advantage':'net_rating','Strength of Schedule':'schedule_strength','Shooting Efficiency Advantage':'shooting_efficiency'};
+    for(const row of rows.children){
+      const signal=game.adaptive?.signals?.[names[row.children[0].textContent]];
+      if(!signal)continue;
+      row.children[1].textContent=signal.weight&&!signal.used?'Unavailable':signal.tier;
+      row.children[2].title=signal.games+' verified games · checkpoint '+signal.checkpoint+' · Brier gain '+(signal.brier_gain??'pending');
+    }
+    if(game.adaptive)status.textContent='Record and home court are the baseline; qualified signals add bounded adjustments. High / Medium / Low = 3× / 2× / 1×. Pilot and unavailable signals do not affect the live pick.';
+
   }
 }
 async function showTeamQualityPilot(game, cards){
