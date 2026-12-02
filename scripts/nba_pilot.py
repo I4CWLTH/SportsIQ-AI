@@ -243,6 +243,122 @@ def snapshot(game, reports, completed, odds, now, pool):
                 injury_reports=[reports.get(str(team['id'])) for team in (away,home)])
 
 
+# Independent, frozen pregame efficiency pilots. Missing inputs never become zero.
+QUALITY_FIELDS = ('net_rating', 'schedule_strength', 'shooting_efficiency')
+
+@lru_cache(maxsize=512)
+def espn_json(path):
+    import urllib.request
+    with urllib.request.urlopen('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/' + path, timeout=12) as response:
+        return json.load(response)
+
+@lru_cache(maxsize=64)
+def season_schedule(team, season):
+    return espn_json(f'teams/{team}/schedule?season={season}')['events']
+
+def prior_games(team, season, cutoff):
+    rows = []
+    for event in season_schedule(team, season):
+        comp = event['competitions'][0]
+        if not comp['status']['type'].get('completed') or instant(comp.get('date', event['date'])) >= cutoff:
+            continue
+        sides = comp['competitors']
+        if len(sides) != 2:
+            continue
+        ids = [str(s['team']['id']) for s in sides]
+        if team not in ids:
+            continue
+        scores = [float(s['score']['value'] if isinstance(s['score'], dict) else s['score']) for s in sides]
+        i = ids.index(team)
+        rows.append((instant(comp.get('date', event['date'])), str(event['id']), ids[1-i], scores[i] > scores[1-i]))
+    return sorted(rows, reverse=True)
+
+@lru_cache(maxsize=512)
+def box_totals(event):
+    data = espn_json('summary?event=' + event)
+    result = {}
+    for team in data['boxscore']['teams']:
+        stats = {s['name']: s['displayValue'] for s in team['statistics']}
+        def pair(key):
+            a, b = stats[key].split('-')
+            return float(a), float(b)
+        fgm, fga = pair('fieldGoalsMade-fieldGoalsAttempted')
+        threes, _ = pair('threePointFieldGoalsMade-threePointFieldGoalsAttempted')
+        ftm, fta = pair('freeThrowsMade-freeThrowsAttempted')
+        orb = float(stats['offensiveRebounds'])
+        tov = float(stats['totalTurnovers'] if 'totalTurnovers' in stats else stats['turnovers'])
+        result[str(team['team']['id'])] = (2*fgm + threes + ftm, fga + .44*fta - orb + tov, fgm, threes, fga)
+    return result
+
+def team_quality(team, season, cutoff):
+    output = {}
+    try:
+        history = prior_games(team, season, cutoff)
+    except (OSError, ValueError, KeyError, TypeError, IndexError):
+        return output
+    recent = history[:10]
+    if len(recent) < 5:
+        return output
+    try:
+        rates = []
+        for _, _, opponent, _ in recent:
+            other = [g for g in prior_games(opponent, season, cutoff) if g[2] != team]
+            if len(other) < 5:
+                break
+            rates.append(sum(g[3] for g in other)/len(other))
+        if len(rates) == len(recent):
+            output['schedule_strength'] = 100*sum(rates)/len(rates)
+    except (OSError, ValueError, KeyError, TypeError, IndexError):
+        pass
+    totals = [0.]*5
+    count = 0
+    for _, event, opponent, _ in recent:
+        try:
+            box = box_totals(event)
+            own, other = box[team], box[opponent]
+            possession = (own[1]+other[1])/2
+            if possession <= 0 or own[4] <= 0:
+                continue
+            for i, v in enumerate((own[0]-other[0], possession, own[2], own[3], own[4])):
+                totals[i] += v
+            count += 1
+        except (OSError, ValueError, KeyError, TypeError, IndexError):
+            continue
+    if count >= 5 and count == len(recent):
+        output['net_rating'] = 100*totals[0]/totals[1]
+        output['shooting_efficiency'] = 100*(totals[2]+.5*totals[3])/totals[4]
+    return output
+
+def quality_snapshot(away, home, baseline, cutoff, pool):
+    if baseline is None:
+        return {}
+    season = cutoff.year + int(cutoff.month >= 7)
+    a, h = pool.map(lambda team: team_quality(str(team['id']), season, cutoff), (away, home))
+    output = {}
+    for key in QUALITY_FIELDS:
+        if key not in a or key not in h:
+            continue
+        gap = h[key]-a[key]
+        # Fixed exploratory adjustments, not production weights.
+        scale = .002 if key == 'schedule_strength' else .005
+        output[key] = dict(matchup=dict(away=round(a[key],2),home=round(h[key],2)),
+                           baseline=baseline, adjusted=max(0.,min(1.,baseline+max(-.05,min(.05,gap*scale)))))
+    return output
+
+def quality_report(games):
+    result = {}
+    for key in QUALITY_FIELDS:
+        rows = sorted((g for g in games.values() if g.get('result') is not None and key in g.get('quality', {})),
+                      key=lambda g:g['quality'][key]['at'])[:100]
+        summary = dict(games=len(rows),target=100)
+        if rows:
+            for label in ('baseline','adjusted'):
+                pairs = [(g['quality'][key][label],g['result']) for g in rows]
+                summary[label] = dict(accuracy=round(sum((p>=.5)==y for p,y in pairs)/len(pairs),4),
+                                      brier=round(sum((p-y)**2 for p,y in pairs)/len(pairs),4))
+        result[key] = summary
+    return result
+
 def capture(pool):
     data = json.loads(ARCHIVE.read_text()) if ARCHIVE.exists() else {'version': 1, 'games': {}, 'completed': {}}
     games, completed = data['games'], data['completed']
@@ -314,6 +430,13 @@ def capture(pool):
                     captured = dt.datetime.now(dt.timezone.utc)
                     if rim and captured < tip:
                         entry['rim_size'] = dict(rim, at=captured.isoformat())
+                if len(entry.get('quality', {})) < len(QUALITY_FIELDS):
+                    quality = quality_snapshot(game['away'], game['home'], row['baseline'], observed, pool)
+                    captured = dt.datetime.now(dt.timezone.utc)
+                    if captured < tip:
+                        for metric, sample in quality.items():
+                            entry.setdefault('quality', {}).setdefault(metric, dict(sample, at=captured.isoformat()))
+    data['quality_evaluation'] = quality_report(games)
     data['evaluation'] = {phase: report(games, phase) for phase in ('initial', 'latest')}
     data['min_training_games'] = MIN_TRAIN
     data['rim_size_evaluation'] = rim_size_report(games)
