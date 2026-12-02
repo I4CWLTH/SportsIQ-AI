@@ -238,7 +238,7 @@ def snapshot(game, reports, completed, odds, now, pool):
         home_court=None if game.get('neutralSite') is None else float(not game['neutralSite']),
         rest=difference(home_rest, away_rest), market=market,
     )
-    return dict(at=now.isoformat(), baseline=game['probability'], features=features,
+    return dict(at=now.isoformat(), baseline=game.get('baselineProbability', game['probability']), features=features,
                 odds=odds, teams=[away,home],
                 injury_reports=[reports.get(str(team['id'])) for team in (away,home)])
 
@@ -359,6 +359,54 @@ def quality_report(games):
         result[key] = summary
     return result
 
+# Qualification uses paired, frozen baseline/candidate predictions, never final-game inputs.
+# The first 100 observations qualify; every 50 new observations trigger a rolling review.
+ADAPTIVE_KEYS = ('availability','form_rest','market','rim_size',*QUALITY_FIELDS)
+
+def adaptive_adjustments(entry):
+    row = entry.get('initial', {})
+    f = row.get('features', {})
+    base = row.get('baseline')
+    if base is None:
+        return {}
+    out = {}
+    def add(key, delta, baseline=base):
+        if delta is not None and math.isfinite(delta):
+            out[key] = (baseline, max(-.05,min(.05,delta)))
+    add('availability', None if f.get('availability') is None else .05*f['availability'])
+    add('form_rest', None if f.get('form') is None or f.get('rest') is None else .04*f['form']+.02*f['rest'])
+    add('market', None if f.get('market') is None else .25*(.5+f['market']-base))
+    rim = entry.get('rim_size')
+    if rim:
+        add('rim_size', rim['with_size']-rim['baseline'], rim['baseline'])
+    for key, sample in entry.get('quality', {}).items():
+        if key in QUALITY_FIELDS:
+            add(key, sample['adjusted']-sample['baseline'], sample['baseline'])
+    return out
+
+def adaptive_policy(games):
+    output = {}
+    for key in ADAPTIVE_KEYS:
+        samples = []
+        for entry in games.values():
+            if entry.get('result') is None or not entry.get('result_at'):
+                continue
+            pair = adaptive_adjustments(entry).get(key)
+            if pair:
+                samples.append((entry['result_at'],pair,entry['result']))
+        samples.sort(key=lambda row:row[0])
+        n = len(samples)
+        checkpoint = n//50*50 if n >= 100 else 0
+        window = samples[max(0,checkpoint-200):checkpoint]
+        tier, weight, gain = 'Pilot',0,None
+        if checkpoint:
+            # Compare fixed candidate vs baseline on the same games (Brier loss).
+            gain = sum((p-y)**2-(max(.05,min(.95,p+d))-y)**2 for _,(p,d),y in window)/len(window)
+            tier, weight = ('High',3) if gain >= .005 else ('Medium',2) if gain >= .002 else ('Low',1) if gain >= .0005 else ('Not qualified',0)
+        output[key] = dict(games=n,checkpoint=checkpoint,tier=tier,weight=weight,brier_gain=round(gain,6) if gain is not None else None)
+    output['matchup_advantage'] = dict(games=0,checkpoint=0,tier='Awaiting data',weight=0,brier_gain=None)
+    return output
+
 def capture(pool):
     data = json.loads(ARCHIVE.read_text()) if ARCHIVE.exists() else {'version': 1, 'games': {}, 'completed': {}}
     games, completed = data['games'], data['completed']
@@ -436,6 +484,7 @@ def capture(pool):
                     if captured < tip:
                         for metric, sample in quality.items():
                             entry.setdefault('quality', {}).setdefault(metric, dict(sample, at=captured.isoformat()))
+    data['adaptive_policy'] = adaptive_policy(games)
     data['quality_evaluation'] = quality_report(games)
     data['evaluation'] = {phase: report(games, phase) for phase in ('initial', 'latest')}
     data['min_training_games'] = MIN_TRAIN
