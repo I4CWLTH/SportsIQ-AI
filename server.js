@@ -50,7 +50,36 @@ function playerLeaders(competitor){
       category:stat.displayName,value:leader.displayValue,
     })));
 }
-async function games(sport,date,level){const feeds=level==='college'?collegeConfig:config;if(!Object.hasOwn(feeds,sport))return {games:[],available:false,message:sport==='Cricket'?'Cricket feed not configured; no fixtures will be invented.':'Unsupported sport'};if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('Invalid date');const key=level+sport+date;if(cache.has(key)&&Date.now()-cache.get(key).time<120000)return cache.get(key).value;const [kind,league,filter]=feeds[sport],ds=date.replaceAll('-','');const url='https://site.api.espn.com/apis/site/v2/sports/'+kind+'/'+league+'/scoreboard?dates='+ds+'&limit=100'+(filter?'&'+filter:'');const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),10000);let data;try{const res=await fetch(url,{signal:controller.signal,headers:{'user-agent':'SportsIQ-AI/1.0','accept':'application/json'}});if(!res.ok)throw Error('Provider returned '+res.status);data=await res.json()}finally{clearTimeout(timeout)}const mapped=(data.events||[]).map(e=>{const c=e.competitions?.[0]||{},home=c.competitors?.find(t=>t.homeAway==='home'),away=c.competitors?.find(t=>t.homeAway==='away');if(!home||!away)return null;const hr=record(home),ar=record(away),pre=e.status?.type?.state==='pre',factors=pre?(level==='college'&&sport==='Basketball'?recordFactors(ar,hr,1,c.neutralSite?0:.025):recordFactors(ar,hr)):null;return{id:e.id,date:e.date,neutralSite:c.neutralSite??null,state:e.status?.type?.state,status:e.status?.type?.description||'Scheduled',league:data.leagues?.[0]?.name||league,venue:c.venue?.fullName||'',home:{id:home.team?.id,name:home.team?.displayName||'Home',record:hr.text,leaders:pre?playerLeaders(home):[],color:home.team?.color||'',logo:home.team?.logo||''},away:{id:away.team?.id,name:away.team?.displayName||'Away',record:ar.text,leaders:pre?playerLeaders(away):[],color:away.team?.color||'',logo:away.team?.logo||''},factors,probability:factors?Math.max(.05,Math.min(.95,.5+factors.recordEdge+factors.homeEdge)):null,score:e.status?.type?.state==='pre'?'':away.score+' – '+home.score,source:e.links?.[0]?.href||'https://www.espn.com/'}}).filter(Boolean);const value={games:mapped,seasonNotice:seasonNotice(data.leagues?.[0],league,date,mapped.length>0),available:true,message:'ESPN public scoreboard · '+(data.leagues?.[0]?.name||league),fetchedAt:new Date().toISOString()};cache.set(key,{time:Date.now(),value});return value}
+// Apply only qualified signals with actual pregame snapshots. Keep a separate baseline for grading.
+function adaptivePick(game, archive){
+  if(game.state!=='pre'||!Number.isFinite(game.probability))return;
+  const entry=archive?.games?.[game.id], policy=archive?.adaptive_policy;
+  if(!policy)return;
+  const base=game.probability;
+  game.baselineProbability=base;
+  const initial=entry?.initial, f=initial?.features??{}, samples=entry?.quality??{};
+  const finite=Number.isFinite;
+  const values={
+    availability:finite(f.availability)?.05*f.availability:null,
+    form_rest:finite(f.form)&&finite(f.rest)?.04*f.form+.02*f.rest:null,
+    market:finite(f.market)&&finite(initial?.baseline)?.25*(.5+f.market-initial.baseline):null,
+    rim_size:entry?.rim_size?entry.rim_size.with_size-entry.rim_size.baseline:null,
+    ...Object.fromEntries(Object.entries(samples).map(([key,row])=>[key,row.adjusted-row.baseline]))
+  };
+  const evidence={};
+  let sum=0,weightSum=0;
+  for(const [key,row] of Object.entries(policy)){
+    const delta=values[key], weight=[1,2,3].includes(row.weight)?row.weight:0;
+    const used=weight>0&&finite(delta);
+    if(used){sum+=weight*Math.max(-.05,Math.min(.05,delta));weightSum+=weight;}
+    evidence[key]={...row,used,delta:used?delta:null};
+  }
+  // Limit combined correction to avoid correlated signals amplifying one another.
+  const correction=weightSum?Math.max(-.08,Math.min(.08,sum/Math.max(3,weightSum/2))):0;
+  game.probability=Math.max(.05,Math.min(.95,base+correction));
+  game.adaptive={signals:evidence,correction,baseline:base};
+}
+async function games(sport,date,level){const feeds=level==='college'?collegeConfig:config;if(!Object.hasOwn(feeds,sport))return {games:[],available:false,message:sport==='Cricket'?'Cricket feed not configured; no fixtures will be invented.':'Unsupported sport'};if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('Invalid date');const key=level+sport+date;if(cache.has(key)&&Date.now()-cache.get(key).time<120000)return cache.get(key).value;const [kind,league,filter]=feeds[sport],ds=date.replaceAll('-','');const url='https://site.api.espn.com/apis/site/v2/sports/'+kind+'/'+league+'/scoreboard?dates='+ds+'&limit=100'+(filter?'&'+filter:'');const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),10000);let data;try{const res=await fetch(url,{signal:controller.signal,headers:{'user-agent':'SportsIQ-AI/1.0','accept':'application/json'}});if(!res.ok)throw Error('Provider returned '+res.status);data=await res.json()}finally{clearTimeout(timeout)}const mapped=(data.events||[]).map(e=>{const c=e.competitions?.[0]||{},home=c.competitors?.find(t=>t.homeAway==='home'),away=c.competitors?.find(t=>t.homeAway==='away');if(!home||!away)return null;const hr=record(home),ar=record(away),pre=e.status?.type?.state==='pre',factors=pre?(level==='college'&&sport==='Basketball'?recordFactors(ar,hr,1,c.neutralSite?0:.025):recordFactors(ar,hr)):null;return{id:e.id,date:e.date,neutralSite:c.neutralSite??null,state:e.status?.type?.state,status:e.status?.type?.description||'Scheduled',league:data.leagues?.[0]?.name||league,venue:c.venue?.fullName||'',home:{id:home.team?.id,name:home.team?.displayName||'Home',record:hr.text,leaders:pre?playerLeaders(home):[],color:home.team?.color||'',logo:home.team?.logo||''},away:{id:away.team?.id,name:away.team?.displayName||'Away',record:ar.text,leaders:pre?playerLeaders(away):[],color:away.team?.color||'',logo:away.team?.logo||''},factors,probability:factors?Math.max(.05,Math.min(.95,.5+factors.recordEdge+factors.homeEdge)):null,score:e.status?.type?.state==='pre'?'':away.score+' – '+home.score,source:e.links?.[0]?.href||'https://www.espn.com/'}}).filter(Boolean);if(sport==='Basketball'&&level==='pro'){try{const archive=await rimPilotArchive();for(const game of mapped)adaptivePick(game,archive)}catch{}}const value={games:mapped,seasonNotice:seasonNotice(data.leagues?.[0],league,date,mapped.length>0),available:true,message:'ESPN public scoreboard · '+(data.leagues?.[0]?.name||league),fetchedAt:new Date().toISOString()};cache.set(key,{time:Date.now(),value});return value}
 
 const injuryCache=new Map();
 const injuryLeagues=new Map([
