@@ -366,7 +366,10 @@ const signalSources = {
   'Recent form and rest': 'Recent scores and game dates',
   'Pregame moneyline': 'Pregame odds captured from ESPN',
   'Matchup Advantage': 'Opponent-specific style data (pilot)',
-  'Rim Size Advantage': 'ESPN height, minutes and injury reports'
+  'Rim Size Advantage': 'ESPN height, minutes and injury reports',
+  'Net Rating Advantage': 'ESPN box scores · estimated possessions',
+  'Strength of Schedule': 'ESPN opponent records',
+  'Shooting Efficiency Advantage': 'ESPN box scores · effective field goal percentage'
 };
 const signalStars = Array.from({length:180}, (_, index) => {
   const y = 1 - (2 * index + 1) / 180;
@@ -521,7 +524,27 @@ function showPredictionFactors(game){
     addPredictionFactor(rows,'Matchup Advantage','Pilot','Proposed comparison of offensive strengths against opposing defensive weaknesses (paint, perimeter and rebounding). Awaiting validated style data; no live pick weight.');
     const rim=addPredictionFactor(rows,'Rim Size Advantage','Pilot','Loading NBA pilot snapshot…');
     showRimSizePilot(game,rim);
+    const metrics = [
+      ['net_rating','Net Rating Advantage',' points per 100 possessions'],
+      ['schedule_strength','Strength of Schedule',' percentage points'],
+      ['shooting_efficiency','Shooting Efficiency Advantage',' percentage points']
+    ].map(([key,name,unit])=>({key,unit,detail:addPredictionFactor(rows,name,'Pilot','Loading NBA pilot snapshot…')}));
+    showTeamQualityPilot(game,metrics);
   }
+}
+async function showTeamQualityPilot(game, cards){
+  try{
+    const response=await fetch('/api/nba/team-quality-pilot?id='+encodeURIComponent(game.id));
+    if(!response.ok)throw Error('Pilot unavailable');
+    const {metrics,evaluation}=await response.json();
+    for(const {key,unit,detail} of cards){
+      const row=metrics[key]?.matchup, progress=(evaluation[key]?.games??0)+'/100 games graded';
+      if(!row){detail.textContent='Verified pregame snapshot not available · '+progress;continue;}
+      const gap=row.home-row.away;
+      const edge=Math.abs(gap)<.01?'Even matchup':(gap>0?game.home.name:game.away.name)+' +'+Math.abs(gap).toFixed(1)+unit;
+      detail.textContent=edge+' · Last 5–10 completed games · '+progress;
+    }
+  }catch{for(const {detail} of cards)detail.textContent='Pilot data temporarily unavailable.'}
 }
 async function showRimSizePilot(game, detail){
   try{
