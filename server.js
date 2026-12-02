@@ -218,6 +218,14 @@ if(arenaPhotos.has(u.pathname)){
 }
 const send=(code,obj)=>{res.writeHead(code,{'content-type':'application/json; charset=utf-8','cache-control':'no-store'});res.end(JSON.stringify(obj))};
 if(await practiceAccounts(req,res,u,send,games))return;
+if(u.pathname==='/api/nba/team-quality-pilot'){
+  const id=u.searchParams.get('id')||'';
+  if(!/^\d{1,12}$/.test(id))return send(400,{error:'Invalid game ID'});
+  try{
+    const archive=await rimPilotArchive();
+    return send(200,{metrics:archive.games?.[id]?.quality??{},evaluation:archive.quality_evaluation??{}});
+  }catch{return send(503,{error:'Pilot data unavailable'})}
+}
 if(u.pathname==='/api/nba/rim-size-pilot'){
   const id=u.searchParams.get('id')||'';
   if(!/^\d{1,12}$/.test(id))return send(400,{error:'Invalid game ID'});
