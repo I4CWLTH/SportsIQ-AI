@@ -358,6 +358,7 @@ const signalCards = document.getElementById('signalCards');
 const signalPause = document.getElementById('signalPause');
 const signalStatus = document.getElementById('signalStatus');
 const signalSources = {
+  'AI Historical Learning': 'SportsIQ trained NBA model · historical results',
   'Season record': 'ESPN team records',
   'Home / away': 'ESPN matchup and venue',
   'Head-to-head': 'ESPN team schedules',
@@ -386,7 +387,7 @@ function refreshSignalMap(){
     detail: row.children[2].textContent
   }));
   const pilotCount = signalInputs.filter(input => input.value === 'Pilot').length;
-  const used = signalInputs.filter(input => Number.parseFloat(input.value) > 0 || ['High','Medium','Low'].includes(input.value)).length;
+  const used = signalInputs.filter(input => Number.parseFloat(input.value) > 0 || ['High','Medium','Low','Active'].includes(input.value)).length;
   signalStatus.textContent = signalInputs.length
     ? used + ' used in this pick · ' + pilotCount + ' in pilot'
     : document.getElementById('factorStatus').textContent;
@@ -397,7 +398,7 @@ function refreshSignalMap(){
     title.textContent = name;
     const source = document.createElement('small');
     source.className = 'signal-source';
-    const status = value === 'Pilot' ? 'Pilot' : value === '0%' ? 'No contribution' : ['High','Medium','Low'].includes(value) ? value+' weight' : value === 'Not qualified' || value === 'Awaiting data' || value === 'Unavailable' ? value : value + ' of pick edge';
+    const status = value === 'Active' ? 'Active · 10% model blend' : value === 'Inactive' ? 'Inactive' : value === 'Pilot' ? 'Pilot' : value === '0%' ? 'No contribution' : ['High','Medium','Low'].includes(value) ? value+' weight' : value === 'Not qualified' || value === 'Awaiting data' || value === 'Unavailable' ? value : value + ' of pick edge';
     source.textContent = status + ' · ' + (signalSources[name] || 'Matchup evidence');
     const explanation = document.createElement('small');
     explanation.textContent = detail;
@@ -446,7 +447,7 @@ function drawSignalOrb(time){
     const edgeX = left ? width*.075 : width*.925;
     const hubX = cx + (left ? -1 : 1)*radius*.78;
     const hubY = cy + (edgeY-cy)*.35;
-    const color = value === 'Pilot' ? signalColors.pilot : value === '0%' ? '#7793aa' : signalColors.active;
+    const color = value === 'Pilot' ? signalColors.pilot : ['0%','Inactive','Not qualified','Awaiting data','Unavailable'].includes(value) ? '#7793aa' : signalColors.active;
     ctx.beginPath(); ctx.moveTo(edgeX,edgeY); ctx.lineTo(hubX,hubY);
     ctx.strokeStyle = color + '99'; ctx.stroke();
     const phase = moving ? (signalTime*.52 + index*.23)%1 : .5;
@@ -462,7 +463,7 @@ function drawSignalOrb(time){
     const count = Math.ceil((signalInputs.length - (left ? 0 : 1)) / 2);
     const edgeY = height * (Math.floor(index/2)+1) / (count+1);
     const pilot = value === 'Pilot';
-    const source = name === 'Matchup Advantage' ? 'Team style' : signalSources[name]?.includes('ESPN') ? 'ESPN' : 'Scores & dates';
+    const source = name === 'AI Historical Learning' ? 'SportsIQ AI' : name === 'Matchup Advantage' ? 'Team style' : signalSources[name]?.includes('ESPN') ? 'ESPN' : 'Scores & dates';
     const caption = source + ' · ' + (pilot ? 'Pilot' : value === '0%' ? 'No edge' : value);
     const cycle = (signalTime / 5 + index / Math.max(signalInputs.length, 1)) % 1;
     ctx.globalAlpha = moving ? Math.max(0, Math.min(1, cycle * 9, (1-cycle)*9)) : 1;
@@ -518,6 +519,11 @@ function showPredictionFactors(game){
     status.textContent=game.state==='pre'?'Checking head-to-head and recent results for a historical lean.':'Live factor weights are available for pregame picks.';
   }
   if(active==='Basketball'&&level==='pro'){
+    const shadow=game.adaptive?.shadow;
+    const pct=p=>Number.isFinite(p)?(p*100).toFixed(1)+'%':'Unavailable';
+    const signed=p=>Number.isFinite(p)?(p>=0?'+':'')+(p*100).toFixed(2)+' pp':'Unavailable';
+    const aiDetail=shadow?.used?`10% trained model blend · ${shadow.validationGames} validation games · Home baseline ${pct(game.adaptive.baseline)} → final ${pct(game.probability)} · AI adjustment ${signed(shadow.correction)}`:shadow?`${shadow.validationGames} validation games · ${shadow.eligible?'Fresh matching pregame AI snapshot unavailable':'Validation threshold not met'} · baseline retained for AI component`:'AI validation or pregame model data unavailable';
+    addPredictionFactor(rows,'AI Historical Learning',shadow?.used?'Active':'Inactive',aiDetail);
     addPredictionFactor(rows,'Key players out','Pilot','Collecting injury reports and scoring-leader production. Affects pilot estimates after training.');
     addPredictionFactor(rows,'Recent form and rest','Pilot','Capturing recent scoring margins and time since the last game.');
     addPredictionFactor(rows,'Pregame moneyline','Pilot','Testing a model with odds alongside a model without odds.');
@@ -537,7 +543,7 @@ function showPredictionFactors(game){
       row.children[1].textContent=signal.weight&&!signal.used?'Unavailable':signal.tier;
       row.children[2].title=signal.games+' verified games · checkpoint '+signal.checkpoint+' · Brier gain '+(signal.brier_gain??'pending');
     }
-    if(game.adaptive)status.textContent='Record and home court are the baseline; qualified signals add bounded adjustments. High / Medium / Low = 3× / 2× / 1×. Pilot and unavailable signals do not affect the live pick.';
+    if(game.adaptive)status.textContent='Record and home court are the baseline; their percentages describe baseline edge only. Historical AI uses a 10% blend when validated and available. Qualified standalone signals add bounded adjustments. Pilot and inactive signals do not independently affect the live pick.';
 
   }
 }
