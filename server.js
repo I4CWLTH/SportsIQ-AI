@@ -66,10 +66,16 @@ function adaptivePick(game, archive){
     rim_size:entry?.rim_size?entry.rim_size.with_size-entry.rim_size.baseline:null,
     ...Object.fromEntries(Object.entries(samples).map(([key,row])=>[key,row.adjusted-row.baseline]))
   };
+  // Refined pilots use frozen, pre-tip snapshots and their own qualification history.
+  for(const [key,scale] of [['injury_impact_v2',.05],['recent_form_v2',.04],['fatigue_v2',.02]]){
+    const sample=entry?.refined?.[key];
+    values[key]=finite(sample?.value)&&Date.parse(sample.at)<Math.min(Date.now(),Date.parse(game.date))
+      ?scale*sample.value:null;
+  }
   const evidence={};
   let sum=0,weightSum=0;
   for(const [key,row] of Object.entries(policy)){
-    const delta=values[key], weight=[1,2,3].includes(row.weight)?row.weight:0;
+    const delta=values[key], weight=!['availability','form_rest'].includes(key)&&[1,2,3].includes(row.weight)?row.weight:0;
     const used=weight>0&&finite(delta);
     if(used){sum+=weight*Math.max(-.05,Math.min(.05,delta));weightSum+=weight;}
     evidence[key]={...row,used,delta:used?delta:null};
