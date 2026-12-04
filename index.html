@@ -364,7 +364,8 @@ const signalSources = {
   'Head-to-head': 'ESPN team schedules',
   'Recent form': 'ESPN team schedules',
   'Key players out': 'ESPN injury reports and scoring leaders',
-  'Recent form and rest': 'Recent scores and game dates',
+  'Recent Form': 'Recent scores and opponent records',
+  'Rest & Fatigue': 'Game dates and schedule density',
   'Pregame moneyline': 'Pregame odds captured from ESPN',
   'Matchup Advantage': 'Opponent-specific style data (pilot)',
   'Rim Size Advantage': 'ESPN height, minutes and injury reports',
@@ -524,8 +525,9 @@ function showPredictionFactors(game){
     const signed=p=>Number.isFinite(p)?(p>=0?'+':'')+(p*100).toFixed(2)+' pp':'Unavailable';
     const aiDetail=shadow?.used?`10% trained model blend · ${shadow.validationGames} validation games · Home baseline ${pct(game.adaptive.baseline)} → final ${pct(game.probability)} · AI adjustment ${signed(shadow.correction)}`:shadow?`${shadow.validationGames} validation games · ${shadow.eligible?'Fresh matching pregame AI snapshot unavailable':'Validation threshold not met'} · baseline retained for AI component`:'AI validation or pregame model data unavailable';
     addPredictionFactor(rows,'AI Historical Learning',shadow?.used?'Active':'Inactive',aiDetail);
-    addPredictionFactor(rows,'Key players out','Pilot','Collecting injury reports and scoring-leader production. Affects pilot estimates after training.');
-    addPredictionFactor(rows,'Recent form and rest','Pilot','Capturing recent scoring margins and time since the last game.');
+    addPredictionFactor(rows,'Key players out','Pilot','Collecting minutes, scoring, rebounds, steals, blocks and same-position replacement production.');
+    addPredictionFactor(rows,'Recent Form','Pilot','Opponent-adjusted scoring margins over the last 5–10 games.');
+    addPredictionFactor(rows,'Rest & Fatigue','Pilot','Rest hours, back-to-back games and 72-hour schedule load; travel not yet measured.');
     addPredictionFactor(rows,'Pregame moneyline','Pilot','Testing a model with odds alongside a model without odds.');
     addPredictionFactor(rows,'Matchup Advantage','Pilot','Proposed comparison of offensive strengths against opposing defensive weaknesses (paint, perimeter and rebounding). Awaiting validated style data; no live pick weight.');
     const rim=addPredictionFactor(rows,'Rim Size Advantage','Pilot','Loading NBA pilot snapshot…');
@@ -536,12 +538,13 @@ function showPredictionFactors(game){
       ['shooting_efficiency','Shooting Efficiency Advantage',' percentage points']
     ].map(([key,name,unit])=>({key,unit,detail:addPredictionFactor(rows,name,'Pilot','Loading NBA pilot snapshot…')}));
     showTeamQualityPilot(game,metrics);
-    const names={'Key players out':'availability','Recent form and rest':'form_rest','Pregame moneyline':'market','Matchup Advantage':'matchup_advantage','Rim Size Advantage':'rim_size','Net Rating Advantage':'net_rating','Strength of Schedule':'schedule_strength','Shooting Efficiency Advantage':'shooting_efficiency'};
+    const names={'Key players out':'injury_impact_v2','Recent Form':'recent_form_v2','Rest & Fatigue':'fatigue_v2','Pregame moneyline':'market','Matchup Advantage':'matchup_advantage','Rim Size Advantage':'rim_size','Net Rating Advantage':'net_rating','Strength of Schedule':'schedule_strength','Shooting Efficiency Advantage':'shooting_efficiency'};
     for(const row of rows.children){
       const signal=game.adaptive?.signals?.[names[row.children[0].textContent]];
       if(!signal)continue;
       row.children[1].textContent=signal.weight&&!signal.used?'Unavailable':signal.tier;
       row.children[2].title=signal.games+' verified games · checkpoint '+signal.checkpoint+' · Brier gain '+(signal.brier_gain??'pending');
+      if(['injury_impact_v2','recent_form_v2','fatigue_v2'].includes(names[row.children[0].textContent])) row.children[2].textContent+=' · '+signal.games+'/100 games graded';
     }
     if(game.adaptive)status.textContent='Record and home court are the baseline; their percentages describe baseline edge only. Historical AI uses a 10% blend when validated and available. Qualified standalone signals add bounded adjustments. Pilot and inactive signals do not independently affect the live pick.';
 
