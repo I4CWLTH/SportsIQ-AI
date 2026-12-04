@@ -361,7 +361,82 @@ def quality_report(games):
 
 # Qualification uses paired, frozen baseline/candidate predictions, never final-game inputs.
 # The first 100 observations qualify; every 50 new observations trigger a rolling review.
-ADAPTIVE_KEYS = ('availability','form_rest','market','rim_size',*QUALITY_FIELDS)
+ADAPTIVE_KEYS = ('injury_impact_v2','recent_form_v2','fatigue_v2','market','rim_size',*QUALITY_FIELDS)
+
+# Versioned refined signals: do not mix old and new measurement definitions.
+@lru_cache(maxsize=512)
+def impact_stats(player_id):
+    values = {s['label']: s['value'] for s in fetch('nba/player-stats', player=player_id)['stats']}
+    if float(values.get('GP', 0)) <= 0:
+        return None
+    minutes, pts, reb, stl, blk = [float(values[k]) for k in ('MIN','PTS','REB','STL','BLK')]
+    if not all(math.isfinite(x) and x >= 0 for x in (minutes,pts,reb,stl,blk)) or not 0 < minutes <= 48:
+        return None
+    return minutes, (pts + .7*reb + 1.5*stl + 1.5*blk)/minutes
+
+def refined_absence(team, report):
+    if not report or not report.get('available'):
+        return None
+    out = [p for p in report.get('players', []) if p.get('out')]
+    if not out:
+        return 0.
+    try:
+        players = roster(str(team['id']))
+        absent = {str(p.get('athleteId') or '') for p in out} - {''}
+        names = {player_name(p['name']) for p in out}
+        missing = [p for p in players if str(p.get('id')) in absent or player_name(p['name']) in names]
+        if len(missing) != len(out):
+            return None
+        available = [p for p in players if p not in missing and p.get('id')]
+        total = 0.
+        for p in missing:
+            stats = impact_stats(p['id'])
+            if stats is None:
+                return None
+            minutes, rate = stats
+            peers = [impact_stats(q['id']) for q in available if q.get('position') == p.get('position')]
+            peers = sorted((x for x in peers if x and x[0] >= 8), key=lambda x:x[0], reverse=True)
+            if not peers:
+                return None
+            replacement = sum(x[0]*x[1] for x in peers[:2])/sum(x[0] for x in peers[:2])
+            total += minutes*max(0.,rate-replacement)
+        return total/30
+    except (OSError, KeyError, TypeError, ValueError, ZeroDivisionError):
+        return None
+
+def refined_history(team, completed, now, tip):
+    prior = sorted((g for g in completed.values() if instant(g['result_at']) < now and team in g['teams']),
+                   key=lambda g:g['tip'], reverse=True)[:10]
+    form = fatigue = None
+    if len(prior) >= 5:
+        margins, weights = [], []
+        for i,g in enumerate(prior):
+            idx = g['teams'].index(team)
+            opponent = g['teams'][1-idx]
+            past = [x for x in completed.values() if opponent in x['teams'] and team not in x['teams']
+                    and instant(x['result_at']) < instant(g['tip'])]
+            if len(past) < 3:
+                break
+            wins = sum(x['scores'][x['teams'].index(opponent)] > x['scores'][1-x['teams'].index(opponent)] for x in past)
+            rate = (wins+2)/(len(past)+4)
+            margins.append(g['scores'][idx]-g['scores'][1-idx]+10*(rate-.5))
+            weights.append(.84**i)
+        if len(margins)==len(prior):
+            form = sum(a*b for a,b in zip(margins,weights))/sum(weights)/20
+    if prior:
+        hours = (tip-instant(prior[0]['tip'])).total_seconds()/3600
+        if hours >= 0:
+            load = sum(0 <= (tip-instant(g['tip'])).total_seconds() <= 72*3600 for g in prior)
+            fatigue = min(hours/24,4)/4 - .2*int(hours<30) - .1*max(0,load-1)
+    return form, fatigue
+
+def refined_snapshot(game, injuries, completed, row, pool):
+    away,home = game['away'],game['home']
+    now,tip = instant(row['at']),instant(game['date'])
+    a,h = [refined_history(str(t['id']),completed,now,tip) for t in (away,home)]
+    absence = list(pool.map(lambda t: refined_absence(t,injuries.get(str(t['id']))), (away,home)))
+    return dict(injury_impact_v2=difference(*absence), recent_form_v2=difference(h[0],a[0]),
+                fatigue_v2=difference(h[1],a[1]))
 
 def adaptive_adjustments(entry):
     row = entry.get('initial', {})
@@ -373,8 +448,10 @@ def adaptive_adjustments(entry):
     def add(key, delta, baseline=base):
         if delta is not None and math.isfinite(delta):
             out[key] = (baseline, max(-.05,min(.05,delta)))
-    add('availability', None if f.get('availability') is None else .05*f['availability'])
-    add('form_rest', None if f.get('form') is None or f.get('rest') is None else .04*f['form']+.02*f['rest'])
+    for key, scale in (('injury_impact_v2',.05),('recent_form_v2',.04),('fatigue_v2',.02)):
+        sample = entry.get('refined', {}).get(key)
+        if sample and instant(sample['at']) < instant(entry['tip']):
+            add(key,scale*sample['value'],sample['baseline'])
     add('market', None if f.get('market') is None else .25*(.5+f['market']-base))
     rim = entry.get('rim_size')
     if rim:
@@ -472,6 +549,13 @@ def capture(pool):
                         row['shadow_with_market'] = estimate(fit(rows_with_odds, fields), vector(row, fields))
                 entry.setdefault('initial', row)
                 entry['latest'] = row
+                if len(entry.get('refined', {})) < 3:
+                    refined = refined_snapshot(game, injuries, completed, row, pool)
+                    captured = dt.datetime.now(dt.timezone.utc)
+                    if captured < tip and row['baseline'] is not None:
+                        for metric,value in refined.items():
+                            if value is not None and math.isfinite(value):
+                                entry.setdefault('refined', {}).setdefault(metric,dict(value=value,baseline=row['baseline'],at=captured.isoformat()))
                 if 'rim_size' not in entry:
                     rim = rim_size_snapshot(away=game['away'], home=game['home'],
                                             injuries=injuries, baseline=row['baseline'], pool=pool)
