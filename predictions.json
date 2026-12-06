@@ -496,7 +496,7 @@
   },
   "Basketball/college/401909529": {
     "recorded": "2026-12-04T13:42:15.995133+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Basketball",
@@ -738,7 +738,7 @@
   },
   "Basketball/college/401909711": {
     "recorded": "2026-12-04T13:42:15.995151+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -1266,7 +1266,7 @@
   },
   "Basketball/college/401911040": {
     "recorded": "2026-12-04T13:42:15.995129+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Basketball",
@@ -1277,7 +1277,7 @@
   },
   "Basketball/college/401911041": {
     "recorded": "2026-12-04T13:42:15.995015+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Basketball",
@@ -1299,7 +1299,7 @@
   },
   "Basketball/college/401911043": {
     "recorded": "2026-12-04T13:42:15.995199+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Basketball",
@@ -1475,7 +1475,7 @@
   },
   "Basketball/college/401911244": {
     "recorded": "2026-12-04T13:42:15.995126+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -2058,7 +2058,7 @@
   },
   "Basketball/college/401911536": {
     "recorded": "2026-12-04T13:42:15.995239+00:00",
-    "result": null,
+    "result": "No",
     "side": "home",
     "slate": [
       "Basketball",
@@ -2124,7 +2124,7 @@
   },
   "Basketball/college/401911822": {
     "recorded": "2026-12-04T13:42:15.995122+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Basketball",
@@ -2135,7 +2135,7 @@
   },
   "Basketball/college/401911823": {
     "recorded": "2026-12-04T13:42:15.995236+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -2157,7 +2157,7 @@
   },
   "Basketball/college/401911944": {
     "recorded": "2026-12-04T13:42:15.995118+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Basketball",
@@ -2399,7 +2399,7 @@
   },
   "Basketball/college/401913421": {
     "recorded": "2026-12-04T13:42:15.995232+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -2795,7 +2795,7 @@
   },
   "Basketball/college/401917382": {
     "recorded": "2026-12-04T13:42:15.995229+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -3114,7 +3114,7 @@
   },
   "Basketball/college/401917558": {
     "recorded": "2026-12-04T13:42:15.995203+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -3125,7 +3125,7 @@
   },
   "Basketball/college/401917560": {
     "recorded": "2026-12-04T13:42:15.995226+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Basketball",
@@ -3246,7 +3246,7 @@
   },
   "Basketball/college/401917922": {
     "recorded": "2026-12-04T13:42:15.995114+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -3664,7 +3664,7 @@
   },
   "Basketball/college/401918981": {
     "recorded": "2026-12-04T13:42:15.995110+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -3950,7 +3950,7 @@
   },
   "Basketball/college/401919051": {
     "recorded": "2026-12-04T13:42:15.995106+00:00",
-    "result": null,
+    "result": "No",
     "side": "home",
     "slate": [
       "Basketball",
@@ -4027,7 +4027,7 @@
   },
   "Basketball/college/401919208": {
     "recorded": "2026-12-04T13:42:15.995196+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -4038,7 +4038,7 @@
   },
   "Basketball/college/401919209": {
     "recorded": "2026-12-04T13:42:15.995103+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Basketball",
@@ -4060,7 +4060,7 @@
   },
   "Basketball/college/401919211": {
     "recorded": "2026-12-04T13:42:15.995100+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -4071,7 +4071,7 @@
   },
   "Basketball/college/401919212": {
     "recorded": "2026-12-04T13:42:15.995096+00:00",
-    "result": null,
+    "result": "No",
     "side": "home",
     "slate": [
       "Basketball",
@@ -4137,7 +4137,7 @@
   },
   "Basketball/college/401919739": {
     "recorded": "2026-12-04T13:42:15.995092+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Basketball",
@@ -4280,7 +4280,7 @@
   },
   "Basketball/college/401919811": {
     "recorded": "2026-12-04T13:42:15.995088+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -4335,7 +4335,7 @@
   },
   "Basketball/college/401919831": {
     "recorded": "2026-12-04T13:42:15.995085+00:00",
-    "result": null,
+    "result": "No",
     "side": "home",
     "slate": [
       "Basketball",
@@ -4852,7 +4852,7 @@
   },
   "Basketball/college/401920384": {
     "recorded": "2026-12-04T13:42:15.995250+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -5545,7 +5545,7 @@
   },
   "Basketball/college/401920738": {
     "recorded": "2026-12-04T13:42:15.995208+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -5578,7 +5578,7 @@
   },
   "Basketball/college/401920744": {
     "recorded": "2026-12-04T13:42:15.995081+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -5688,7 +5688,7 @@
   },
   "Basketball/college/401920777": {
     "recorded": "2026-12-04T13:42:15.995077+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Basketball",
@@ -5787,7 +5787,7 @@
   },
   "Basketball/college/401920820": {
     "recorded": "2026-12-04T13:42:15.995074+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -5864,7 +5864,7 @@
   },
   "Basketball/college/401920851": {
     "recorded": "2026-12-04T13:42:15.995071+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Basketball",
@@ -6007,7 +6007,7 @@
   },
   "Basketball/college/401920881": {
     "recorded": "2026-12-04T13:42:15.995165+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Basketball",
@@ -6095,7 +6095,7 @@
   },
   "Basketball/college/401920908": {
     "recorded": "2026-12-04T13:42:15.995067+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -6304,7 +6304,7 @@
   },
   "Basketball/college/401920967": {
     "recorded": "2026-12-04T13:42:15.995063+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Basketball",
@@ -6370,7 +6370,7 @@
   },
   "Basketball/college/401920979": {
     "recorded": "2026-12-04T13:42:15.995059+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -6557,7 +6557,7 @@
   },
   "Basketball/college/401921089": {
     "recorded": "2026-12-04T13:42:15.995055+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Basketball",
@@ -6634,7 +6634,7 @@
   },
   "Basketball/college/401921109": {
     "recorded": "2026-12-04T13:42:15.995051+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -6722,7 +6722,7 @@
   },
   "Basketball/college/401921160": {
     "recorded": "2026-12-04T13:42:15.995047+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Basketball",
@@ -7426,7 +7426,7 @@
   },
   "Basketball/college/401921724": {
     "recorded": "2026-12-04T13:42:15.995257+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -7525,7 +7525,7 @@
   },
   "Basketball/college/401921760": {
     "recorded": "2026-12-04T13:42:15.995162+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Basketball",
@@ -7613,7 +7613,7 @@
   },
   "Basketball/college/401921812": {
     "recorded": "2026-12-04T13:42:15.995019+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -7767,7 +7767,7 @@
   },
   "Basketball/college/401921880": {
     "recorded": "2026-12-04T13:42:15.995211+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Basketball",
@@ -8108,7 +8108,7 @@
   },
   "Basketball/college/401922286": {
     "recorded": "2026-12-04T13:42:15.995037+00:00",
-    "result": null,
+    "result": "No",
     "side": "home",
     "slate": [
       "Basketball",
@@ -8350,7 +8350,7 @@
   },
   "Basketball/college/401923403": {
     "recorded": "2026-12-04T13:42:15.995246+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -8746,7 +8746,7 @@
   },
   "Basketball/college/401924899": {
     "recorded": "2026-12-04T13:42:15.995136+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -8768,7 +8768,7 @@
   },
   "Basketball/college/401924914": {
     "recorded": "2026-12-04T13:42:15.995243+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -8977,7 +8977,7 @@
   },
   "Basketball/college/401925069": {
     "recorded": "2026-12-04T13:42:15.995222+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Basketball",
@@ -9131,7 +9131,7 @@
   },
   "Basketball/college/401925704": {
     "recorded": "2026-12-04T13:42:15.995287+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -9164,7 +9164,7 @@
   },
   "Basketball/college/401925712": {
     "recorded": "2026-12-04T13:42:15.995158+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -9230,7 +9230,7 @@
   },
   "Basketball/college/401925758": {
     "recorded": "2026-12-04T13:42:15.995144+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -9780,7 +9780,7 @@
   },
   "Basketball/college/401926147": {
     "recorded": "2026-12-04T13:42:15.995218+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -9967,7 +9967,7 @@
   },
   "Basketball/college/401926759": {
     "recorded": "2026-12-04T13:42:15.995033+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -10286,7 +10286,7 @@
   },
   "Basketball/college/401927370": {
     "recorded": "2026-12-04T13:42:15.995030+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Basketball",
@@ -10462,7 +10462,7 @@
   },
   "Basketball/college/401928362": {
     "recorded": "2026-12-04T13:42:15.995148+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -10869,7 +10869,7 @@
   },
   "Basketball/college/401929041": {
     "recorded": "2026-12-04T13:42:15.995026+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Basketball",
@@ -11012,7 +11012,7 @@
   },
   "Basketball/college/401929278": {
     "recorded": "2026-12-04T13:42:15.995022+00:00",
-    "result": null,
+    "result": "No",
     "side": "home",
     "slate": [
       "Basketball",
@@ -11188,7 +11188,7 @@
   },
   "Basketball/college/401929374": {
     "recorded": "2026-12-04T13:42:15.995214+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Basketball",
@@ -11397,7 +11397,7 @@
   },
   "Basketball/college/401929621": {
     "recorded": "2026-12-04T13:42:15.995155+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -14840,7 +14840,7 @@
   },
   "Football/college/401869536": {
     "recorded": "2026-12-04T13:42:08.092545+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Football",
@@ -14862,7 +14862,7 @@
   },
   "Football/college/401869545": {
     "recorded": "2026-12-04T13:42:08.092550+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Football",
@@ -15929,7 +15929,7 @@
   },
   "Hockey/college/401904385": {
     "recorded": "2026-12-04T13:42:08.391811+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Hockey",
@@ -16017,7 +16017,7 @@
   },
   "Hockey/college/401904420": {
     "recorded": "2026-12-04T13:42:08.391842+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Hockey",
@@ -16160,7 +16160,7 @@
   },
   "Hockey/college/401904509": {
     "recorded": "2026-12-04T13:42:08.391848+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Hockey",
@@ -16435,7 +16435,7 @@
   },
   "Hockey/college/401904650": {
     "recorded": "2026-12-04T13:42:08.391899+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Hockey",
@@ -16589,7 +16589,7 @@
   },
   "Hockey/college/401904719": {
     "recorded": "2026-12-04T13:42:08.391853+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Hockey",
@@ -16710,7 +16710,7 @@
   },
   "Hockey/college/401904778": {
     "recorded": "2026-12-04T13:42:08.391872+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Hockey",
@@ -16776,7 +16776,7 @@
   },
   "Hockey/college/401904829": {
     "recorded": "2026-12-04T13:42:08.391858+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Hockey",
@@ -16831,7 +16831,7 @@
   },
   "Hockey/college/401904850": {
     "recorded": "2026-12-04T13:42:08.391876+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Hockey",
@@ -17040,7 +17040,7 @@
   },
   "Hockey/college/401904947": {
     "recorded": "2026-12-04T13:42:08.391882+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Hockey",
@@ -17359,7 +17359,7 @@
   },
   "Hockey/college/401905098": {
     "recorded": "2026-12-04T13:42:08.391863+00:00",
-    "result": null,
+    "result": "No",
     "side": "home",
     "slate": [
       "Hockey",
@@ -17403,7 +17403,7 @@
   },
   "Hockey/college/401905124": {
     "recorded": "2026-12-04T13:42:08.391836+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Hockey",
@@ -17678,7 +17678,7 @@
   },
   "Hockey/college/401913574": {
     "recorded": "2026-12-04T13:42:08.391888+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Hockey",
@@ -17865,7 +17865,7 @@
   },
   "Hockey/college/401923170": {
     "recorded": "2026-12-04T13:42:08.391867+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Hockey",
@@ -19537,7 +19537,7 @@
   },
   "Hockey/pro/401892859": {
     "recorded": "2026-12-04T13:42:09.494964+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Hockey",
@@ -19548,7 +19548,7 @@
   },
   "Hockey/pro/401892860": {
     "recorded": "2026-12-04T13:42:09.494993+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Hockey",
@@ -19559,7 +19559,7 @@
   },
   "Hockey/pro/401892861": {
     "recorded": "2026-12-04T13:42:09.495002+00:00",
-    "result": null,
+    "result": "No",
     "side": "home",
     "slate": [
       "Hockey",
@@ -19570,7 +19570,7 @@
   },
   "Hockey/pro/401892862": {
     "recorded": "2026-12-04T13:42:09.495008+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Hockey",
@@ -19581,7 +19581,7 @@
   },
   "Hockey/pro/401892863": {
     "recorded": "2026-12-04T13:42:09.495022+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Hockey",
