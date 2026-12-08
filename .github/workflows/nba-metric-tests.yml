@@ -1,0 +1,26 @@
+name: NBA metric connectivity tests
+on:
+  pull_request:
+    paths:
+      - 'scripts/nba_pilot.py'
+      - 'scripts/test_nba_metric_connectivity.py'
+      - 'server.js'
+      - 'index.html'
+      - '.github/workflows/nba-metric-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/nba_pilot.py'
+      - 'scripts/test_nba_metric_connectivity.py'
+      - 'server.js'
+      - 'index.html'
+      - '.github/workflows/nba-metric-tests.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s scripts -p 'test_nba_metric_connectivity.py'
+      - run: node --check server.js

@@ -59,12 +59,16 @@ function adaptivePick(game, archive){
   game.baselineProbability=base;
   const initial=entry?.initial, f=initial?.features??{}, samples=entry?.quality??{};
   const finite=Number.isFinite;
+  const cutoffTime=Math.min(Date.now(),Date.parse(game.date));
+  const pregame=sample=>sample?.at&&Date.parse(sample.at)<cutoffTime;
+  const marketRow=finite(f.market)&&pregame(initial)?initial:entry?.latest;
+  const market=marketRow?.features?.market;
   const values={
     availability:finite(f.availability)?.05*f.availability:null,
     form_rest:finite(f.form)&&finite(f.rest)?.04*f.form+.02*f.rest:null,
-    market:finite(f.market)&&finite(initial?.baseline)?.25*(.5+f.market-initial.baseline):null,
-    rim_size:entry?.rim_size?entry.rim_size.with_size-entry.rim_size.baseline:null,
-    ...Object.fromEntries(Object.entries(samples).map(([key,row])=>[key,row.adjusted-row.baseline]))
+    market:pregame(marketRow)&&finite(market)&&finite(marketRow?.baseline)?.25*(.5+market-marketRow.baseline):null,
+    rim_size:pregame(entry?.rim_size)?entry.rim_size.with_size-entry.rim_size.baseline:null,
+    ...Object.fromEntries(Object.entries(samples).filter(([,row])=>pregame(row)).map(([key,row])=>[key,row.adjusted-row.baseline]))
   };
   // Refined pilots use frozen, pre-tip snapshots and their own qualification history.
   for(const [key,scale] of [['injury_impact_v2',.05],['recent_form_v2',.04],['fatigue_v2',.02]]){
