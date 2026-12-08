@@ -244,7 +244,7 @@ def snapshot(game, reports, completed, odds, now, pool):
 
 
 # Independent, frozen pregame efficiency pilots. Missing inputs never become zero.
-QUALITY_FIELDS = ('net_rating', 'schedule_strength', 'shooting_efficiency')
+QUALITY_FIELDS = ('net_rating', 'schedule_strength', 'shooting_efficiency', 'matchup_advantage')
 
 @lru_cache(maxsize=512)
 def espn_json(path):
@@ -329,6 +329,74 @@ def team_quality(team, season, cutoff):
         output['shooting_efficiency'] = 100*(totals[2]+.5*totals[3])/totals[4]
     return output
 
+def historical_form(team, season, cutoff):
+    """Use completed ESPN season games rather than requiring the short pilot archive."""
+    try:
+        # A conservative buffer excludes games that may still have been in progress.
+        recent = prior_games(team, season, cutoff - dt.timedelta(hours=4))[:10]
+        if len(recent) < 5:
+            return None
+        margins, weights = [], []
+        for i, (played, event, opponent, _) in enumerate(recent):
+            previous = [g for g in prior_games(opponent, season, played - dt.timedelta(hours=4))
+                        if g[2] != team]
+            if len(previous) < 3:
+                return None
+            rate = (sum(g[3] for g in previous) + 2) / (len(previous) + 4)
+            box = box_totals(event)
+            margins.append(box[team][0] - box[opponent][0] + 10 * (rate - .5))
+            weights.append(.84 ** i)
+        return sum(m*w for m,w in zip(margins,weights)) / sum(weights) / 20
+    except (OSError, KeyError, TypeError, ValueError, IndexError, ZeroDivisionError):
+        return None
+
+
+def style_profile(team, season, cutoff):
+    """Recent offense and opponent allowance: paint, perimeter and rebounding."""
+    try:
+        recent = prior_games(team, season, cutoff - dt.timedelta(hours=4))[:10]
+        if len(recent) < 5:
+            return None
+        profiles = []
+        for _, event, opponent, _ in recent:
+            data = espn_json('summary?event=' + event)
+            stats = {str(t['team']['id']): {x['name']: x['displayValue'] for x in t['statistics']}
+                     for t in data['boxscore']['teams']}
+            own, other = stats[team], stats[opponent]
+            box = box_totals(event)
+            poss = (box[team][1] + box[opponent][1]) / 2
+            if poss <= 0:
+                return None
+            def values(a, b, side):
+                paint = float(a['pointsInPaint'])
+                threes = box[side][3]
+                orb = float(a['offensiveRebounds'])
+                drb = float(b['defensiveRebounds'])
+                if orb + drb <= 0:
+                    raise ValueError('missing rebound opportunities')
+                return (100 * paint / poss, 300 * threes / poss, 100 * orb / (orb + drb))
+            profiles.append(values(own, other, team) + values(other, own, opponent))
+        return tuple(sum(row[i] for row in profiles) / len(profiles) for i in range(6))
+    except (OSError, KeyError, TypeError, ValueError, IndexError, ZeroDivisionError):
+        return None
+
+
+def matchup_sample(away, home, baseline, cutoff, pool):
+    season = cutoff.year + int(cutoff.month >= 7)
+    a, h = pool.map(lambda team: style_profile(str(team['id']), season, cutoff), (away, home))
+    if a is None or h is None:
+        return None
+    # Compare each offense to its specific opponent's defensive allowance.
+    away_expected = [(a[i] + h[i+3]) / 2 for i in range(3)]
+    home_expected = [(h[i] + a[i+3]) / 2 for i in range(3)]
+    gap = sum(x-y for x,y in zip(home_expected, away_expected)) / 3
+    return dict(matchup=dict(away=round(sum(away_expected)/3,2), home=round(sum(home_expected)/3,2)),
+                components=dict(paint=round(home_expected[0]-away_expected[0],2),
+                                perimeter=round(home_expected[1]-away_expected[1],2),
+                                rebounding=round(home_expected[2]-away_expected[2],2)),
+                baseline=baseline, adjusted=max(0.,min(1.,baseline+max(-.05,min(.05,gap*.005)))))
+
+
 def quality_snapshot(away, home, baseline, cutoff, pool):
     if baseline is None:
         return {}
@@ -343,6 +411,9 @@ def quality_snapshot(away, home, baseline, cutoff, pool):
         scale = .002 if key == 'schedule_strength' else .005
         output[key] = dict(matchup=dict(away=round(a[key],2),home=round(h[key],2)),
                            baseline=baseline, adjusted=max(0.,min(1.,baseline+max(-.05,min(.05,gap*scale)))))
+    matchup = matchup_sample(away, home, baseline, cutoff, pool)
+    if matchup is not None:
+        output['matchup_advantage'] = matchup
     return output
 
 def quality_report(games):
@@ -434,8 +505,14 @@ def refined_snapshot(game, injuries, completed, row, pool):
     away,home = game['away'],game['home']
     now,tip = instant(row['at']),instant(game['date'])
     a,h = [refined_history(str(t['id']),completed,now,tip) for t in (away,home)]
+    # Use season history for both sides, with the original archive as a fallback.
+    season = now.year + int(now.month >= 7)
+    away_form, home_form = pool.map(lambda t: historical_form(str(t['id']), season, now), (away,home))
+    form = difference(home_form, away_form)
+    if form is None:
+        form = difference(h[0], a[0])
     absence = list(pool.map(lambda t: refined_absence(t,injuries.get(str(t['id']))), (away,home)))
-    return dict(injury_impact_v2=difference(*absence), recent_form_v2=difference(h[0],a[0]),
+    return dict(injury_impact_v2=difference(*absence), recent_form_v2=form,
                 fatigue_v2=difference(h[1],a[1]))
 
 def adaptive_adjustments(entry):
@@ -452,12 +529,16 @@ def adaptive_adjustments(entry):
         sample = entry.get('refined', {}).get(key)
         if sample and instant(sample['at']) < instant(entry['tip']):
             add(key,scale*sample['value'],sample['baseline'])
-    add('market', None if f.get('market') is None else .25*(.5+f['market']-base))
+    market_row = row if f.get('market') is not None else entry.get('latest', {})
+    market = market_row.get('features', {}).get('market')
+    market_base = market_row.get('baseline')
+    if market is not None and market_base is not None and market_row.get('at') and instant(market_row['at']) < instant(entry['tip']):
+        add('market', .25*(.5+market-market_base), market_base)
     rim = entry.get('rim_size')
-    if rim:
+    if rim and rim.get('at') and instant(rim['at']) < instant(entry['tip']):
         add('rim_size', rim['with_size']-rim['baseline'], rim['baseline'])
     for key, sample in entry.get('quality', {}).items():
-        if key in QUALITY_FIELDS:
+        if key in QUALITY_FIELDS and sample.get('at') and instant(sample['at']) < instant(entry['tip']):
             add(key, sample['adjusted']-sample['baseline'], sample['baseline'])
     return out
 
@@ -481,7 +562,8 @@ def adaptive_policy(games):
             gain = sum((p-y)**2-(max(.05,min(.95,p+d))-y)**2 for _,(p,d),y in window)/len(window)
             tier, weight = ('High',3) if gain >= .005 else ('Medium',2) if gain >= .002 else ('Low',1) if gain >= .0005 else ('Not qualified',0)
         output[key] = dict(games=n,checkpoint=checkpoint,tier=tier,weight=weight,brier_gain=round(gain,6) if gain is not None else None)
-    output['matchup_advantage'] = dict(games=0,checkpoint=0,tier='Awaiting data',weight=0,brier_gain=None)
+    if output['matchup_advantage']['games'] == 0:
+        output['matchup_advantage']['tier'] = 'Awaiting data'
     return output
 
 def capture(pool):
