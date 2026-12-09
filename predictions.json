@@ -9285,7 +9285,7 @@
   },
   "Basketball/college/401923326": {
     "recorded": "2026-12-08T10:56:00.276795+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Basketball",
@@ -10814,7 +10814,7 @@
   },
   "Basketball/college/401925951": {
     "recorded": "2026-12-08T10:56:00.276816+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Basketball",
