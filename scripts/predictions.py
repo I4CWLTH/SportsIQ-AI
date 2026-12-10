@@ -2,6 +2,7 @@ import concurrent.futures
 import datetime as dt
 import json
 import pathlib
+import subprocess
 import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
@@ -21,7 +22,17 @@ def slate(job):
     sport, level, day = job
     params = dict(sport=sport, level=level, date=day)
     result = []
-    for game in fetch('games', **params)['games']:
+    games = fetch('games', **params)['games']
+    if sport == 'Basketball' and level == 'pro':
+        try:
+            completed = subprocess.run(
+                ['node', 'scripts/apply_nba_adaptive.mjs'],
+                input=json.dumps(games), capture_output=True, text=True,
+                timeout=15, check=True)
+            games = json.loads(completed.stdout)
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            print(f'NBA adaptive local archive unavailable; using API predictions: {error}')
+    for game in games:
         pick = game['probability']
         if pick is None and game['status'] == 'Scheduled' and instant(game['date']) > dt.datetime.now(dt.timezone.utc):
             try:
@@ -54,6 +65,17 @@ def main():
                     side = 'home' if pick >= .5 else 'away'
                     records[key] = dict(slate=job, side=side, team=game[side]['name'],
                                         recorded=now.isoformat(), result=None)
+                    if job[:2] == ('Basketball', 'pro') and isinstance(game.get('probability'), (int, float)):
+                        adaptive = game.get('adaptive') or {}
+                        shadow = adaptive.get('shadow') or {}
+                        signals = [name for name, value in adaptive.get('signals', {}).items()
+                                   if value.get('used')]
+                        records[key].update(
+                            probability=pick,
+                            baseline_probability=game.get('baselineProbability', pick),
+                            model='adaptive' if shadow.get('used') or signals else 'baseline',
+                            shadow_weight=shadow.get('weight', 0),
+                            qualified_signals=signals)
                 elif row is not None and row['result'] is None:
                     status = game['status'].lower()
                     if status.startswith('final') and ' – ' in game['score']:
