@@ -1,0 +1,36 @@
+name: NBA adaptive integration tests
+on:
+  push:
+    branches:
+      - 'dev/nba-pilot-pick-integration'
+      - main
+    paths:
+      - 'nba-adaptive.js'
+      - 'server.js'
+      - 'scripts/apply_nba_adaptive.mjs'
+      - 'scripts/predictions.py'
+      - 'tests/**'
+      - '.github/workflows/nba-adaptive-tests.yml'
+  pull_request:
+    paths:
+      - 'nba-adaptive.js'
+      - 'server.js'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/nba-adaptive-tests.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --check server.js
+      - run: node --test tests/nba-adaptive.test.mjs
+      - run: python3 -m unittest discover -s tests -p test_nba_prediction_integration.py
