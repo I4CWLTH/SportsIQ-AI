@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "start": "node server.js",
-    "postinstall": "node scripts/practice-integration-check.mjs"
+    "postinstall": "node scripts/practice-integration-check.mjs && node --test scripts/odds-shadow.test.mjs",
+    "test:odds": "node --test scripts/odds-shadow.test.mjs"
   },
   "engines": {
     "node": ">=20"
