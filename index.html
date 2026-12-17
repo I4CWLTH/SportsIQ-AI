@@ -196,6 +196,7 @@
   <header class="calendar-bar"><h2 id="calendarTitle">Practice P&amp;L</h2><form method="dialog"><button aria-label="Close calendar">Close</button></form></header>
   <p id="calendarBalance" aria-live="polite"></p>
   <div class="calendar-bar"><button type="button" id="calendarPrevious" aria-label="Previous month">‹</button><h3 id="calendarMonth"></h3><button type="button" id="calendarNext" aria-label="Next month">›</button></div>
+  <button type="button" id="calendarView" aria-pressed="false">Monthly view</button>
   <p id="calendarTotals"></p>
   <div class="calendar-grid" id="calendarGrid"></div>
   <p id="calendarDay" aria-live="polite"></p>
@@ -1353,7 +1354,7 @@ async function gradePracticeBets(bets){
 const practiceCalendar=document.getElementById('practiceCalendar');
 const calendarDate=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit'});
 const calendarMonthLabel=new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
-let calendarMonth, calendarSelected, calendarBets=[];
+let calendarMonth, calendarSelected, calendarBets=[], calendarYearView=false;
 function calendarGameDay(bet){
   const kickoff=new Date(bet.kickoff);
   if(bet.kickoff&&Number.isFinite(+kickoff))return calendarDate.format(kickoff);
@@ -1380,6 +1381,41 @@ function renderPracticeCalendar(){
   const month=calendarMonth.toISOString().slice(0,7);
   document.getElementById('calendarMonth').textContent=calendarMonthLabel.format(calendarMonth);
   document.getElementById('calendarBalance').textContent='Starting balance '+usd(startingBalance)+' · Settled balance '+usd(startingBalance+allNet)+' · All-time net '+calendarSigned(allNet)+' · Available '+usd(practiceBalance(calendarBets));
+  const gridView=document.getElementById('calendarGrid');
+  gridView.style.gridTemplateColumns=calendarYearView?'repeat(3,minmax(0,1fr))':'';
+  document.getElementById('calendarView').textContent=calendarYearView?'Daily view':'Monthly view';
+  document.getElementById('calendarView').setAttribute('aria-pressed',String(calendarYearView));
+  document.getElementById('calendarPrevious').setAttribute('aria-label',calendarYearView?'Previous year':'Previous month');
+  document.getElementById('calendarNext').setAttribute('aria-label',calendarYearView?'Next year':'Next month');
+  if(calendarYearView){
+    const year=calendarMonth.getUTCFullYear();
+    const monthly=Array.from({length:12},()=>({won:0,lost:0,count:0}));
+    for(const [day,totals] of dayTotals){
+      if(day.slice(0,4)!==String(year))continue;
+      const item=monthly[Number(day.slice(5,7))-1];
+      if(!item)continue;
+      item.won+=totals.won;item.lost+=totals.lost;item.count+=totals.count;
+    }
+    const net=monthly.reduce((sum,item)=>sum+item.won-item.lost,0);
+    document.getElementById('calendarMonth').textContent=String(year);
+    document.getElementById('calendarTotals').textContent='Year net '+calendarSigned(net)+(undated?' · '+undated+' settled without a game date':'');
+    gridView.replaceChildren();
+    monthly.forEach((item,i)=>{
+      const date=new Date(Date.UTC(year,i,1));
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=new Intl.DateTimeFormat('en-US',{month:'long',timeZone:'UTC'}).format(date);
+      const amount=document.createElement('strong');
+      const net=item.won-item.lost;
+      amount.className=net>0?'gain':net<0?'loss':'';
+      amount.textContent=item.count?calendarSigned(net):'No settled bets';
+      button.append(amount);
+      button.onclick=()=>{calendarMonth=date;calendarSelected=null;calendarYearView=false;renderPracticeCalendar()};
+      gridView.append(button);
+    });
+    document.getElementById('calendarDay').textContent='Select a month to see daily results. Game dates are Eastern time.';
+    return;
+  }
   let won=0,lost=0;
   for(const [day,totals] of dayTotals){
     if(day.slice(0,7)!==month)continue;
@@ -1426,7 +1462,9 @@ function renderCalendarDay(dayTotals){
     ?calendarSelected+' · '+(totals?'Won '+usd(totals.won)+' · Lost '+usd(totals.lost)+' · Net '+calendarSigned(totals.won-totals.lost)+' · '+totals.count+' settled':'No settled bets')
     :'Select a day to see winnings and losses. Game dates are Eastern time.';
 }
+document.getElementById('calendarView').onclick=()=>{calendarYearView=!calendarYearView;renderPracticeCalendar()};
 document.getElementById('openPracticeCalendar').onclick=()=>{
+  calendarYearView=false;
   calendarSelected=calendarDate.format(new Date());
   calendarMonth=new Date(calendarSelected.slice(0,7)+'-01T00:00:00Z');
   practiceCalendar.showModal();
@@ -1435,7 +1473,8 @@ document.getElementById('openPracticeCalendar').onclick=()=>{
 };
 for(const [id,offset] of [['calendarPrevious',-1],['calendarNext',1]]){
   document.getElementById(id).onclick=()=>{
-    calendarMonth.setUTCMonth(calendarMonth.getUTCMonth()+offset);
+    if(calendarYearView)calendarMonth.setUTCFullYear(calendarMonth.getUTCFullYear()+offset);
+    else calendarMonth.setUTCMonth(calendarMonth.getUTCMonth()+offset);
     calendarSelected=null;
     renderPracticeCalendar();
   };
