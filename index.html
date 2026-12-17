@@ -191,7 +191,7 @@
 </style></head><body><div class="shell"><header class="top"><div class="logo">SPORTSIQ <b>AI</b> <span style="font-size:11px;color:#9aabca;letter-spacing:2px">/ ARENA</span></div><div class="status"><i class="pulse"></i> INTELLIGENCE PLATFORM · PREVIEW</div></header><section class="hero"><div class="arena-hero-copy"><div class="eyebrow">THE NEXT GENERATION OF SPORTS INTELLIGENCE</div><h1>See beyond<br><span>the scoreboard.</span></h1><p class="sub">A new command center for matchup intelligence, evidence-backed forecasts, and transparent performance tracking. No invented games. No fictional odds.</p></div><div class="arena-reel" aria-label="Sports action photographs"><figure class="arena-shot active" aria-hidden="false" style="--focus:50% 30%"><img src="/arena-photos/basketball.webp" alt="Malcolm Thomas rises for a dunk" decoding="async" fetchpriority="high"><figcaption><strong>Basketball</strong><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Malcolm_Thomas_dunking.jpg">SD Dirk</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · resized and cropped</span></figcaption></figure><figure class="arena-shot" aria-hidden="true" style="--focus:52% 45%"><img data-src="/arena-photos/football.webp" alt="Wayne Knight runs into the end zone" decoding="async" ><figcaption><strong>Football</strong><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Wayne_Knight_touchdown_at_UCLA_Football_2026.jpg">Luis Ochea</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized and cropped</span></figcaption></figure><figure class="arena-shot" aria-hidden="true" style="--focus:50% 46%"><img data-src="/arena-photos/baseball.webp" alt="Kyle Schwarber swings at a pitch" decoding="async" ><figcaption><strong>Baseball</strong><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:2023-04-08_kyle_schwarber_swinging.jpg">Zach McHoul</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized and cropped</span></figcaption></figure><figure class="arena-shot" aria-hidden="true" style="--focus:50% 42%"><img data-src="/arena-photos/soccer.webp" alt="Players challenge for the ball in a soccer match" decoding="async" ><figcaption><strong>Soccer</strong><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Soccer_match.jpg">AngusConnaltyPhotos</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized and cropped</span></figcaption></figure><figure class="arena-shot" aria-hidden="true" style="--focus:53% 35%"><img data-src="/arena-photos/hockey.webp" alt="Trevor van Riemsdyk skates with the puck" decoding="async" ><figcaption><strong>Hockey</strong><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Forward_Trevor_van_Riemsdyk.jpg">All-Pro Reels</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> · resized and cropped</span></figcaption></figure><button type="button" class="arena-pause" aria-pressed="false" hidden>Pause photos</button></div></section><div class="bar" id="levels" role="group" aria-label="Competition level">
 <button class="sport" type="button" data-level="pro" aria-pressed="true">Professional</button>
 <button class="sport" type="button" data-level="college" aria-pressed="false">College</button>
-</div><nav class="bar" id="sports" aria-label="Choose sport"></nav><details id="practiceHistory" style="margin:8px 0 16px;border:1px solid #344768;border-radius:13px;background:#101b30"><summary style="cursor:pointer;padding:12px"><span class="practice-heading">Practice Bets <span id="practiceCountdown"></span></span></summary><div style="padding:0 12px 12px"><p class="practice-notice">🎰 Practice-only money. Not real wagers or cash payouts. These are your selected practice tickets, which may differ from Sports IQ's saved AI predictions. Practice win/loss and AI prediction accuracy are separate records. Results update from official final scores.</p><button type="button" id="openPracticeCalendar"><span class="practice-calendar-icon" aria-hidden="true"></span>P&amp;L Calendar</button><div id="practiceTotals" class="practice-totals" aria-live="polite"></div><div id="practiceAccount" class="evidence" aria-live="polite"></div><div id="practiceEntries" aria-live="polite"></div></div></details>
+</div><nav class="bar" id="sports" aria-label="Choose sport"></nav><details id="practiceHistory" style="margin:8px 0 16px;border:1px solid #344768;border-radius:13px;background:#101b30"><summary style="cursor:pointer;padding:12px"><span class="practice-heading">Practice Bets <span id="practiceCountdown"></span></span></summary><div style="padding:0 12px 12px"><p class="practice-notice">🎰 Practice-only money. Not real wagers or cash payouts. These are your selected practice tickets, which may differ from Sports IQ's saved AI predictions. Practice win/loss and AI prediction accuracy are separate records. Results update from official final scores.</p><button type="button" id="openPracticeCalendar"><span class="practice-calendar-icon" aria-hidden="true"></span>P&amp;L Calendar</button><div id="practiceTotals" class="practice-totals" aria-live="polite"></div><section id="oddsShadow" class="evidence" aria-live="polite" hidden></section><div id="practiceAccount" class="evidence" aria-live="polite"></div><div id="practiceEntries" aria-live="polite"></div></div></details>
 <dialog id="practiceCalendar" aria-labelledby="calendarTitle">
   <header class="calendar-bar"><h2 id="calendarTitle">Practice P&amp;L</h2><form method="dialog"><button aria-label="Close calendar">Close</button></form></header>
   <p id="calendarBalance" aria-live="polite"></p>
@@ -1176,6 +1176,7 @@ function renderPracticeAccount(){
       const {auth,sdk}=await getPracticeAuth();
       await sdk.signOut(auth);
       practiceAccount=null;
+      renderOddsShadow(null);
       await renderPracticeHistory();
     });
     let old=[];
@@ -1449,6 +1450,32 @@ function practicePlacedDay(bet){
   const placed=new Date(bet.placedAt);
   return bet.placedAt&&Number.isFinite(+placed)?calendarDate.format(placed):calendarGameDay(bet);
 }
+function renderOddsShadow(shadow){
+  const box=document.getElementById('oddsShadow');
+  box.replaceChildren();box.hidden=!shadow;
+  if(!shadow)return;
+  const title=document.createElement('h3');title.textContent='NBA odds-adjusted practice';box.append(title);
+  const note=document.createElement('p');note.className='practice-notice';
+  note.textContent='Paper only. New automatic NBA tickets with a named, pregame sportsbook quote. Historical and missing-quote tickets are excluded from the comparison.';box.append(note);
+  const totals=document.createElement('p');
+  const money=c=>usd(c/100);
+  totals.textContent=shadow.quoted+' quoted · '+shadow.unavailable+' unavailable · '+shadow.settled+' settled · '+shadow.pending+' pending';
+  box.append(totals);
+  const pnl=document.createElement('p');
+  pnl.textContent='Same settled tickets: fixed payout '+money(shadow.fixedNetCents)+' · Odds-adjusted '+money(shadow.oddsNetCents)+' · ROI '+(shadow.roi===null?'Not available':(shadow.roi*100).toFixed(2)+'%');
+  box.append(pnl);
+  if(!shadow.quoted){const empty=document.createElement('p');empty.textContent='Waiting for a verified pregame quote on a new automatic ticket.';box.append(empty);return;}
+  const detail=document.createElement('details');
+  const summary=document.createElement('summary');summary.textContent='Recent frozen moneylines';detail.append(summary);
+  const list=document.createElement('ul');list.className='practice-ledger';
+  for(const row of shadow.history||[]){
+    const li=document.createElement('li');li.className='practice-ticket';
+    const outcome=row.netCents===null?'Pending':money(row.netCents);
+    li.textContent=row.date+' · '+row.team+' · '+row.moneyline+' ('+row.book+') · '+outcome+' · '+(row.model||'Model not recorded')+' · Quote '+new Date(row.observedAt).toLocaleString('en-US',{timeZone:'America/Detroit'})+' ET';
+    list.append(li);
+  }
+  detail.append(list);box.append(detail);
+}
 let practiceRender=0;
 async function renderPracticeHistory(){
   const request=++practiceRender;
@@ -1459,6 +1486,7 @@ async function renderPracticeHistory(){
     try{account=await practiceRequest('ledger')}catch(error){if(error.status!==401)throw error}
     if(request!==practiceRender)return;
     practiceAccount=account||null;
+    renderOddsShadow(account?.oddsShadow);
     renderPracticeAccount();
     updateBetBadges();
     if(!account){
@@ -1533,7 +1561,7 @@ async function renderPracticeHistory(){
     }
     if(!bets.length)practiceEntries.textContent='No practice bets placed. Choose a future game to play.';
   }catch{
-    if(request===practiceRender){practiceAccount=null;renderPracticeAccount();if(practiceCalendar.open)document.getElementById('calendarDay').textContent='Practice history is unavailable.';practiceEntries.textContent='Practice accounts are temporarily unavailable.';totals.textContent='No practice totals available.'}
+    if(request===practiceRender){practiceAccount=null;renderOddsShadow(null);renderPracticeAccount();if(practiceCalendar.open)document.getElementById('calendarDay').textContent='Practice history is unavailable.';practiceEntries.textContent='Practice accounts are temporarily unavailable.';totals.textContent='No practice totals available.'}
   }
 }
 function renderPracticeTicket(bet){
