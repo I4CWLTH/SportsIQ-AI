@@ -1372,7 +1372,9 @@ function renderPracticeCalendar(){
     allNet+=won-lost;
     const day=calendarGameDay(bet);
     if(!day){undated++;continue}
-    const totals=dayTotals.get(day)||{won:0,lost:0,count:0};
+    const totals=dayTotals.get(day)||{won:0,lost:0,count:0,wins:0,losses:0};
+    if(bet.result==='win')totals.wins++;
+    if(bet.result==='loss')totals.losses++;
     totals.won+=won;
     totals.lost+=lost;
     totals.count++;
@@ -1389,12 +1391,12 @@ function renderPracticeCalendar(){
   document.getElementById('calendarNext').setAttribute('aria-label',calendarYearView?'Next year':'Next month');
   if(calendarYearView){
     const year=calendarMonth.getUTCFullYear();
-    const monthly=Array.from({length:12},()=>({won:0,lost:0,count:0}));
+    const monthly=Array.from({length:12},()=>({won:0,lost:0,count:0,wins:0,losses:0}));
     for(const [day,totals] of dayTotals){
       if(day.slice(0,4)!==String(year))continue;
       const item=monthly[Number(day.slice(5,7))-1];
       if(!item)continue;
-      item.won+=totals.won;item.lost+=totals.lost;item.count+=totals.count;
+      item.won+=totals.won;item.lost+=totals.lost;item.count+=totals.count;item.wins+=totals.wins;item.losses+=totals.losses;
     }
     const net=monthly.reduce((sum,item)=>sum+item.won-item.lost,0);
     document.getElementById('calendarMonth').textContent=String(year);
@@ -1410,19 +1412,25 @@ function renderPracticeCalendar(){
       amount.className=net>0?'gain':net<0?'loss':'';
       amount.textContent=item.count?calendarSigned(net):'No settled bets';
       button.append(amount);
+      const rate=document.createElement('span');
+      const decided=item.wins+item.losses;
+      rate.style.display='block';
+      rate.textContent=decided?((100*item.wins/decided).toFixed(1)+'% win rate · '+item.wins+'W / '+item.losses+'L'):'Win rate —';
+      button.append(rate);
       button.onclick=()=>{calendarMonth=date;calendarSelected=null;calendarYearView=false;renderPracticeCalendar()};
       gridView.append(button);
     });
-    document.getElementById('calendarDay').textContent='Select a month to see daily results. Game dates are Eastern time.';
+    document.getElementById('calendarDay').textContent='Select a month to see daily results. Win rate excludes pushes and pending bets. Game dates are Eastern time.';
     return;
   }
-  let won=0,lost=0;
+  let won=0,lost=0,wins=0,losses=0;
   for(const [day,totals] of dayTotals){
     if(day.slice(0,7)!==month)continue;
     won+=totals.won;
     lost+=totals.lost;
+    wins+=totals.wins;losses+=totals.losses;
   }
-  document.getElementById('calendarTotals').textContent='Month: won '+usd(won)+' · lost '+usd(lost)+' · net '+calendarSigned(won-lost)+(undated?' · '+undated+' settled without a game date':'');
+  document.getElementById('calendarTotals').textContent='Month: won '+usd(won)+' · lost '+usd(lost)+' · net '+calendarSigned(won-lost)+' · Win rate '+(wins+losses?(100*wins/(wins+losses)).toFixed(1)+'% ('+wins+'W / '+losses+'L)':'—')+(undated?' · '+undated+' settled without a game date':'');
   const grid=document.getElementById('calendarGrid');
   grid.replaceChildren();
   for(const weekday of ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']){
