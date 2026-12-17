@@ -188,6 +188,35 @@
 .signal-cards strong,.signal-cards small{display:block}
 .signal-cards small{color:#adbed5;line-height:1.4;margin-top:4px}
 .signal-cards .signal-source{color:var(--signal);font-size:11px;font-weight:650;letter-spacing:.035em}
+
+/* Practice P&L: isolated financial dashboard styling */
+#practiceCalendar{width:min(760px,calc(100% - 24px));padding:clamp(14px,3vw,26px);border:1px solid #304760;border-radius:20px;background:linear-gradient(155deg,#15283b,#0c1728 65%);box-shadow:0 24px 80px #0009;color:#dce8f5;overflow:auto}
+#practiceCalendar::backdrop{background:#050b16bb;backdrop-filter:blur(4px)}
+#practiceCalendar .calendar-bar{gap:12px;margin-bottom:14px}
+#calendarTitle{font-size:clamp(20px,4vw,27px);letter-spacing:-.03em;color:#e8f4ff}
+#calendarMonth{font-size:clamp(17px,3.5vw,23px);color:#a9e8e2;font-weight:750}
+#practiceCalendar button{appearance:none;font-family:inherit;cursor:pointer;transition:background .15s,border-color .15s}
+#practiceCalendar .calendar-bar button,#calendarView{background:#19334a;color:#c5e9f1;border:1px solid #36576c;border-radius:10px;padding:9px 14px;min-height:44px;font-size:13px;font-weight:700}
+#practiceCalendar #calendarPrevious,#practiceCalendar #calendarNext{font-size:24px;line-height:1;min-width:44px}
+#practiceCalendar #calendarView{display:block;width:100%;margin:0 0 12px;background:#163e43;color:#a6f5e5;border-color:#377e79}
+#practiceCalendar button:hover{background:#24465b;border-color:#6db8b5}
+#practiceCalendar button:focus-visible{outline:2px solid #8ce9df;outline-offset:2px}
+#calendarBalance,#calendarTotals,#calendarDay{padding:12px 14px;border:1px solid #2a4057;border-radius:12px;background:#101e30;font-size:13px;line-height:1.6;color:#b9cde0;margin:10px 0 14px;font-variant-numeric:tabular-nums}
+#calendarTotals{background:#122c38;border-color:#315c64;color:#c4f1e8;font-weight:700}
+#calendarDay{margin-bottom:0;color:#9eb4cb;font-size:12px}
+#practiceCalendar .calendar-grid{gap:6px}
+#practiceCalendar .calendar-grid>span{color:#8fa9c1;font-size:11px;padding:5px 0;font-weight:650}
+#practiceCalendar .calendar-grid button{background:#15263a;border:1px solid #30465e;border-radius:10px;color:#c9d9e9;min-height:62px;padding:8px 3px;font-size:clamp(10px,2.4vw,14px);font-weight:650;font-variant-numeric:tabular-nums}
+#practiceCalendar .calendar-grid button[aria-pressed=true]{border-color:#6ee0d0;background:#1a3c48;box-shadow:inset 0 0 0 1px #6ee0d0}
+#practiceCalendar .calendar-grid button:has(.gain){background:#12352f;border-color:#285a4c}
+#practiceCalendar .calendar-grid button:has(.loss){background:#362333;border-color:#644052}
+#practiceCalendar .calendar-grid strong{margin-top:5px;font-weight:800}
+#practiceCalendar .calendar-grid .gain{color:#75edb1}
+#practiceCalendar .calendar-grid .loss{color:#ff9aab}
+#practiceCalendar .calendar-grid button>span{font-size:clamp(10px,2.5vw,12px);color:#a9bfd3;margin-top:6px;line-height:1.4;font-weight:500}
+#practiceCalendar .calendar-grid.year-view button{min-height:100px;padding:12px 5px}
+#practiceCalendar .calendar-grid.year-view strong{font-size:clamp(14px,3.4vw,21px)}
+@media(max-width:420px){#practiceCalendar .calendar-grid{gap:3px}#practiceCalendar .calendar-grid button{padding:6px 2px;min-height:52px}#practiceCalendar .calendar-grid.year-view button{min-height:94px}}
 </style></head><body><div class="shell"><header class="top"><div class="logo">SPORTSIQ <b>AI</b> <span style="font-size:11px;color:#9aabca;letter-spacing:2px">/ ARENA</span></div><div class="status"><i class="pulse"></i> INTELLIGENCE PLATFORM · PREVIEW</div></header><section class="hero"><div class="arena-hero-copy"><div class="eyebrow">THE NEXT GENERATION OF SPORTS INTELLIGENCE</div><h1>See beyond<br><span>the scoreboard.</span></h1><p class="sub">A new command center for matchup intelligence, evidence-backed forecasts, and transparent performance tracking. No invented games. No fictional odds.</p></div><div class="arena-reel" aria-label="Sports action photographs"><figure class="arena-shot active" aria-hidden="false" style="--focus:50% 30%"><img src="/arena-photos/basketball.webp" alt="Malcolm Thomas rises for a dunk" decoding="async" fetchpriority="high"><figcaption><strong>Basketball</strong><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Malcolm_Thomas_dunking.jpg">SD Dirk</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · resized and cropped</span></figcaption></figure><figure class="arena-shot" aria-hidden="true" style="--focus:52% 45%"><img data-src="/arena-photos/football.webp" alt="Wayne Knight runs into the end zone" decoding="async" ><figcaption><strong>Football</strong><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Wayne_Knight_touchdown_at_UCLA_Football_2026.jpg">Luis Ochea</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized and cropped</span></figcaption></figure><figure class="arena-shot" aria-hidden="true" style="--focus:50% 46%"><img data-src="/arena-photos/baseball.webp" alt="Kyle Schwarber swings at a pitch" decoding="async" ><figcaption><strong>Baseball</strong><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:2023-04-08_kyle_schwarber_swinging.jpg">Zach McHoul</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized and cropped</span></figcaption></figure><figure class="arena-shot" aria-hidden="true" style="--focus:50% 42%"><img data-src="/arena-photos/soccer.webp" alt="Players challenge for the ball in a soccer match" decoding="async" ><figcaption><strong>Soccer</strong><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Soccer_match.jpg">AngusConnaltyPhotos</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized and cropped</span></figcaption></figure><figure class="arena-shot" aria-hidden="true" style="--focus:53% 35%"><img data-src="/arena-photos/hockey.webp" alt="Trevor van Riemsdyk skates with the puck" decoding="async" ><figcaption><strong>Hockey</strong><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Forward_Trevor_van_Riemsdyk.jpg">All-Pro Reels</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> · resized and cropped</span></figcaption></figure><button type="button" class="arena-pause" aria-pressed="false" hidden>Pause photos</button></div></section><div class="bar" id="levels" role="group" aria-label="Competition level">
 <button class="sport" type="button" data-level="pro" aria-pressed="true">Professional</button>
 <button class="sport" type="button" data-level="college" aria-pressed="false">College</button>
@@ -1385,6 +1414,7 @@ function renderPracticeCalendar(){
   document.getElementById('calendarBalance').textContent='Starting balance '+usd(startingBalance)+' · Settled balance '+usd(startingBalance+allNet)+' · All-time net '+calendarSigned(allNet)+' · Available '+usd(practiceBalance(calendarBets));
   const gridView=document.getElementById('calendarGrid');
   gridView.style.gridTemplateColumns=calendarYearView?'repeat(3,minmax(0,1fr))':'';
+  gridView.classList.toggle('year-view',calendarYearView);
   document.getElementById('calendarView').textContent=calendarYearView?'Daily view':'Monthly view';
   document.getElementById('calendarView').setAttribute('aria-pressed',String(calendarYearView));
   document.getElementById('calendarPrevious').setAttribute('aria-label',calendarYearView?'Previous year':'Previous month');
