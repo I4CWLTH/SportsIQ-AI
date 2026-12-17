@@ -2,6 +2,7 @@ import {randomUUID} from 'node:crypto';
 import {initializeApp} from 'firebase-admin/app';
 import {getAuth} from 'firebase-admin/auth';
 import pg from 'pg';
+import {freezeOddsShadow,summarizeOddsShadow} from './odds-shadow.js';
 
 const {DATABASE_URL, PUBLIC_ORIGIN, FIREBASE_PROJECT_ID, FIREBASE_API_KEY, FIREBASE_APP_ID, FIREBASE_AUTH_DOMAIN} = process.env;
 const ready = Boolean(DATABASE_URL && PUBLIC_ORIGIN && FIREBASE_PROJECT_ID && FIREBASE_API_KEY && FIREBASE_APP_ID);
@@ -62,7 +63,7 @@ async function grade(rows,loadGames,account){
     [account,bet.ticketId,JSON.stringify({result,finalScore:game.score})]);
   }));
 }
-export function startNbaPracticeAutoPicks(loadGames, loadPicks) {
+export function startNbaPracticeAutoPicks(loadGames, loadPicks, loadQuote=()=>null) {
   const accountId = process.env.NBA_PRACTICE_AUTO_ACCOUNT_ID;
   if (!ready || !/^[0-9a-f-]{36}$/i.test(accountId || '')) return;
 
@@ -99,6 +100,10 @@ export function startNbaPracticeAutoPicks(loadGames, loadPicks) {
           const data = {ticketId, gameId, sport: 'Basketball', level: 'pro', date,
             side: pick.side, units, pick: pick.team, matchup: game.away.name + ' vs ' + game.home.name,
             kickoff: game.date, placedAt: new Date().toISOString(), source: 'nba-auto-pick'};
+          // Freeze the contemporaneous quote only for NEW tickets; never backfill or reprice.
+          // Capture failure does not block the existing fixed-payout paper ticket.
+          try { data.oddsShadow=freezeOddsShadow(loadQuote(gameId),data,pick); }
+          catch { data.oddsShadow=freezeOddsShadow(null,data,pick); }
           await db.query('INSERT INTO practice_tickets VALUES($1,$2,$3)', [accountId, ticketId, data]);
           funds -= units;
         }
@@ -150,7 +155,7 @@ export async function practiceAccounts(req,res,url,send,loadGames){
     if(route==='ledger'&&req.method==='GET'){
       await grade(await tickets(pool,user.id),loadGames,user.id);
       const rows=await tickets(pool,user.id);
-      send(200,{email:user.email,imported:user.imported,tickets:rows,balance:balance(rows)});return true;
+      send(200,{email:user.email,imported:user.imported,tickets:rows,balance:balance(rows),oddsShadow:summarizeOddsShadow(rows)});return true;
     }
     if(req.method==='POST'&&['place','cancel','import'].includes(route)){
       const input=await body(req);
@@ -210,3 +215,4 @@ export async function practiceAccounts(req,res,url,send,loadGames){
   }
   return true;
 }
+
