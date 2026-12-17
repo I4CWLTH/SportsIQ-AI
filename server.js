@@ -1,5 +1,6 @@
 import {adaptivePick} from './nba-adaptive.js';
 import {practiceAccounts, startNbaPracticeAutoPicks} from './practice-accounts.js';
+import {extractPregameMoneyline} from './odds-shadow.js';
 import http from 'node:http';
 import {readFileSync} from 'node:fs';
 const sports=['Basketball','Football','Baseball','Soccer','Hockey','Cricket'];
@@ -13,6 +14,15 @@ const collegeConfig = {
 };
 const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
 const cache=new Map();
+// Only the paper ledger reads these quotes; the predictor and public game payload never do.
+const practiceQuotes=new Map();
+function capturePracticeQuotes(events, observedAt){
+  for(const [id,quote] of practiceQuotes)if(Date.parse(quote.kickoff)<=Date.now()||Date.now()-Date.parse(quote.observedAt)>180000)practiceQuotes.delete(id);
+  for(const event of Array.isArray(events)?events:[]){
+    const key=String(event?.id), quote=extractPregameMoneyline(event,observedAt);
+    if(quote)practiceQuotes.set(key,quote);else practiceQuotes.delete(key);
+  }
+}
 const arenaPhotos=new Map(['basketball','football','baseball','soccer','hockey'].map(sport=>[
   '/arena-photos/'+sport+'.webp',readFileSync(new URL('./arena-photos/'+sport+'.webp',import.meta.url)),
 ]));
@@ -51,7 +61,7 @@ function playerLeaders(competitor){
       category:stat.displayName,value:leader.displayValue,
     })));
 }
-async function games(sport,date,level){const feeds=level==='college'?collegeConfig:config;if(!Object.hasOwn(feeds,sport))return {games:[],available:false,message:sport==='Cricket'?'Cricket feed not configured; no fixtures will be invented.':'Unsupported sport'};if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('Invalid date');const key=level+sport+date;if(cache.has(key)&&Date.now()-cache.get(key).time<120000)return cache.get(key).value;const [kind,league,filter]=feeds[sport],ds=date.replaceAll('-','');const url='https://site.api.espn.com/apis/site/v2/sports/'+kind+'/'+league+'/scoreboard?dates='+ds+'&limit=100'+(filter?'&'+filter:'');const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),10000);let data;try{const res=await fetch(url,{signal:controller.signal,headers:{'user-agent':'SportsIQ-AI/1.0','accept':'application/json'}});if(!res.ok)throw Error('Provider returned '+res.status);data=await res.json()}finally{clearTimeout(timeout)}const mapped=(data.events||[]).map(e=>{const c=e.competitions?.[0]||{},home=c.competitors?.find(t=>t.homeAway==='home'),away=c.competitors?.find(t=>t.homeAway==='away');if(!home||!away)return null;const hr=record(home),ar=record(away),pre=e.status?.type?.state==='pre',factors=pre?(level==='college'&&sport==='Basketball'?recordFactors(ar,hr,1,c.neutralSite?0:.025):recordFactors(ar,hr)):null;return{id:e.id,date:e.date,neutralSite:c.neutralSite??null,state:e.status?.type?.state,status:e.status?.type?.description||'Scheduled',league:data.leagues?.[0]?.name||league,venue:c.venue?.fullName||'',home:{id:home.team?.id,name:home.team?.displayName||'Home',record:hr.text,leaders:pre?playerLeaders(home):[],color:home.team?.color||'',logo:home.team?.logo||''},away:{id:away.team?.id,name:away.team?.displayName||'Away',record:ar.text,leaders:pre?playerLeaders(away):[],color:away.team?.color||'',logo:away.team?.logo||''},factors,probability:factors?Math.max(.05,Math.min(.95,.5+factors.recordEdge+factors.homeEdge)):null,score:e.status?.type?.state==='pre'?'':away.score+' – '+home.score,source:e.links?.[0]?.href||'https://www.espn.com/'}}).filter(Boolean);if(sport==='Basketball'&&level==='pro'){try{const archive=await rimPilotArchive();for(const game of mapped)adaptivePick(game,archive)}catch{}}const value={games:mapped,seasonNotice:seasonNotice(data.leagues?.[0],league,date,mapped.length>0),available:true,message:'ESPN public scoreboard · '+(data.leagues?.[0]?.name||league),fetchedAt:new Date().toISOString()};cache.set(key,{time:Date.now(),value});return value}
+async function games(sport,date,level){const feeds=level==='college'?collegeConfig:config;if(!Object.hasOwn(feeds,sport))return {games:[],available:false,message:sport==='Cricket'?'Cricket feed not configured; no fixtures will be invented.':'Unsupported sport'};if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('Invalid date');const key=level+sport+date;if(cache.has(key)&&Date.now()-cache.get(key).time<120000)return cache.get(key).value;const [kind,league,filter]=feeds[sport],ds=date.replaceAll('-','');const url='https://site.api.espn.com/apis/site/v2/sports/'+kind+'/'+league+'/scoreboard?dates='+ds+'&limit=100'+(filter?'&'+filter:'');const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),10000);let data;try{const res=await fetch(url,{signal:controller.signal,headers:{'user-agent':'SportsIQ-AI/1.0','accept':'application/json'}});if(!res.ok)throw Error('Provider returned '+res.status);data=await res.json()}finally{clearTimeout(timeout)}if(sport==='Basketball'&&level==='pro')capturePracticeQuotes(data.events,new Date().toISOString());const mapped=(data.events||[]).map(e=>{const c=e.competitions?.[0]||{},home=c.competitors?.find(t=>t.homeAway==='home'),away=c.competitors?.find(t=>t.homeAway==='away');if(!home||!away)return null;const hr=record(home),ar=record(away),pre=e.status?.type?.state==='pre',factors=pre?(level==='college'&&sport==='Basketball'?recordFactors(ar,hr,1,c.neutralSite?0:.025):recordFactors(ar,hr)):null;return{id:e.id,date:e.date,neutralSite:c.neutralSite??null,state:e.status?.type?.state,status:e.status?.type?.description||'Scheduled',league:data.leagues?.[0]?.name||league,venue:c.venue?.fullName||'',home:{id:home.team?.id,name:home.team?.displayName||'Home',record:hr.text,leaders:pre?playerLeaders(home):[],color:home.team?.color||'',logo:home.team?.logo||''},away:{id:away.team?.id,name:away.team?.displayName||'Away',record:ar.text,leaders:pre?playerLeaders(away):[],color:away.team?.color||'',logo:away.team?.logo||''},factors,probability:factors?Math.max(.05,Math.min(.95,.5+factors.recordEdge+factors.homeEdge)):null,score:e.status?.type?.state==='pre'?'':away.score+' – '+home.score,source:e.links?.[0]?.href||'https://www.espn.com/'}}).filter(Boolean);if(sport==='Basketball'&&level==='pro'){try{const archive=await rimPilotArchive();for(const game of mapped)adaptivePick(game,archive)}catch{}}const value={games:mapped,seasonNotice:seasonNotice(data.leagues?.[0],league,date,mapped.length>0),available:true,message:'ESPN public scoreboard · '+(data.leagues?.[0]?.name||league),fetchedAt:new Date().toISOString()};cache.set(key,{time:Date.now(),value});return value}
 
 const injuryCache=new Map();
 const injuryLeagues=new Map([
@@ -326,4 +336,5 @@ startNbaPracticeAutoPicks(games, async () => {
   );
   if (!response.ok) throw new Error('Saved predictions are unavailable');
   return response.json();
-});
+}, gameId => practiceQuotes.get(String(gameId)) ?? null);
+
