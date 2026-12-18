@@ -5545,7 +5545,7 @@
   },
   "Basketball/college/401919026": {
     "recorded": "2026-12-16T12:55:30.505285+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Basketball",
@@ -8119,7 +8119,7 @@
   },
   "Basketball/college/401920813": {
     "recorded": "2026-12-16T12:55:30.505276+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -8691,7 +8691,7 @@
   },
   "Basketball/college/401920927": {
     "recorded": "2026-12-16T12:55:30.505272+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -11518,7 +11518,7 @@
   },
   "Basketball/college/401922513": {
     "recorded": "2026-12-16T12:55:30.505260+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -12046,7 +12046,7 @@
   },
   "Basketball/college/401924782": {
     "recorded": "2026-12-16T12:55:30.505282+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Basketball",
@@ -12761,7 +12761,7 @@
   },
   "Basketball/college/401925634": {
     "recorded": "2026-12-16T12:55:30.505279+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -18410,7 +18410,7 @@
     "probability": 0.42921324135659467,
     "qualified_signals": [],
     "recorded": "2026-12-16T12:55:25.839978+00:00",
-    "result": null,
+    "result": "Yes",
     "shadow_weight": 0.1,
     "side": "away",
     "slate": [
@@ -18426,7 +18426,7 @@
     "probability": 0.556114621632919,
     "qualified_signals": [],
     "recorded": "2026-12-16T12:55:25.840018+00:00",
-    "result": null,
+    "result": "Yes",
     "shadow_weight": 0.1,
     "side": "home",
     "slate": [
@@ -27402,7 +27402,7 @@
   },
   "Hockey/pro/401892946": {
     "recorded": "2026-12-16T12:55:27.307875+00:00",
-    "result": null,
+    "result": "No",
     "side": "home",
     "slate": [
       "Hockey",
@@ -27446,7 +27446,7 @@
   },
   "Hockey/pro/401892950": {
     "recorded": "2026-12-16T12:55:27.307895+00:00",
-    "result": null,
+    "result": "No",
     "side": "home",
     "slate": [
       "Hockey",
@@ -27457,7 +27457,7 @@
   },
   "Hockey/pro/401892951": {
     "recorded": "2026-12-16T12:55:27.307897+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Hockey",
