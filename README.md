@@ -20,8 +20,17 @@ The initial availability feature measures reported absent scoring leaders. Refin
 injury, form, fatigue, rim size, and team-quality signals are separately qualified.
 The NBA live API and scheduled saved-pick job share the same adaptive engine.
 A fixed 10% trained-model blend is enabled only with at least 25 graded pregame
-snapshots, better Brier score and no reduction in winner accuracy. Standalone
-signals require their own qualification; missing or unqualified signals have no
-weight. Corrections are bounded and the baseline remains the fallback. The
+snapshots, better Brier score and no reduction in winner accuracy. NBA impact-weighted v2 activates provisional High (3), Medium (2), Low (1) tiers in
+practice predictions now. High: replacement-adjusted injury impact, rest/road
+load and minutes-weighted interior size; medium: matchup, net rating and recent
+form; low: shooting, schedule strength and qualified market. Actual influence
+scales with measured advantage, not merely the tier. Correlated signals share
+group caps; total correction is limited to 12 percentage points and missing or
+stale measurements contribute zero. The designated-away history is a road-load
+proxy, not measured miles. Qualification remains tracked separately; original
+pilot snapshots are frozen, while injury/size refresh separately as reports
+change. Model version and applied contributions are recorded with new picks.
+These provisional weights are not validated probabilities or proof of profit.
+The baseline remains the fallback. The
 scheduled job applies the latest local archive before freezing new picks and
 records model provenance; existing saved picks are never rewritten.
