@@ -57,3 +57,12 @@ test('same-cohort ledger ignores legacy, manually placed, imported, cancelled an
   assert.equal(JSON.stringify(rows),before);
   assert.equal(summarizeOddsShadow([ticket]).roi,null);
 });
+
+test('weighted model provenance is frozen without changing payout logic',()=>{
+ const weighted={...pick,model_version:'nba-impact-weighted-v2',weighted_signals:{rim_size:{weight:3,delta:.025,qualified:false},bad:{weight:7,delta:4}}};
+ const s=freezeOddsShadow(quote,ticket,weighted);
+ assert.equal(s.prediction.modelVersion,'nba-impact-weighted-v2');
+ assert.deepEqual(s.prediction.weightedSignals,{rim_size:{weight:3,delta:.025,qualified:false}});
+ assert.equal(s.selectedOdds,shadow.selectedOdds);
+ assert.notEqual(s.prediction.fingerprint,shadow.prediction.fingerprint);
+});
