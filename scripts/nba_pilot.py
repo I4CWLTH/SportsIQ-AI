@@ -650,6 +650,32 @@ def capture(pool):
                     if captured < tip:
                         for metric, sample in quality.items():
                             entry.setdefault('quality', {}).setdefault(metric, dict(sample, at=captured.isoformat()))
+                # Keep the original pilot measurements frozen for qualification. Refresh a separate
+                # active injury/height snapshot when the reported absences change or it ages out.
+                signature = json.dumps([
+                    (str(team_id), bool(report.get('available')), sorted(
+                        (str(player.get('athleteId') or ''), player_name(player.get('name') or ''))
+                        for player in report.get('players', []) if player.get('out')))
+                    for team_id, report in sorted(injuries.items())
+                ], separators=(',', ':'))
+                active = entry.get('weighted_latest', {})
+                active_at = active.get('at')
+                refresh = (active.get('signature') != signature or not active_at or
+                           (observed-instant(active_at)).total_seconds() >= 12*3600)
+                if refresh and row['baseline'] is not None:
+                    absence = list(pool.map(lambda team: refined_absence(team, injuries.get(str(team['id']))),
+                                            (game['away'], game['home'])))
+                    impact = difference(*absence)
+                    size = rim_size_snapshot(away=game['away'], home=game['home'],
+                                             injuries=injuries, baseline=row['baseline'], pool=pool)
+                    measured = dt.datetime.now(dt.timezone.utc)
+                    if measured < tip:
+                        stamp = measured.isoformat()
+                        entry['weighted_latest'] = dict(
+                            at=stamp, signature=signature,
+                            injury_impact_v2=dict(value=impact, baseline=row['baseline'], at=stamp)
+                            if impact is not None and math.isfinite(impact) else None,
+                            rim_size=dict(size, at=stamp) if size is not None else None)
     data['adaptive_policy'] = adaptive_policy(games)
     data['quality_evaluation'] = quality_report(games)
     data['evaluation'] = {phase: report(games, phase) for phase in ('initial', 'latest')}

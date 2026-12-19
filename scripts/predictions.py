@@ -69,11 +69,16 @@ def main():
                         adaptive = game.get('adaptive') or {}
                         shadow = adaptive.get('shadow') or {}
                         signals = [name for name, value in adaptive.get('signals', {}).items()
-                                   if value.get('used')]
+                                   if value.get('used') and value.get('qualified', True)]
+                        weighted = {name: {'weight': value['weight'], 'delta': value['delta'],
+                                           'qualified': value.get('qualified', False)}
+                                    for name, value in adaptive.get('signals', {}).items() if value.get('used')}
                         records[key].update(
                             probability=pick,
                             baseline_probability=game.get('baselineProbability', pick),
-                            model='adaptive' if shadow.get('used') or signals else 'baseline',
+                            model='adaptive' if shadow.get('used') or weighted else 'baseline',
+                            model_version=adaptive.get('version'),
+                            weighted_signals=weighted,
                             shadow_weight=shadow.get('weight', 0),
                             qualified_signals=signals)
                 elif row is not None and row['result'] is None:
