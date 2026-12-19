@@ -48,6 +48,13 @@ export function freezeOddsShadow(quote, ticket, pick) {
     shadowWeight: Number.isFinite(pick?.shadow_weight) ? pick.shadow_weight : null,
     modelVersion: typeof pick?.model_version === 'string' ? pick.model_version : null
   };
+  // Preserve the pregame weighted-model attribution without touching settlement.
+  if(pick?.weighted_signals && typeof pick.weighted_signals==='object' && !Array.isArray(pick.weighted_signals)){
+    prediction.weightedSignals=Object.fromEntries(Object.entries(pick.weighted_signals)
+      .filter(([,v])=>[1,2,3].includes(v?.weight)&&Number.isFinite(v?.delta))
+      .sort(([a],[b])=>a.localeCompare(b))
+      .map(([k,v])=>[k,{weight:v.weight,delta:v.delta,qualified:v.qualified===true}]));
+  }
   prediction.fingerprint = createHash('sha256').update(JSON.stringify({...prediction, side:ticket.side, gameId:ticket.gameId})).digest('hex');
   const base = {schemaVersion:SCHEMA,placementAt:ticket.placedAt,prediction};
   const placed = time(ticket.placedAt), kickoff = time(ticket.kickoff), observed = time(quote?.observedAt);
