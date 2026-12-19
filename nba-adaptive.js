@@ -1,39 +1,98 @@
-// Apply only qualified signals with actual pregame snapshots. Keep a separate baseline for grading.
+// NBA weighted scoring v2: explicit provisional impact tiers, separate from empirical qualification.
+// A metric's tier caps its influence; its observed magnitude and direction determine the actual effect.
+export const MODEL_VERSION = 'nba-impact-weighted-v2';
+const finite = Number.isFinite;
+const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+const bounded = (x, cap) => finite(x) ? clamp(x, -cap, cap) : null;
+const delta = row => finite(row?.adjusted) && finite(row?.baseline) ? row.adjusted-row.baseline : null;
+const HOUR = 3600000;
+
+function roadLoad(archive, game, cutoff) {
+  // Designated away games are a road-load proxy, NOT actual travel miles.
+  const week = Date.parse(game.date)-7*24*HOUR;
+  const history = Object.values(archive?.completed??{}).filter(r =>
+    Array.isArray(r.teams) && r.teams.length===2 && Date.parse(r.tip)<cutoff &&
+    Date.parse(r.result_at)<cutoff);
+  if (!history.some(r=>Date.parse(r.tip)<=week)) return null;
+  const teamLoad = id => {
+    const rows=history.filter(r=>r.teams.some(t=>String(t)===String(id)) && Date.parse(r.tip)>=week)
+      .sort((a,b)=>Date.parse(b.tip)-Date.parse(a.tip));
+    // Avoid interpreting incomplete coverage as zero road games.
+    if(rows.length<2)return null;
+    const away=rows.filter(r=>String(r.teams[0])===String(id)).length;
+    let streak=0;
+    for(const r of rows){if(String(r.teams[0])!==String(id))break;streak++;}
+    return {away,streak};
+  };
+  const a=teamLoad(game.away?.id), h=teamLoad(game.home?.id);
+  if(!a||!h)return null;
+  return {delta:bounded(.006*(a.away-h.away)+.004*(a.streak-h.streak),.025),away:a,home:h};
+}
+
+export function impactSignals(game, archive, now=Date.now()){
+  const entry=archive?.games?.[game.id];
+  const cutoff=Math.min(now,Date.parse(game.date));
+  const policy=archive?.adaptive_policy??{};
+  const pregame=row=>row?.at && finite(Date.parse(row.at)) && Date.parse(row.at)<cutoff;
+  const match=row=>pregame(row) && String(row.teams?.[0]?.id)===String(game.away?.id)
+    && String(row.teams?.[1]?.id)===String(game.home?.id);
+  const matched=match(entry?.initial)||match(entry?.latest);
+  const read=(row,age=72)=>matched&&pregame(row)&&cutoff-Date.parse(row.at)<=age*HOUR?row:null;
+  const latestWeighted=matched&&pregame(entry?.weighted_latest)?entry.weighted_latest:null;
+  // A refreshed snapshot may explicitly mark a measurement unavailable. Never fall back to stale data then.
+  const injury=latestWeighted?read(latestWeighted.injury_impact_v2,54):read(entry?.refined?.injury_impact_v2,54);
+  const rim=latestWeighted?read(latestWeighted.rim_size,54):read(entry?.rim_size,54);
+  const fatigue=read(entry?.refined?.fatigue_v2), recent=read(entry?.refined?.recent_form_v2);
+  const road=matched?roadLoad(archive,game,cutoff):null;
+  const q=key=>read(entry?.quality?.[key]);
+  const marketRow=[entry?.latest,entry?.initial].find(r=>match(r)&&finite(r.features?.market)&&finite(r.baseline));
+  const evidence={};
+  const add=(key,weight,raw,cap,group,extra={})=>{
+    const validation=policy[key]??{};
+    const available=finite(raw);
+    const contribution=available ? bounded(raw*weight,cap) : null;
+    const used=available&&Math.abs(contribution)>=.0005;
+    evidence[key]={...validation,validationTier:validation.tier??'Pilot',
+      qualified:[1,2,3].includes(validation.weight),weight,tier:['','Low','Medium','High'][weight],
+      provisional:!([1,2,3].includes(validation.weight)),available,used,
+      delta:used?contribution:available?0:null,group,...extra};
+  };
+  // 3 = high impact. A star's replacement-adjusted production loss matters more than a reserve's.
+  add('injury_impact_v2',3,finite(injury?.value)? .025*injury.value:null,.06,'injury');
+  // Rest and schedule congestion are already in fatigue; road load is grouped, not an extra independent vote.
+  const f=finite(fatigue?.value)? .022*fatigue.value:null;
+  add('fatigue_v2',3,finite(f)||road? (f??0)+(road?.delta??0)/3:null,.055,'fatigue',
+    {roadLoad:road,restMeasured:finite(f)});
+  const height=finite(rim?.matchup?.home)&&finite(rim?.matchup?.away)?rim.matchup.home-rim.matchup.away:null;
+  add('rim_size',3,finite(height)? .006667*height:null,.06,'interior',{heightGapInches:height});
+  // Height and paint/rebounding overlap: cap the shared group rather than counting each edge as independent.
+  add('matchup_advantage',2,finite(delta(q('matchup_advantage')))? .40*delta(q('matchup_advantage')):null,.025,'interior');
+  add('net_rating',2,finite(delta(q('net_rating')))? .40*delta(q('net_rating')):null,.04,'performance');
+  add('recent_form_v2',2,finite(recent?.value)? .013*recent.value:null,.026,'performance');
+  add('shooting_efficiency',1,finite(delta(q('shooting_efficiency')))? .30*delta(q('shooting_efficiency')):null,.015,'context');
+  add('schedule_strength',1,finite(delta(q('schedule_strength')))? .30*delta(q('schedule_strength')):null,.01,'context');
+  const market=marketRow?.features?.market;
+  const marketDelta=[1,2,3].includes(policy.market?.weight)&&finite(market)&&finite(marketRow?.baseline)
+    ? .10*(.5+market-marketRow.baseline):null;
+  add('market',1,marketDelta,.01,'context');
+  // Cap absolute group exposure so correlated evidence cannot inflate certainty.
+  const groupCaps={injury:.06,fatigue:.055,interior:.06,performance:.04,context:.025};
+  for(const [group,cap] of Object.entries(groupCaps)){
+    const members=Object.values(evidence).filter(r=>r.used&&r.group===group);
+    const exposure=members.reduce((s,r)=>s+Math.abs(r.delta),0);
+    if(exposure>cap)for(const r of members)r.delta*=cap/exposure;
+  }
+  const sum=Object.values(evidence).reduce((s,r)=>s+(r.used?r.delta:0),0);
+  return {evidence,correction:sum};
+}
+
 export function adaptivePick(game, archive, now=Date.now()){
-  if(game.state!=='pre'||!Number.isFinite(game.probability))return;
-  const entry=archive?.games?.[game.id], policy=archive?.adaptive_policy;
-  if(!policy)return;
+  if(game.state!=='pre'||!finite(game.probability)||!finite(Date.parse(game.date)))return;
+  if(!archive?.games)return;
   const base=game.probability;
   game.baselineProbability=base;
-  const initial=entry?.initial, f=initial?.features??{}, samples=entry?.quality??{};
-  const finite=Number.isFinite;
-  const cutoffTime=Math.min(now,Date.parse(game.date));
-  const pregame=sample=>sample?.at&&Date.parse(sample.at)<cutoffTime;
-  const marketRow=finite(f.market)&&pregame(initial)?initial:entry?.latest;
-  const market=marketRow?.features?.market;
-  const values={
-    availability:finite(f.availability)?.05*f.availability:null,
-    form_rest:finite(f.form)&&finite(f.rest)?.04*f.form+.02*f.rest:null,
-    market:pregame(marketRow)&&finite(market)&&finite(marketRow?.baseline)?.25*(.5+market-marketRow.baseline):null,
-    rim_size:pregame(entry?.rim_size)?entry.rim_size.with_size-entry.rim_size.baseline:null,
-    ...Object.fromEntries(Object.entries(samples).filter(([,row])=>pregame(row)).map(([key,row])=>[key,row.adjusted-row.baseline]))
-  };
-  // Refined pilots use frozen, pre-tip snapshots and their own qualification history.
-  for(const [key,scale] of [['injury_impact_v2',.05],['recent_form_v2',.04],['fatigue_v2',.02]]){
-    const sample=entry?.refined?.[key];
-    values[key]=finite(sample?.value)&&Date.parse(sample.at)<Math.min(now,Date.parse(game.date))
-      ?scale*sample.value:null;
-  }
-  const evidence={};
-  let sum=0,weightSum=0;
-  for(const [key,row] of Object.entries(policy)){
-    const delta=values[key], weight=!['availability','form_rest'].includes(key)&&[1,2,3].includes(row.weight)?row.weight:0;
-    const used=weight>0&&finite(delta);
-    if(used){sum+=weight*Math.max(-.05,Math.min(.05,delta));weightSum+=weight;}
-    evidence[key]={...row,used,delta:used?delta:null};
-  }
-  // Limit combined correction to avoid correlated signals amplifying one another.
-  const correction=weightSum?Math.max(-.08,Math.min(.08,sum/Math.max(3,weightSum/2))):0;
+  const entry=archive.games[game.id];
+  const {evidence,correction}=impactSignals(game,archive,now);
   // Evaluate the fixed 10% shadow blend against frozen pregame baselines.
   // Only completed games known before this prediction may qualify the blend.
   const tip=Date.parse(game.date);
@@ -58,10 +117,17 @@ export function adaptivePick(game, archive, now=Date.now()){
     &&latest.shadow_probability>=0&&latest.shadow_probability<=1
     &&observed<cutoff&&now-observed<=24*60*60*1000;
   const aiCorrection=usable?.1*(latest.shadow_probability-base):0;
-  game.probability=Math.max(.05,Math.min(.95,base+Math.max(-.08,Math.min(.08,correction+aiCorrection))));
-  game.adaptive={signals:evidence,correction:game.probability-base,baseline:base,
+
+  const combined=correction+aiCorrection;
+  const boundedCorrection=clamp(combined,-.12,.12);
+  const final=clamp(base+boundedCorrection,.05,.95);
+  const factor=combined===0?1:(final-base)/combined;
+  for(const row of Object.values(evidence))if(row.used)row.delta*=factor;
+  game.probability=final;
+  game.adaptive={version:MODEL_VERSION,signals:evidence,correction:final-base,baseline:base,
+    provisional:true,maxCorrection:.12,
     shadow:{used:usable,weight:usable?.1:0,probability:usable?latest.shadow_probability:null,
-      correction:aiCorrection,validationGames:graded.length,eligible,
+      correction:aiCorrection*factor,validationGames:graded.length,eligible,
       baselineBrier:graded.length?baseLoss/graded.length:null,
       blendBrier:graded.length?blendLoss/graded.length:null}};
 }
