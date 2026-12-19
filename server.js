@@ -242,7 +242,8 @@ if(u.pathname==='/api/nba/rim-size-pilot'){
   if(!/^\d{1,12}$/.test(id))return send(400,{error:'Invalid game ID'});
   try{
     const archive=await rimPilotArchive();
-    const row=archive.games?.[id]?.rim_size;
+    const entry=archive.games?.[id];
+    const row=entry?.weighted_latest ? entry.weighted_latest.rim_size : entry?.rim_size;
     return send(200,{matchup:row?.matchup??null,evaluation:archive.rim_size_evaluation??{games:0,target:100}});
   }catch{return send(503,{error:'Pilot data unavailable'})}
 }
