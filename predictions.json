@@ -1035,7 +1035,7 @@
   },
   "Basketball/college/401909560": {
     "recorded": "2026-12-19T14:42:11.636540+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -1189,7 +1189,7 @@
   },
   "Basketball/college/401909703": {
     "recorded": "2026-12-19T14:42:11.636543+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Basketball",
@@ -3928,7 +3928,7 @@
   },
   "Basketball/college/401912237": {
     "recorded": "2026-12-19T14:42:11.636536+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -6436,7 +6436,7 @@
   },
   "Basketball/college/401919045": {
     "recorded": "2026-12-19T14:42:11.636558+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -9120,7 +9120,7 @@
   },
   "Basketball/college/401920779": {
     "recorded": "2026-12-19T14:42:11.636530+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Basketball",
@@ -9747,7 +9747,7 @@
   },
   "Basketball/college/401920910": {
     "recorded": "2026-12-19T14:42:11.636555+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Basketball",
@@ -9879,7 +9879,7 @@
   },
   "Basketball/college/401920928": {
     "recorded": "2026-12-19T14:42:11.636518+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -13157,7 +13157,7 @@
   },
   "Basketball/college/401923313": {
     "recorded": "2026-12-19T14:42:11.636551+00:00",
-    "result": null,
+    "result": "No",
     "side": "home",
     "slate": [
       "Basketball",
@@ -13311,7 +13311,7 @@
   },
   "Basketball/college/401923404": {
     "recorded": "2026-12-19T14:42:11.636547+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Basketball",
@@ -30939,7 +30939,7 @@
   },
   "Hockey/pro/401892970": {
     "recorded": "2026-12-19T14:42:07.432055+00:00",
-    "result": null,
+    "result": "No",
     "side": "home",
     "slate": [
       "Hockey",
