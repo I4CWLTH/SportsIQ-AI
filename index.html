@@ -193,6 +193,54 @@
 .signal-cards small{color:#adbed5;line-height:1.4;margin-top:4px}
 .signal-cards .signal-source{color:var(--signal);font-size:11px;font-weight:650;letter-spacing:.035em}
 
+/* NBA odds-adjusted practice: isolated, responsive performance dashboard */
+#oddsShadow{margin:16px 0;padding:clamp(12px,2.5vw,24px);border:1px solid #36536b;border-radius:16px;background:linear-gradient(135deg,#142b3c 0,#101e31 56%,#0d192a 100%);color:#e8f3ff;min-width:0}
+#oddsShadow[hidden]{display:none}
+.odds-dash-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.odds-dash-head h3{font-size:clamp(18px,3vw,24px);line-height:1.25;letter-spacing:-.02em;margin:0 0 6px;color:#e4f6ff}
+.odds-dash-head p{margin:0;color:#a9bfd4;font-size:12px;line-height:1.5;max-width:65ch}
+.odds-paper{flex:none;border:1px solid #51617b;border-radius:999px;padding:5px 10px;color:#c5d6e8;background:#142235;font-size:11px;font-weight:750;white-space:nowrap}
+.odds-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.odds-kpi{min-width:0;padding:clamp(11px,2vw,17px);border:1px solid #30485e;border-radius:12px;background:#101f30;display:flex;flex-direction:column;gap:7px}
+.odds-kpi.primary{border-color:#477e7a;background:linear-gradient(145deg,#173a3c,#112a34)}
+.odds-kpi-label{color:#acc2d7;font-size:11px;font-weight:700;line-height:1.3}
+.odds-kpi-value{color:#e7f3ff;font-size:clamp(17px,2.5vw,30px);font-weight:850;line-height:1.08;letter-spacing:-.045em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.odds-positive{color:#83edba!important}.odds-negative{color:#ff8a9b!important}
+.odds-kpi-hint{font-size:11px;line-height:1.35;color:#9fb4c9}
+.odds-coverage{margin-top:12px;padding:12px 14px;border:1px solid #30485e;border-radius:12px;background:#0c1a29}
+.odds-coverage-title{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.odds-coverage-title strong{font-size:14px;font-weight:750;color:#e5f2fb}
+.odds-coverage-title span{font-size:12px;color:#b5c9dc;font-variant-numeric:tabular-nums}
+.odds-progress{display:flex;height:7px;overflow:hidden;background:#23374b;border-radius:999px;margin-bottom:12px}
+.odds-progress-settled{background:#6bd4ac}.odds-progress-pending{background:#d5a85d}
+.odds-counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.odds-count{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;min-width:0}
+.odds-count strong{font-size:16px;line-height:1;color:#ecf6ff;font-variant-numeric:tabular-nums}
+.odds-count span{font-size:11px;color:#b3c7da;line-height:1.4}
+.odds-count.settled strong{color:#83edba}.odds-count.pending strong{color:#f1cb8c}
+.odds-history{margin-top:12px;border:1px solid #34516a;border-radius:12px;background:#0e1b2c;overflow:hidden}
+.odds-history>summary{cursor:pointer;padding:13px 14px;display:flex;align-items:center;gap:9px;min-height:44px;color:#dceaf7;font-size:14px;font-weight:750;list-style:none}
+.odds-history>summary::-webkit-details-marker{display:none}
+.odds-history>summary::before{content:'▸';color:#8adce0;display:inline-block;transition:transform .15s}
+.odds-history[open]>summary::before{transform:rotate(90deg)}
+.odds-history>summary:focus-visible{outline:2px solid #9ae7e1;outline-offset:-3px;border-radius:9px}
+.odds-history>summary:hover{background:#173145}
+.odds-history-count{margin-left:auto;color:#9fb7cd;font-size:11px;font-weight:600;white-space:nowrap}
+.odds-history-body{border-top:1px solid #30485e;padding:0 12px}
+.odds-history-labels,.odds-history-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:start}
+.odds-history-labels{padding:11px 0 8px;color:#9ab3cb;font-size:11px;font-weight:700;border-bottom:1px solid #30485e}
+.odds-history-list{list-style:none;margin:0;padding:0}
+.odds-history-row{padding:13px 0;border-bottom:1px solid #263c52;font-variant-numeric:tabular-nums}
+.odds-history-row:last-child{border-bottom:0}
+.odds-history-cell{min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}
+.odds-history-cell strong{font-size:13px;line-height:1.35;color:#e5f2ff;font-weight:750}
+.odds-history-cell small{font-size:11px;color:#a3bdd3;line-height:1.4}
+.odds-line-value{color:#a3dbe9!important;font-size:16px!important}
+.odds-outcome-label{font-size:11px;font-weight:700;color:#b7c9db}
+.odds-outcome-label.win{color:#83edba}.odds-outcome-label.loss{color:#ff8a9b}.odds-outcome-label.pending{color:#f1cb8c}
+.odds-empty{margin:12px 0 0;padding:13px;border-radius:10px;background:#0e1b2c;color:#b3c7da;font-size:13px}
+@media(max-width:800px){.odds-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){#oddsShadow{padding:11px}.odds-kpis{gap:8px}.odds-kpi{padding:11px}.odds-coverage{padding:11px}.odds-counts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.odds-history-labels{display:none}.odds-history-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.odds-history-row .odds-history-cell:nth-child(4){align-content:end}.odds-history-body{padding:0 10px}.odds-history>summary{padding:11px 10px}.odds-history-count{white-space:normal;text-align:right}}
 /* Practice P&L: isolated financial dashboard styling */
 #practiceCalendar{width:min(760px,calc(100% - 24px));padding:clamp(14px,3vw,26px);border:1px solid #304760;border-radius:20px;background:linear-gradient(155deg,#15283b,#0c1728 65%);box-shadow:0 24px 80px #0009;color:#dce8f5;overflow:auto}
 #practiceCalendar::backdrop{background:#050b16bb;backdrop-filter:blur(4px)}
@@ -224,7 +272,7 @@
 </style></head><body><div class="shell"><header class="top"><div class="logo">SPORTSIQ <b>AI</b> <span style="font-size:11px;color:#9aabca;letter-spacing:2px">/ ARENA</span></div><div class="status"><i class="pulse"></i> INTELLIGENCE PLATFORM · PREVIEW</div></header><section class="hero"><div class="arena-hero-copy"><div class="eyebrow">THE NEXT GENERATION OF SPORTS INTELLIGENCE</div><h1>See beyond<br><span>the scoreboard.</span></h1><p class="sub">A new command center for matchup intelligence, evidence-backed forecasts, and transparent performance tracking. No invented games. No fictional odds.</p></div><div class="arena-reel" aria-label="Sports action photographs"><figure class="arena-shot active" aria-hidden="false" style="--focus:50% 30%"><img src="/arena-photos/basketball.webp" alt="Malcolm Thomas rises for a dunk" decoding="async" fetchpriority="high"><figcaption><strong>Basketball</strong><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Malcolm_Thomas_dunking.jpg">SD Dirk</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · resized and cropped</span></figcaption></figure><figure class="arena-shot" aria-hidden="true" style="--focus:52% 45%"><img data-src="/arena-photos/football.webp" alt="Wayne Knight runs into the end zone" decoding="async" ><figcaption><strong>Football</strong><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Wayne_Knight_touchdown_at_UCLA_Football_2026.jpg">Luis Ochea</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized and cropped</span></figcaption></figure><figure class="arena-shot" aria-hidden="true" style="--focus:50% 46%"><img data-src="/arena-photos/baseball.webp" alt="Kyle Schwarber swings at a pitch" decoding="async" ><figcaption><strong>Baseball</strong><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:2023-04-08_kyle_schwarber_swinging.jpg">Zach McHoul</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized and cropped</span></figcaption></figure><figure class="arena-shot" aria-hidden="true" style="--focus:50% 42%"><img data-src="/arena-photos/soccer.webp" alt="Players challenge for the ball in a soccer match" decoding="async" ><figcaption><strong>Soccer</strong><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Soccer_match.jpg">AngusConnaltyPhotos</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized and cropped</span></figcaption></figure><figure class="arena-shot" aria-hidden="true" style="--focus:53% 35%"><img data-src="/arena-photos/hockey.webp" alt="Trevor van Riemsdyk skates with the puck" decoding="async" ><figcaption><strong>Hockey</strong><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Forward_Trevor_van_Riemsdyk.jpg">All-Pro Reels</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> · resized and cropped</span></figcaption></figure><button type="button" class="arena-pause" aria-pressed="false" hidden>Pause photos</button></div></section><div class="bar" id="levels" role="group" aria-label="Competition level">
 <button class="sport" type="button" data-level="pro" aria-pressed="true">Professional</button>
 <button class="sport" type="button" data-level="college" aria-pressed="false">College</button>
-</div><nav class="bar" id="sports" aria-label="Choose sport"></nav><details id="practiceHistory" style="margin:8px 0 16px;border:1px solid #344768;border-radius:13px;background:#101b30"><summary style="cursor:pointer;padding:12px"><span class="practice-heading">Practice Bets <span id="practiceCountdown"></span></span></summary><div style="padding:0 12px 12px"><p class="practice-notice">🎰 Practice-only money. Not real wagers or cash payouts. These are your selected practice tickets, which may differ from Sports IQ's saved AI predictions. Practice win/loss and AI prediction accuracy are separate records. Results update from official final scores.</p><button type="button" id="openPracticeCalendar"><span class="practice-calendar-icon" aria-hidden="true"></span>P&amp;L Calendar</button><div id="practiceTotals" class="practice-totals" aria-live="polite"></div><section id="oddsShadow" class="evidence" aria-live="polite" hidden></section><div id="practiceAccount" class="evidence" aria-live="polite"></div><div id="practiceEntries" aria-live="polite"></div></div></details>
+</div><nav class="bar" id="sports" aria-label="Choose sport"></nav><details id="practiceHistory" style="margin:8px 0 16px;border:1px solid #344768;border-radius:13px;background:#101b30"><summary style="cursor:pointer;padding:12px"><span class="practice-heading">Practice Bets <span id="practiceCountdown"></span></span></summary><div style="padding:0 12px 12px"><p class="practice-notice">🎰 Practice-only money. Not real wagers or cash payouts. These are your selected practice tickets, which may differ from Sports IQ's saved AI predictions. Practice win/loss and AI prediction accuracy are separate records. Results update from official final scores.</p><button type="button" id="openPracticeCalendar"><span class="practice-calendar-icon" aria-hidden="true"></span>P&amp;L Calendar</button><div id="practiceTotals" class="practice-totals" aria-live="polite"></div><section id="oddsShadow" aria-live="polite" aria-label="NBA odds-adjusted practice" hidden></section><div id="practiceAccount" class="evidence" aria-live="polite"></div><div id="practiceEntries" aria-live="polite"></div></div></details>
 <dialog id="practiceCalendar" aria-labelledby="calendarTitle">
   <header class="calendar-bar"><h2 id="calendarTitle">Practice P&amp;L</h2><form method="dialog"><button aria-label="Close calendar">Close</button></form></header>
   <p id="calendarBalance" aria-live="polite"></p>
@@ -1536,29 +1584,85 @@ function practicePlacedDay(bet){
 }
 function renderOddsShadow(shadow){
   const box=document.getElementById('oddsShadow');
+  const historyOpen=Boolean(box.querySelector('.odds-history[open]'));
   box.replaceChildren();box.hidden=!shadow;
   if(!shadow)return;
-  const title=document.createElement('h3');title.textContent='NBA odds-adjusted practice';box.append(title);
-  const note=document.createElement('p');note.className='practice-notice';
-  note.textContent='Paper only. New automatic NBA tickets with a named, pregame sportsbook quote. Historical and missing-quote tickets are excluded from the comparison.';box.append(note);
-  const totals=document.createElement('p');
-  const money=c=>usd(c/100);
-  totals.textContent=shadow.quoted+' quoted · '+shadow.unavailable+' unavailable · '+shadow.settled+' settled · '+shadow.pending+' pending';
-  box.append(totals);
-  const pnl=document.createElement('p');
-  pnl.textContent='Same settled tickets: fixed payout '+money(shadow.fixedNetCents)+' · Odds-adjusted '+money(shadow.oddsNetCents)+' · ROI '+(shadow.roi===null?'Not available':(shadow.roi*100).toFixed(2)+'%');
-  box.append(pnl);
-  if(!shadow.quoted){const empty=document.createElement('p');empty.textContent='Waiting for a verified pregame quote on a new automatic ticket.';box.append(empty);return;}
-  const detail=document.createElement('details');
-  const summary=document.createElement('summary');summary.textContent='Recent frozen moneylines';detail.append(summary);
-  const list=document.createElement('ul');list.className='practice-ledger';
-  for(const row of shadow.history||[]){
-    const li=document.createElement('li');li.className='practice-ticket';
-    const outcome=row.netCents===null?'Pending':money(row.netCents);
-    li.textContent=row.date+' · '+row.team+' · '+row.moneyline+' ('+row.book+') · '+outcome+' · '+(row.model||'Model not recorded')+' · Quote '+new Date(row.observedAt).toLocaleString('en-US',{timeZone:'America/Detroit'})+' ET';
-    list.append(li);
+  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+  const money=c=>Number.isFinite(c)?usd(c/100):'—';
+  const signed=c=>Number.isFinite(c)?(c>0?'+':'')+money(c):'—';
+  const tone=n=>!Number.isFinite(n)||n===0?'':n>0?' odds-positive':' odds-negative';
+  const count=n=>Number.isFinite(n)?n:0;
+  const quoted=count(shadow.quoted),unavailable=count(shadow.unavailable),settled=count(shadow.settled),pending=count(shadow.pending);
+  const head=el('header','odds-dash-head');
+  const heading=el('div');
+  heading.append(el('h3','','NBA odds-adjusted practice'),el('p','','Hypothetical results at verified pregame sportsbook odds. Only automatic NBA tickets with a frozen quote are included.'));
+  head.append(heading,el('span','odds-paper','Paper only'));
+  box.append(head);
+
+  const kpis=el('div','odds-kpis');
+  function kpi(label,value,hint,classes='',color=''){
+    const card=el('div','odds-kpi'+classes);
+    card.append(el('span','odds-kpi-label',label),el('strong','odds-kpi-value'+color,value),el('span','odds-kpi-hint',hint));
+    kpis.append(card);
   }
-  detail.append(list);box.append(detail);
+  const hasSettled=settled>0;
+  const roi=Number.isFinite(shadow.roi)?(shadow.roi>0?'+':'')+(shadow.roi*100).toFixed(2)+'%':'—';
+  kpi('Odds-adjusted net',hasSettled?signed(shadow.oddsNetCents):'—','At frozen sportsbook odds',' primary',hasSettled?tone(shadow.oddsNetCents):'');
+  kpi('Return on stake',roi,'Net profit ÷ settled stake',' primary',tone(shadow.roi));
+  kpi('Fixed-payout net',hasSettled?signed(shadow.fixedNetCents):'—','Same tickets at even money','',hasSettled?tone(shadow.fixedNetCents):'');
+  kpi('Total settled stake',money(shadow.stakeCents),'Excludes pending tickets');
+  box.append(kpis);
+
+  const coverage=el('section','odds-coverage');
+  const coverageTitle=el('div','odds-coverage-title');
+  let record=count(shadow.wins)+'W / '+count(shadow.losses)+'L';
+  if(count(shadow.pushes))record+=' / '+count(shadow.pushes)+'P';
+  coverageTitle.append(el('strong','','Ticket coverage'),el('span','',hasSettled?record+' · '+settled+' settled':'Awaiting settled results'));
+  coverage.append(coverageTitle);
+  const progress=el('div','odds-progress');
+  progress.setAttribute('role','img');
+  progress.setAttribute('aria-label',settled+' settled, '+pending+' pending out of '+quoted+' quoted tickets');
+  const completedBar=el('div','odds-progress-settled'),pendingBar=el('div','odds-progress-pending');
+  completedBar.style.width=(quoted?Math.min(100,settled/quoted*100):0)+'%';
+  pendingBar.style.width=(quoted?Math.min(100,pending/quoted*100):0)+'%';
+  progress.append(completedBar,pendingBar);
+  const counts=el('div','odds-counts');
+  for(const [value,label,cls] of [[quoted,'Quoted',''],[settled,'Settled',' settled'],[pending,'Pending',' pending'],[unavailable,'No quote','']]){
+    const item=el('div','odds-count'+cls);
+    item.append(el('strong','',String(value)),el('span','',label));counts.append(item);
+  }
+  coverage.append(progress,counts);box.append(coverage);
+  const rows=Array.isArray(shadow.history)?shadow.history:[];
+  if(!rows.length){
+    box.append(el('p','odds-empty',quoted?'Recent quote details are unavailable.':'Waiting for a verified pregame quote on a new automatic NBA ticket.'));
+    return;
+  }
+  const detail=el('details','odds-history');
+  detail.open=historyOpen;
+  const summary=el('summary');
+  summary.append(el('span','','Recent frozen moneylines'),el('span','odds-history-count',rows.length+' of '+quoted+' quoted'));
+  const body=el('div','odds-history-body');
+  const labels=el('div','odds-history-labels');
+  for(const label of ['Team / game date','Frozen odds / book','Result / net profit','Quote captured (ET)'])labels.append(el('span','',label));
+  labels.setAttribute('aria-hidden','true');
+  const list=el('ul','odds-history-list');
+  const quoteFormat=new Intl.DateTimeFormat('en-US',{timeZone:'America/Detroit',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+  for(const row of rows){
+    const item=el('li','odds-history-row');
+    const team=el('div','odds-history-cell');
+    team.append(el('strong','',row.team||'Team unavailable'),el('small','',row.date||'Date unavailable'));
+    const odds=el('div','odds-history-cell');
+    odds.append(el('strong','odds-line-value',row.moneyline||'—'),el('small','',row.book||'Book unavailable'));
+    const outcome=el('div','odds-history-cell');
+    const outcomeKey=row.netCents===null?'pending':['win','loss','push'].includes(row.result)?row.result:'settled';
+    const outcomeLabel={win:'Win',loss:'Loss',push:'Push',pending:'Pending',settled:'Settled'}[outcomeKey];
+    outcome.append(el('span','odds-outcome-label '+outcomeKey,outcomeLabel),el('strong',tone(row.netCents).trim(),row.netCents===null?'—':signed(row.netCents)),el('small','',Number.isFinite(row.units)?'Stake '+usd(row.units):'Stake unavailable'));
+    const quote=el('div','odds-history-cell');
+    const observed=new Date(row.observedAt);
+    quote.append(el('strong','',row.observedAt&&Number.isFinite(+observed)?quoteFormat.format(observed):'Quote time unavailable'),el('small','',row.model==='adaptive'?'Adaptive model':row.model==='baseline'?'Baseline model':row.model||'Model not recorded'));
+    item.append(team,odds,outcome,quote);list.append(item);
+  }
+  body.append(labels,list);detail.append(summary,body);box.append(detail);
 }
 function practiceHistorySummary(tickets,label){
   const summary=document.createElement('summary');
