@@ -1,0 +1,36 @@
+{
+  "evaluation": {
+    "baselineAccuracy": null,
+    "baselineBrier": null,
+    "baselineCorrect": 0,
+    "complete": false,
+    "coverage": {
+      "fatigue": 0,
+      "historical_learning": 0,
+      "home_court": 0,
+      "injury": 0,
+      "market": 0,
+      "matchup": 0,
+      "net_rating": 0,
+      "recent_form": 0,
+      "rim_size": 0,
+      "schedule_strength": 0,
+      "season_record": 0,
+      "shooting_efficiency": 0
+    },
+    "enhancedAccuracy": null,
+    "enhancedBrier": null,
+    "enhancedCorrect": 0,
+    "excluded": 0,
+    "flipped": 0,
+    "graded": 0,
+    "harmed": 0,
+    "helped": 0,
+    "pending": 0,
+    "saved": 0,
+    "target": 100
+  },
+  "games": {},
+  "startDate": "2026-12-21",
+  "version": "college-weighted-shadow-v1"
+}
