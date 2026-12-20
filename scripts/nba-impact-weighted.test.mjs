@@ -59,9 +59,33 @@ test('global cap, probability bounds, attribution sum, and archive immutability'
  const normal=game(.5);adaptivePick(normal,a,cutoff);assert.ok(normal.probability<=.62+1e-9);
  const final={...game(),state:'post'};adaptivePick(final,a,cutoff);assert.equal(final.adaptive,undefined);
 });
-test('market stays inactive without qualification; low tier stays bounded',()=>{
+test('fresh market participates at low weight before qualification; stale markets do not',()=>{
  const a=fixture();a.games[1].latest={...snapshot,features:{market:.3}};
- const g=game();adaptivePick(g,a,cutoff);assert.equal(g.adaptive.signals.market.used,false);
+ const g=game();adaptivePick(g,a,cutoff);assert.ok(g.adaptive.signals.market.used);
+ assert.equal(g.adaptive.signals.market.qualified,false);
+ assert.ok(g.adaptive.signals.market.delta<=.01+1e-9);
  a.adaptive_policy.market={weight:1,tier:'Low'};
- adaptivePick(g,a,cutoff);assert.ok(g.adaptive.signals.market.used);assert.ok(g.adaptive.signals.market.delta<=.01+1e-9);
+ adaptivePick(g,a,cutoff);assert.ok(g.adaptive.signals.market.used);assert.equal(g.adaptive.signals.market.qualified,true);
+ assert.ok(g.adaptive.signals.market.delta<=.01+1e-9);
+ const stale=fixture();stale.games[1].latest={...snapshot,at:'2026-12-17T12:00Z',features:{market:.3}};
+ const h=game();adaptivePick(h,stale,cutoff);assert.equal(h.adaptive.signals.market.available,false);
+});
+test('all twelve NBA inputs can influence the same pregame selection without qualification',()=>{
+ const g=game(.49);
+ g.factors={recordEdge:-.035,homeEdge:.025};
+ const a=fixture({
+  latest:{...snapshot,baseline:.49,features:{market:.2},shadow_probability:.8},
+  refined:{injury_impact_v2:refined(.4),fatigue_v2:refined(.3),recent_form_v2:refined(.3)},
+  rim_size:{at,matchup:{away:80,home:81}},
+  quality:{matchup_advantage:q(.52),net_rating:q(.53),schedule_strength:q(.52),shooting_efficiency:q(.52)}
+ });
+ adaptivePick(g,a,cutoff);
+ assert.equal(Object.keys(g.adaptive.signals).length,9);
+ assert.ok(Object.values(g.adaptive.signals).every(s=>s.used&&s.weight>0&&s.delta>0));
+ assert.equal(g.adaptive.shadow.used,true);assert.equal(g.adaptive.shadow.weight,.05);
+ assert.equal(g.adaptive.shadow.qualified,false);
+ assert.equal(g.baselineProbability,.49);assert.ok(g.probability>.5);
+ const total=2+Object.values(g.adaptive.signals).filter(s=>s.used).length+Number(g.adaptive.shadow.used);
+ assert.equal(total,12);
+ const first=g.probability;adaptivePick(g,a,cutoff);assert.equal(g.probability,first);
 });

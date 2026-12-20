@@ -1,6 +1,6 @@
-// NBA weighted scoring v2: explicit provisional impact tiers, separate from empirical qualification.
+// NBA weighted scoring v3: all twelve inputs participate when valid pregame evidence exists; qualification is tracked separately.
 // A metric's tier caps its influence; its observed magnitude and direction determine the actual effect.
-export const MODEL_VERSION = 'nba-impact-weighted-v2';
+export const MODEL_VERSION = 'nba-impact-weighted-v3';
 const finite = Number.isFinite;
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 const bounded = (x, cap) => finite(x) ? clamp(x, -cap, cap) : null;
@@ -45,7 +45,8 @@ export function impactSignals(game, archive, now=Date.now()){
   const fatigue=read(entry?.refined?.fatigue_v2), recent=read(entry?.refined?.recent_form_v2);
   const road=matched?roadLoad(archive,game,cutoff):null;
   const q=key=>read(entry?.quality?.[key]);
-  const marketRow=[entry?.latest,entry?.initial].find(r=>match(r)&&finite(r.features?.market)&&finite(r.baseline));
+  const marketRow=[entry?.latest,entry?.initial].find(r=>match(r)&&cutoff-Date.parse(r.at)<=24*HOUR
+    &&finite(r.features?.market)&&Math.abs(r.features.market)<=.5&&finite(r.baseline)&&r.baseline>=0&&r.baseline<=1);
   const evidence={};
   const add=(key,weight,raw,cap,group,extra={})=>{
     const validation=policy[key]??{};
@@ -72,7 +73,8 @@ export function impactSignals(game, archive, now=Date.now()){
   add('shooting_efficiency',1,finite(delta(q('shooting_efficiency')))? .30*delta(q('shooting_efficiency')):null,.015,'context');
   add('schedule_strength',1,finite(delta(q('schedule_strength')))? .30*delta(q('schedule_strength')):null,.01,'context');
   const market=marketRow?.features?.market;
-  const marketDelta=[1,2,3].includes(policy.market?.weight)&&finite(market)&&finite(marketRow?.baseline)
+  // A valid fresh moneyline is always a low-weight input; empirical qualification is reported, not required to participate.
+  const marketDelta=finite(market)&&finite(marketRow?.baseline)
     ? .10*(.5+market-marketRow.baseline):null;
   add('market',1,marketDelta,.01,'context');
   // Cap absolute group exposure so correlated evidence cannot inflate certainty.
@@ -89,11 +91,11 @@ export function impactSignals(game, archive, now=Date.now()){
 export function adaptivePick(game, archive, now=Date.now()){
   if(game.state!=='pre'||!finite(game.probability)||!finite(Date.parse(game.date)))return;
   if(!archive?.games)return;
-  const base=game.probability;
+  const base=finite(game.baselineProbability)?game.baselineProbability:game.probability;
   game.baselineProbability=base;
   const entry=archive.games[game.id];
   const {evidence,correction}=impactSignals(game,archive,now);
-  // Evaluate the fixed 10% shadow blend against frozen pregame baselines.
+  // Evaluate the 10% qualified blend against frozen pregame baselines; use a bounded 5% provisional blend otherwise.
   // Only completed games known before this prediction may qualify the blend.
   const tip=Date.parse(game.date);
   const cutoff=Math.min(now,tip);
@@ -110,13 +112,16 @@ export function adaptivePick(game, archive, now=Date.now()){
     baseCorrect+=Number(Number(b>=.5)===y);blendCorrect+=Number(Number(p>=.5)===y);
   }
   const eligible=graded.length>=25&&blendLoss<baseLoss&&blendCorrect>=baseCorrect;
-  const latest=entry?.latest, observed=Date.parse(latest?.at);
-  const sameTeams=String(latest?.teams?.[0]?.id)===String(game.away.id)
-    &&String(latest?.teams?.[1]?.id)===String(game.home.id);
-  const usable=eligible&&sameTeams&&finite(latest?.shadow_probability)
-    &&latest.shadow_probability>=0&&latest.shadow_probability<=1
-    &&observed<cutoff&&now-observed<=24*60*60*1000;
-  const aiCorrection=usable?.1*(latest.shadow_probability-base):0;
+  const latest=[entry?.latest,entry?.initial].find(row=>{
+    const observed=Date.parse(row?.at);
+    return String(row?.teams?.[0]?.id)===String(game.away.id)
+      &&String(row?.teams?.[1]?.id)===String(game.home.id)
+      &&finite(row?.shadow_probability)&&row.shadow_probability>=0&&row.shadow_probability<=1
+      &&finite(observed)&&observed<cutoff&&cutoff-observed<=24*HOUR;
+  });
+  const usable=Boolean(latest);
+  const shadowWeight=usable?(eligible?.1:.05):0;
+  const aiCorrection=usable?shadowWeight*(latest.shadow_probability-base):0;
 
   const combined=correction+aiCorrection;
   const boundedCorrection=clamp(combined,-.12,.12);
@@ -126,8 +131,8 @@ export function adaptivePick(game, archive, now=Date.now()){
   game.probability=final;
   game.adaptive={version:MODEL_VERSION,signals:evidence,correction:final-base,baseline:base,
     provisional:true,maxCorrection:.12,
-    shadow:{used:usable,weight:usable?.1:0,probability:usable?latest.shadow_probability:null,
-      correction:aiCorrection*factor,validationGames:graded.length,eligible,
+    shadow:{used:usable,weight:shadowWeight,probability:usable?latest.shadow_probability:null,
+      correction:aiCorrection*factor,validationGames:graded.length,eligible,qualified:eligible,provisional:!eligible,
       baselineBrier:graded.length?baseLoss/graded.length:null,
       blendBrier:graded.length?blendLoss/graded.length:null}};
 }

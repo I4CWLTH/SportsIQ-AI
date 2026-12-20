@@ -24,23 +24,30 @@ test('validated model participates and can change the selected winner',()=>{
   close(g.probability,.531);assert.equal(g.adaptive.shadow.used,true);
   assert.equal(g.adaptive.shadow.weight,.1);assert.equal(g.baselineProbability,.49);
 });
-test('unvalidated, losing, stale, future and mismatched snapshots retain baseline',()=>{
-  const cases=[archive(24),archive(30,false),archive(),archive(),archive()];
-  cases[2].games.new.latest.at=at(-25*hour);
-  cases[3].games.new.latest.at=at(2*hour);
-  cases[4].games.new.latest.teams.reverse();
+test('unvalidated or underperforming model has a smaller provisional weight; invalid snapshots remain excluded',()=>{
+  for(const a of [archive(24),archive(30,false)]){
+    const g=game();adaptivePick(g,a,now);
+    close(g.probability,.5105);assert.equal(g.adaptive.shadow.used,true);
+    assert.equal(g.adaptive.shadow.weight,.05);assert.equal(g.adaptive.shadow.qualified,false);
+  }
+  const cases=[archive(),archive(),archive()];
+  cases[0].games.new.latest.at=at(-25*hour);
+  cases[1].games.new.latest.at=at(2*hour);
+  cases[2].games.new.latest.teams.reverse();
   for(const a of cases){const g=game();adaptivePick(g,a,now);close(g.probability,.49);assert.equal(g.adaptive.shadow.used,false);}
 });
 test('a completed game known only later cannot qualify the model',()=>{
   const a=archive(25);a.games[0].result_at=at(hour);
-  const g=game();adaptivePick(g,a,now);assert.equal(g.adaptive.shadow.validationGames,24);close(g.probability,.49);
+  const g=game();adaptivePick(g,a,now);assert.equal(g.adaptive.shadow.validationGames,24);assert.equal(g.adaptive.shadow.qualified,false);close(g.probability,.5105);
 });
-test('qualified individual signals contribute, pilot signals do not',()=>{
+test('provisional and qualified height signals both contribute, qualification remains distinct',()=>{
   const a=archive(0);
-  a.games.new.rim_size={at:at(-hour),baseline:.49,with_size:.54};
-  const g=game();adaptivePick(g,a,now);close(g.probability,.49);
+  a.games.new.rim_size={at:at(-hour),baseline:.49,matchup:{away:80,home:81}};
+  const g=game();adaptivePick(g,a,now);assert.equal(g.adaptive.signals.rim_size.used,true);
+  assert.equal(g.adaptive.signals.rim_size.qualified,false);
   a.adaptive_policy.rim_size={weight:3,tier:'High'};
-  const h=game();adaptivePick(h,a,now);close(h.probability,.54);assert.equal(h.adaptive.signals.rim_size.used,true);
+  const h=game();adaptivePick(h,a,now);close(h.probability,g.probability);
+  assert.equal(h.adaptive.signals.rim_size.qualified,true);
 });
 test('CLI reuses current local archive and does not double-apply old API correction',()=>{
   const dir=mkdtempSync(join(tmpdir(),'sportsiq-adaptive-'));
