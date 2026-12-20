@@ -163,6 +163,10 @@
 .practice-day>summary:focus-visible{outline:2px solid #90fae5;outline-offset:2px}
 .practice-day-net{margin-inline-start:.6em}
 .practice-day-net.win{color:#58ffa3}.practice-day-net.loss{color:#ff6b7e}
+.practice-month{margin-top:8px}
+.practice-month>summary{cursor:pointer;padding:14px;border:1px solid #438984;border-radius:10px;background:#193348;color:#e7fffa;font-weight:700}
+.practice-month>summary:focus-visible{outline:2px solid #90fae5;outline-offset:2px}
+.practice-month-days{padding:0 0 0 12px}
 
 .roster-player{border-top:1px solid #ffffff22}
 .roster-player>summary{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 4px;cursor:pointer;list-style:none}
@@ -1556,6 +1560,19 @@ function renderOddsShadow(shadow){
   }
   detail.append(list);box.append(detail);
 }
+function practiceHistorySummary(tickets,label){
+  const summary=document.createElement('summary');
+  const wins=tickets.filter(bet=>bet.result==='win').length;
+  const losses=tickets.filter(bet=>bet.result==='loss').length;
+  const profit=tickets.reduce((total,bet)=>total+(bet.result==='win'?bet.units:bet.result==='loss'?-bet.units:0),0);
+  const unresolved=tickets.filter(bet=>!isSettledPracticeBet(bet)).length;
+  summary.textContent=label+' · '+wins+'W / '+losses+'L'+(unresolved?' · '+unresolved+' awaiting verification':'');
+  const net=document.createElement('span');
+  net.className='practice-day-net '+(profit>0?'win':profit<0?'loss':'');
+  net.textContent=unresolved?'Verified net '+calendarSigned(profit):'Net '+calendarSigned(profit);
+  summary.append(net);
+  return summary;
+}
 let practiceRender=0;
 async function renderPracticeHistory(){
   const request=++practiceRender;
@@ -1581,6 +1598,8 @@ async function renderPracticeHistory(){
     calendarBets=bets.filter(bet=>!bet.imported);
     renderPracticeCalendar();
     const expandedDays=new Set([...practiceEntries.querySelectorAll('.practice-day[open]')].map(group=>group.dataset.key));
+    const expandedMonths=new Set([...practiceEntries.querySelectorAll('.practice-month[open]')].map(group=>group.dataset.key));
+    const currentMonth=calendarDate.format(new Date()).slice(0,7);
     practiceEntries.replaceChildren();
     const verified=bets.filter(b=>!b.imported);
     const stake=verified.reduce((n,b)=>n+b.units,0);
@@ -1615,28 +1634,44 @@ async function renderPracticeHistory(){
         settledDays.get(day).push(bet);
       }
       if(!list.children.length)list.remove();
+      const archivedMonths=new Map();
+      for(const [day,tickets] of settledDays){
+        const month=day.slice(0,7);
+        if(month&&month<currentMonth){
+          if(!archivedMonths.has(month))archivedMonths.set(month,{tickets:[],body:null});
+          archivedMonths.get(month).tickets.push(...tickets);
+        }
+      }
       for(const day of [...settledDays.keys()].sort().reverse()){
         const tickets=settledDays.get(day);
+        const month=day.slice(0,7);
+        const archived=archivedMonths.get(month);
+        let parent=section;
+        if(archived){
+          if(!archived.body){
+            const wrapper=document.createElement('details');
+            wrapper.className='practice-month';
+            wrapper.dataset.key=JSON.stringify([sport,month]);
+            wrapper.open=expandedMonths.has(wrapper.dataset.key);
+            const label=calendarMonthLabel.format(new Date(month+'-01T00:00:00Z'));
+            archived.body=document.createElement('div');
+            archived.body.className='practice-month-days';
+            wrapper.append(practiceHistorySummary(archived.tickets,label),archived.body);
+            section.append(wrapper);
+          }
+          parent=archived.body;
+        }
         const group=document.createElement('details');
         group.className='practice-day';
         group.dataset.key=JSON.stringify([sport,day]);
         group.open=expandedDays.has(group.dataset.key);
-        const summary=document.createElement('summary');
-        const wins=tickets.filter(bet=>bet.result==='win').length;
-        const losses=tickets.filter(bet=>bet.result==='loss').length;
-        const profit=tickets.reduce((total,bet)=>total+(bet.result==='win'?bet.units:bet.result==='loss'?-bet.units:0),0);
         const dateLabel=day?new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(day+'T00:00:00Z')):'Date unavailable';
-        const unresolved=tickets.filter(bet=>!isSettledPracticeBet(bet)).length;
-        summary.textContent=dateLabel+' · '+wins+'W / '+losses+'L'+(unresolved?' · '+unresolved+' awaiting verification':'');
-        const net=document.createElement('span');
-        net.className='practice-day-net '+(profit>0?'win':profit<0?'loss':'');
-        net.textContent=unresolved?'Verified net '+calendarSigned(profit):'Net '+calendarSigned(profit);
-        summary.append(net);
+        const summary=practiceHistorySummary(tickets,dateLabel);
         const history=document.createElement('ul');
         history.className='practice-ledger';
         for(const bet of tickets)history.append(renderPracticeTicket(bet));
         group.append(summary,history);
-        section.append(group);
+        parent.append(group);
       }
     }
     if(!bets.length)practiceEntries.textContent='No practice bets placed. Choose a future game to play.';
