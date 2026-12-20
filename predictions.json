@@ -276,7 +276,7 @@
   },
   "Basketball/college/401906789": {
     "recorded": "2026-12-19T14:42:11.636600+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -496,7 +496,7 @@
   },
   "Basketball/college/401906858": {
     "recorded": "2026-12-19T14:42:11.636617+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -2421,7 +2421,7 @@
   },
   "Basketball/college/401911207": {
     "recorded": "2026-12-19T14:42:11.636596+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -2685,7 +2685,7 @@
   },
   "Basketball/college/401911259": {
     "recorded": "2026-12-19T14:42:11.636611+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -4379,7 +4379,7 @@
   },
   "Basketball/college/401916311": {
     "recorded": "2026-12-19T14:42:11.636593+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -5666,7 +5666,7 @@
   },
   "Basketball/college/401918062": {
     "recorded": "2026-12-19T14:42:11.636608+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -6744,7 +6744,7 @@
   },
   "Basketball/college/401919766": {
     "recorded": "2026-12-19T14:42:11.636614+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -7294,7 +7294,7 @@
   },
   "Basketball/college/401920163": {
     "recorded": "2026-12-19T14:42:11.636632+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -7481,7 +7481,7 @@
   },
   "Basketball/college/401920243": {
     "recorded": "2026-12-19T14:42:11.636582+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -7778,7 +7778,7 @@
   },
   "Basketball/college/401920360": {
     "recorded": "2026-12-19T14:42:11.636626+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Basketball",
@@ -8075,7 +8075,7 @@
   },
   "Basketball/college/401920433": {
     "recorded": "2026-12-19T14:42:11.636603+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -8647,7 +8647,7 @@
   },
   "Basketball/college/401920699": {
     "recorded": "2026-12-19T14:42:11.636577+00:00",
-    "result": null,
+    "result": "No",
     "side": "home",
     "slate": [
       "Basketball",
@@ -8988,7 +8988,7 @@
   },
   "Basketball/college/401920756": {
     "recorded": "2026-12-19T14:42:11.636573+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -12332,7 +12332,7 @@
   },
   "Basketball/college/401922026": {
     "recorded": "2026-12-19T14:42:11.636569+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Basketball",
@@ -13707,7 +13707,7 @@
   },
   "Basketball/college/401924848": {
     "recorded": "2026-12-19T14:42:11.636565+00:00",
-    "result": null,
+    "result": "No",
     "side": "home",
     "slate": [
       "Basketball",
@@ -14895,7 +14895,7 @@
   },
   "Basketball/college/401925835": {
     "recorded": "2026-12-19T14:42:11.636621+00:00",
-    "result": null,
+    "result": "No",
     "side": "home",
     "slate": [
       "Basketball",
@@ -15203,7 +15203,7 @@
   },
   "Basketball/college/401925920": {
     "recorded": "2026-12-19T14:42:11.636630+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Basketball",
@@ -15951,7 +15951,7 @@
   },
   "Basketball/college/401926760": {
     "recorded": "2026-12-19T14:42:11.636562+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -20640,7 +20640,7 @@
     "probability": 0.5736703033220462,
     "qualified_signals": [],
     "recorded": "2026-12-19T14:42:05.682769+00:00",
-    "result": null,
+    "result": "Yes",
     "shadow_weight": 0.1,
     "side": "home",
     "slate": [
@@ -20689,7 +20689,7 @@
     "probability": 0.2341287656623289,
     "qualified_signals": [],
     "recorded": "2026-12-19T14:42:05.682820+00:00",
-    "result": null,
+    "result": "No",
     "shadow_weight": 0.1,
     "side": "away",
     "slate": [
@@ -20743,7 +20743,7 @@
     "probability": 0.638947930698264,
     "qualified_signals": [],
     "recorded": "2026-12-19T14:42:05.682832+00:00",
-    "result": null,
+    "result": "No",
     "shadow_weight": 0.1,
     "side": "home",
     "slate": [
@@ -25318,7 +25318,7 @@
   },
   "Football/pro/401873127": {
     "recorded": "2026-12-19T14:42:06.640465+00:00",
-    "result": null,
+    "result": "No",
     "side": "home",
     "slate": [
       "Football",
@@ -25329,7 +25329,7 @@
   },
   "Football/pro/401873128": {
     "recorded": "2026-12-19T14:42:06.640457+00:00",
-    "result": null,
+    "result": "Draw",
     "side": "home",
     "slate": [
       "Football",
@@ -25340,7 +25340,7 @@
   },
   "Football/pro/401873129": {
     "recorded": "2026-12-19T14:42:06.640468+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Football",
@@ -25351,7 +25351,7 @@
   },
   "Football/pro/401873130": {
     "recorded": "2026-12-19T14:42:06.640453+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Football",
@@ -25362,7 +25362,7 @@
   },
   "Football/pro/401873131": {
     "recorded": "2026-12-19T14:42:06.640447+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Football",
@@ -25373,7 +25373,7 @@
   },
   "Football/pro/401873132": {
     "recorded": "2026-12-19T14:42:06.640472+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Football",
@@ -25384,7 +25384,7 @@
   },
   "Football/pro/401873133": {
     "recorded": "2026-12-19T14:42:06.640421+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Football",
@@ -25395,7 +25395,7 @@
   },
   "Football/pro/401873134": {
     "recorded": "2026-12-19T14:42:06.640461+00:00",
-    "result": null,
+    "result": "No",
     "side": "home",
     "slate": [
       "Football",
