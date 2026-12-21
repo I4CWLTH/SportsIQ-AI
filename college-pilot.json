@@ -1,33 +1,33 @@
 {
   "evaluation": {
-    "baselineAccuracy": null,
-    "baselineBrier": null,
+    "baselineAccuracy": 0.0,
+    "baselineBrier": 0.3174411021301902,
     "baselineCorrect": 0,
     "complete": false,
     "coverage": {
-      "fatigue": 0,
-      "historical_learning": 0,
-      "home_court": 0,
-      "injury": 0,
+      "fatigue": 1,
+      "historical_learning": 1,
+      "home_court": 1,
+      "injury": 1,
       "market": 0,
-      "matchup": 0,
-      "net_rating": 0,
-      "recent_form": 0,
-      "rim_size": 0,
-      "schedule_strength": 0,
-      "season_record": 0,
-      "shooting_efficiency": 0
+      "matchup": 1,
+      "net_rating": 1,
+      "recent_form": 1,
+      "rim_size": 1,
+      "schedule_strength": 1,
+      "season_record": 1,
+      "shooting_efficiency": 1
     },
-    "enhancedAccuracy": null,
-    "enhancedBrier": null,
+    "enhancedAccuracy": 0.0,
+    "enhancedBrier": 0.3614076970947748,
     "enhancedCorrect": 0,
     "excluded": 0,
     "flipped": 0,
-    "graded": 0,
+    "graded": 1,
     "harmed": 0,
     "helped": 0,
-    "pending": 32,
-    "saved": 32,
+    "pending": 39,
+    "saved": 40,
     "target": 100
   },
   "games": {
@@ -144,6 +144,121 @@
         "home": "Florida Gators"
       },
       "tip": "2026-12-22T00:00Z",
+      "version": "college-weighted-shadow-v1"
+    },
+    "401906874": {
+      "baselineObservedAt": "2026-12-21T19:18:45.989000+00:00",
+      "baselineProbability": 0.85,
+      "baselineSide": "home",
+      "capturedAt": "2026-12-21T19:18:53.758530+00:00",
+      "completed": null,
+      "date": "2026-12-21",
+      "enhancedProbability": 0.8916197611237684,
+      "enhancedSide": "home",
+      "quote": null,
+      "signals": {
+        "fatigue": {
+          "available": true,
+          "delta": 0.0,
+          "group": "fatigue",
+          "source": "Rest, 72-hour congestion, designated-away games",
+          "tier": "Medium",
+          "value": 0.0
+        },
+        "historical_learning": {
+          "available": true,
+          "delta": -0.010178,
+          "group": "context",
+          "source": "Chronological college Elo fitted on available completed schedules",
+          "tier": "Low",
+          "value": -0.12722495115903087
+        },
+        "home_court": {
+          "available": true,
+          "delta": 0.025,
+          "source": "Home / away, neutral court (unchanged baseline)",
+          "tier": "Baseline"
+        },
+        "injury": {
+          "available": true,
+          "delta": 0.0,
+          "group": "injury",
+          "source": "Reported out players' production (incomplete reporting possible)",
+          "tier": "High",
+          "value": 0.0
+        },
+        "market": {
+          "available": false,
+          "delta": null,
+          "group": "context",
+          "source": "Named sportsbook, matched two-sided pregame moneyline",
+          "tier": "Low",
+          "value": null
+        },
+        "matchup": {
+          "available": true,
+          "delta": 0.0047778,
+          "group": "interior",
+          "source": "Recent paint, perimeter and rebounding profile vs opponent",
+          "tier": "Low",
+          "value": 2.3889148708410772
+        },
+        "net_rating": {
+          "available": true,
+          "delta": 0.027633,
+          "group": "performance",
+          "source": "Recent score differential per estimated 100 possessions",
+          "tier": "High",
+          "value": 11.513730066321394
+        },
+        "recent_form": {
+          "available": true,
+          "delta": 0.0061408,
+          "group": "performance",
+          "source": "Last five completed games, weighted scoring margins",
+          "tier": "Medium",
+          "value": 4.093867490833006
+        },
+        "rim_size": {
+          "available": true,
+          "delta": 0.02,
+          "group": "interior",
+          "source": "Listed forwards/centers height; roster proxy, not playing-time estimate",
+          "tier": "Medium",
+          "value": 2.0
+        },
+        "schedule_strength": {
+          "available": true,
+          "delta": -0.002201,
+          "group": "context",
+          "source": "Recent opponent win rate before snapshot",
+          "tier": "High",
+          "value": -0.022009803921568594
+        },
+        "season_record": {
+          "available": true,
+          "delta": 0.325,
+          "source": "Season record (unchanged baseline)",
+          "tier": "Baseline"
+        },
+        "shooting_efficiency": {
+          "available": true,
+          "delta": -0.0045528,
+          "group": "performance",
+          "source": "Recent effective field-goal percentage",
+          "tier": "Medium",
+          "value": -0.03502188868042522
+        }
+      },
+      "teamIds": {
+        "away": "2504",
+        "home": "251"
+      },
+      "teams": {
+        "away": "Prairie View A&M Panthers",
+        "home": "Texas Longhorns"
+      },
+      "tip": "2026-12-22T01:00Z",
       "version": "college-weighted-shadow-v1"
     },
     "401909692": {
@@ -492,6 +607,124 @@
         "home": "Iowa State Cyclones"
       },
       "tip": "2026-12-21T23:00Z",
+      "version": "college-weighted-shadow-v1"
+    },
+    "401909805": {
+      "baselineObservedAt": "2026-12-21T19:18:45.989000+00:00",
+      "baselineProbability": 0.5611111111111111,
+      "baselineSide": "home",
+      "capturedAt": "2026-12-21T19:18:54.153793+00:00",
+      "completed": null,
+      "date": "2026-12-21",
+      "enhancedProbability": 0.5317848869186199,
+      "enhancedSide": "home",
+      "quote": {
+        "book": "DraftKings",
+        "probability": 0.9305135951661632
+      },
+      "signals": {
+        "fatigue": {
+          "available": true,
+          "delta": 0.0058942,
+          "group": "fatigue",
+          "source": "Rest, 72-hour congestion, designated-away games",
+          "tier": "Medium",
+          "value": 0.26791666666666664
+        },
+        "historical_learning": {
+          "available": true,
+          "delta": 0.0004995,
+          "group": "context",
+          "source": "Chronological college Elo fitted on available completed schedules",
+          "tier": "Low",
+          "value": 0.006244336379253701
+        },
+        "home_court": {
+          "available": true,
+          "delta": 0.025,
+          "source": "Home / away, neutral court (unchanged baseline)",
+          "tier": "Baseline"
+        },
+        "injury": {
+          "available": true,
+          "delta": 0.0,
+          "group": "injury",
+          "source": "Reported out players' production (incomplete reporting possible)",
+          "tier": "High",
+          "value": 0.0
+        },
+        "market": {
+          "available": true,
+          "delta": 0.018,
+          "group": "context",
+          "source": "Named sportsbook, matched two-sided pregame moneyline",
+          "tier": "Low",
+          "value": 0.36940248405505205
+        },
+        "matchup": {
+          "available": true,
+          "delta": -0.0098033,
+          "group": "interior",
+          "source": "Recent paint, perimeter and rebounding profile vs opponent",
+          "tier": "Low",
+          "value": -4.901635551415766
+        },
+        "net_rating": {
+          "available": true,
+          "delta": -0.0332739,
+          "group": "performance",
+          "source": "Recent score differential per estimated 100 possessions",
+          "tier": "High",
+          "value": -28.514109830308083
+        },
+        "recent_form": {
+          "available": true,
+          "delta": -0.0184855,
+          "group": "performance",
+          "source": "Last five completed games, weighted scoring margins",
+          "tier": "Medium",
+          "value": -17.297427639709095
+        },
+        "rim_size": {
+          "available": true,
+          "delta": 0.0,
+          "group": "interior",
+          "source": "Listed forwards/centers height; roster proxy, not playing-time estimate",
+          "tier": "Medium",
+          "value": 0.0
+        },
+        "schedule_strength": {
+          "available": true,
+          "delta": 0.0110833,
+          "group": "context",
+          "source": "Recent opponent win rate before snapshot",
+          "tier": "High",
+          "value": 0.11083333333333323
+        },
+        "season_record": {
+          "available": true,
+          "delta": 0.0361111,
+          "source": "Season record (unchanged baseline)",
+          "tier": "Baseline"
+        },
+        "shooting_efficiency": {
+          "available": true,
+          "delta": -0.0032406,
+          "group": "performance",
+          "source": "Recent effective field-goal percentage",
+          "tier": "Medium",
+          "value": -0.03371304046357293
+        }
+      },
+      "teamIds": {
+        "away": "2815",
+        "home": "2306"
+      },
+      "teams": {
+        "away": "Lindenwood Lions",
+        "home": "Kansas State Wildcats"
+      },
+      "tip": "2026-12-22T01:00Z",
       "version": "college-weighted-shadow-v1"
     },
     "401911216": {
@@ -843,6 +1076,124 @@
         "home": "Air Force Falcons"
       },
       "tip": "2026-12-21T20:00Z",
+      "version": "college-weighted-shadow-v1"
+    },
+    "401913103": {
+      "baselineObservedAt": "2026-12-21T19:18:45.989000+00:00",
+      "baselineProbability": 0.6253676470588235,
+      "baselineSide": "home",
+      "capturedAt": "2026-12-21T19:18:54.660473+00:00",
+      "completed": null,
+      "date": "2026-12-21",
+      "enhancedProbability": 0.7141831426469153,
+      "enhancedSide": "home",
+      "quote": {
+        "book": "DraftKings",
+        "probability": 0.9624387588459445
+      },
+      "signals": {
+        "fatigue": {
+          "available": true,
+          "delta": -0.000401,
+          "group": "fatigue",
+          "source": "Rest, 72-hour congestion, designated-away games",
+          "tier": "Medium",
+          "value": -0.01822916666666663
+        },
+        "historical_learning": {
+          "available": true,
+          "delta": -0.0013494,
+          "group": "context",
+          "source": "Chronological college Elo fitted on available completed schedules",
+          "tier": "Low",
+          "value": -0.016867560221122235
+        },
+        "home_court": {
+          "available": true,
+          "delta": 0.025,
+          "source": "Home / away, neutral court (unchanged baseline)",
+          "tier": "Baseline"
+        },
+        "injury": {
+          "available": true,
+          "delta": 0.0,
+          "group": "injury",
+          "source": "Reported out players' production (incomplete reporting possible)",
+          "tier": "High",
+          "value": 0.0
+        },
+        "market": {
+          "available": true,
+          "delta": 0.018,
+          "group": "context",
+          "source": "Named sportsbook, matched two-sided pregame moneyline",
+          "tier": "Low",
+          "value": 0.337071111787121
+        },
+        "matchup": {
+          "available": true,
+          "delta": -8.27e-05,
+          "group": "interior",
+          "source": "Recent paint, perimeter and rebounding profile vs opponent",
+          "tier": "Low",
+          "value": -0.04132768751263072
+        },
+        "net_rating": {
+          "available": true,
+          "delta": 0.0243379,
+          "group": "performance",
+          "source": "Recent score differential per estimated 100 possessions",
+          "tier": "High",
+          "value": 10.140790235259558
+        },
+        "recent_form": {
+          "available": true,
+          "delta": 0.0081695,
+          "group": "performance",
+          "source": "Last five completed games, weighted scoring margins",
+          "tier": "Medium",
+          "value": 5.446353754587502
+        },
+        "rim_size": {
+          "available": true,
+          "delta": 0.0231746,
+          "group": "interior",
+          "source": "Listed forwards/centers height; roster proxy, not playing-time estimate",
+          "tier": "Medium",
+          "value": 2.3174603174603163
+        },
+        "schedule_strength": {
+          "available": true,
+          "delta": 0.0173396,
+          "group": "context",
+          "source": "Recent opponent win rate before snapshot",
+          "tier": "High",
+          "value": 0.17339635854341734
+        },
+        "season_record": {
+          "available": true,
+          "delta": 0.1003676,
+          "source": "Season record (unchanged baseline)",
+          "tier": "Baseline"
+        },
+        "shooting_efficiency": {
+          "available": true,
+          "delta": -0.0003731,
+          "group": "performance",
+          "source": "Recent effective field-goal percentage",
+          "tier": "Medium",
+          "value": -0.0028697598305819083
+        }
+      },
+      "teamIds": {
+        "away": "2643",
+        "home": "153"
+      },
+      "teams": {
+        "away": "The Citadel Bulldogs",
+        "home": "North Carolina Tar Heels"
+      },
+      "tip": "2026-12-22T01:00Z",
       "version": "college-weighted-shadow-v1"
     },
     "401917583": {
@@ -2116,6 +2467,242 @@
       "tip": "2026-12-21T19:00Z",
       "version": "college-weighted-shadow-v1"
     },
+    "401920823": {
+      "baselineObservedAt": "2026-12-21T19:18:45.989000+00:00",
+      "baselineProbability": 0.5034926470588236,
+      "baselineSide": "home",
+      "capturedAt": "2026-12-21T19:18:50.464067+00:00",
+      "completed": null,
+      "date": "2026-12-21",
+      "enhancedProbability": 0.5736915692403132,
+      "enhancedSide": "home",
+      "quote": {
+        "book": "DraftKings",
+        "probability": 0.5848084969423882
+      },
+      "signals": {
+        "fatigue": {
+          "available": true,
+          "delta": 0.0018838,
+          "group": "fatigue",
+          "source": "Rest, 72-hour congestion, designated-away games",
+          "tier": "Medium",
+          "value": 0.085625
+        },
+        "historical_learning": {
+          "available": true,
+          "delta": 0.0026991,
+          "group": "context",
+          "source": "Chronological college Elo fitted on available completed schedules",
+          "tier": "Low",
+          "value": 0.03373831629647028
+        },
+        "home_court": {
+          "available": true,
+          "delta": 0.025,
+          "source": "Home / away, neutral court (unchanged baseline)",
+          "tier": "Baseline"
+        },
+        "injury": {
+          "available": true,
+          "delta": 0.0,
+          "group": "injury",
+          "source": "Reported out players' production (incomplete reporting possible)",
+          "tier": "High",
+          "value": 0.0
+        },
+        "market": {
+          "available": true,
+          "delta": 0.0052855,
+          "group": "context",
+          "source": "Named sportsbook, matched two-sided pregame moneyline",
+          "tier": "Low",
+          "value": 0.08131584988356466
+        },
+        "matchup": {
+          "available": true,
+          "delta": 0.010275,
+          "group": "interior",
+          "source": "Recent paint, perimeter and rebounding profile vs opponent",
+          "tier": "Low",
+          "value": 5.137510539892388
+        },
+        "net_rating": {
+          "available": true,
+          "delta": 0.0382548,
+          "group": "performance",
+          "source": "Recent score differential per estimated 100 possessions",
+          "tier": "High",
+          "value": 22.049738260586228
+        },
+        "recent_form": {
+          "available": true,
+          "delta": 0.0121726,
+          "group": "performance",
+          "source": "Last five completed games, weighted scoring margins",
+          "tier": "Medium",
+          "value": 9.545938862786107
+        },
+        "rim_size": {
+          "available": true,
+          "delta": -0.0105714,
+          "group": "interior",
+          "source": "Listed forwards/centers height; roster proxy, not playing-time estimate",
+          "tier": "Medium",
+          "value": -1.057142857142864
+        },
+        "schedule_strength": {
+          "available": true,
+          "delta": 0.005627,
+          "group": "context",
+          "source": "Recent opponent win rate before snapshot",
+          "tier": "High",
+          "value": 0.05626984126984125
+        },
+        "season_record": {
+          "available": true,
+          "delta": -0.0215074,
+          "source": "Season record (unchanged baseline)",
+          "tier": "Baseline"
+        },
+        "shooting_efficiency": {
+          "available": true,
+          "delta": 0.0045726,
+          "group": "performance",
+          "source": "Recent effective field-goal percentage",
+          "tier": "Medium",
+          "value": 0.04137608966376083
+        }
+      },
+      "teamIds": {
+        "away": "2545",
+        "home": "2466"
+      },
+      "teams": {
+        "away": "SE Louisiana Lions",
+        "home": "Northwestern State Demons"
+      },
+      "tip": "2026-12-22T00:30Z",
+      "version": "college-weighted-shadow-v1"
+    },
+    "401920987": {
+      "baselineObservedAt": "2026-12-21T19:18:45.989000+00:00",
+      "baselineProbability": 0.28125,
+      "baselineSide": "away",
+      "capturedAt": "2026-12-21T19:18:50.393205+00:00",
+      "completed": null,
+      "date": "2026-12-21",
+      "enhancedProbability": 0.203931289343461,
+      "enhancedSide": "away",
+      "quote": {
+        "book": "DraftKings",
+        "probability": 0.18489546294979375
+      },
+      "signals": {
+        "fatigue": {
+          "available": true,
+          "delta": -0.0003437,
+          "group": "fatigue",
+          "source": "Rest, 72-hour congestion, designated-away games",
+          "tier": "Medium",
+          "value": -0.015625
+        },
+        "historical_learning": {
+          "available": true,
+          "delta": 0.0096545,
+          "group": "context",
+          "source": "Chronological college Elo fitted on available completed schedules",
+          "tier": "Low",
+          "value": 0.12068170127729433
+        },
+        "home_court": {
+          "available": true,
+          "delta": 0.025,
+          "source": "Home / away, neutral court (unchanged baseline)",
+          "tier": "Baseline"
+        },
+        "injury": {
+          "available": true,
+          "delta": 0.0,
+          "group": "injury",
+          "source": "Reported out players' production (incomplete reporting possible)",
+          "tier": "High",
+          "value": 0.0
+        },
+        "market": {
+          "available": true,
+          "delta": -0.006263,
+          "group": "context",
+          "source": "Named sportsbook, matched two-sided pregame moneyline",
+          "tier": "Low",
+          "value": -0.09635453705020625
+        },
+        "matchup": {
+          "available": true,
+          "delta": -0.0100952,
+          "group": "interior",
+          "source": "Recent paint, perimeter and rebounding profile vs opponent",
+          "tier": "Low",
+          "value": -5.047605010196906
+        },
+        "net_rating": {
+          "available": true,
+          "delta": -0.0336356,
+          "group": "performance",
+          "source": "Recent score differential per estimated 100 possessions",
+          "tier": "High",
+          "value": -34.784079001801956
+        },
+        "recent_form": {
+          "available": true,
+          "delta": -0.0186865,
+          "group": "performance",
+          "source": "Last five completed games, weighted scoring margins",
+          "tier": "Medium",
+          "value": -22.32574908197334
+        },
+        "rim_size": {
+          "available": true,
+          "delta": -0.0238889,
+          "group": "interior",
+          "source": "Listed forwards/centers height; roster proxy, not playing-time estimate",
+          "tier": "Medium",
+          "value": -2.3888888888888857
+        },
+        "schedule_strength": {
+          "available": true,
+          "delta": 0.0086176,
+          "group": "context",
+          "source": "Recent opponent win rate before snapshot",
+          "tier": "High",
+          "value": 0.08617647058823535
+        },
+        "season_record": {
+          "available": true,
+          "delta": -0.24375,
+          "source": "Season record (unchanged baseline)",
+          "tier": "Baseline"
+        },
+        "shooting_efficiency": {
+          "available": true,
+          "delta": -0.0026779,
+          "group": "performance",
+          "source": "Recent effective field-goal percentage",
+          "tier": "Medium",
+          "value": -0.027558890099756872
+        }
+      },
+      "teamIds": {
+        "away": "2377",
+        "home": "2837"
+      },
+      "teams": {
+        "away": "McNeese Cowboys",
+        "home": "East Texas A&M Lions"
+      },
+      "tip": "2026-12-22T00:30Z",
+      "version": "college-weighted-shadow-v1"
+    },
     "401921016": {
       "baselineObservedAt": "2026-12-20T22:54:48.544000+00:00",
       "baselineProbability": 0.5421052631578948,
@@ -3278,12 +3865,134 @@
       "tip": "2026-12-22T00:00Z",
       "version": "college-weighted-shadow-v1"
     },
+    "401924943": {
+      "baselineObservedAt": "2026-12-21T19:18:45.989000+00:00",
+      "baselineProbability": 0.5393382352941176,
+      "baselineSide": "home",
+      "capturedAt": "2026-12-21T19:18:51.202021+00:00",
+      "completed": null,
+      "date": "2026-12-21",
+      "enhancedProbability": 0.5374217239180203,
+      "enhancedSide": "home",
+      "quote": {
+        "book": "DraftKings",
+        "probability": 0.7093551316984559
+      },
+      "signals": {
+        "fatigue": {
+          "available": true,
+          "delta": 0.0055,
+          "group": "fatigue",
+          "source": "Rest, 72-hour congestion, designated-away games",
+          "tier": "Medium",
+          "value": 0.25
+        },
+        "historical_learning": {
+          "available": true,
+          "delta": 0.0013237,
+          "group": "context",
+          "source": "Chronological college Elo fitted on available completed schedules",
+          "tier": "Low",
+          "value": 0.016546567730404194
+        },
+        "home_court": {
+          "available": true,
+          "delta": 0.025,
+          "source": "Home / away, neutral court (unchanged baseline)",
+          "tier": "Baseline"
+        },
+        "injury": {
+          "available": true,
+          "delta": 0.0,
+          "group": "injury",
+          "source": "Reported out players' production (incomplete reporting possible)",
+          "tier": "High",
+          "value": 0.0
+        },
+        "market": {
+          "available": true,
+          "delta": 0.0110511,
+          "group": "context",
+          "source": "Named sportsbook, matched two-sided pregame moneyline",
+          "tier": "Low",
+          "value": 0.17001689640433826
+        },
+        "matchup": {
+          "available": true,
+          "delta": -0.0043074,
+          "group": "interior",
+          "source": "Recent paint, perimeter and rebounding profile vs opponent",
+          "tier": "Low",
+          "value": -2.153679825758825
+        },
+        "net_rating": {
+          "available": true,
+          "delta": -0.0259361,
+          "group": "performance",
+          "source": "Recent score differential per estimated 100 possessions",
+          "tier": "High",
+          "value": -10.806720051699841
+        },
+        "recent_form": {
+          "available": true,
+          "delta": -0.0220711,
+          "group": "performance",
+          "source": "Last five completed games, weighted scoring margins",
+          "tier": "Medium",
+          "value": -14.714040044557931
+        },
+        "rim_size": {
+          "available": true,
+          "delta": 0.0257143,
+          "group": "interior",
+          "source": "Listed forwards/centers height; roster proxy, not playing-time estimate",
+          "tier": "Medium",
+          "value": 2.5714285714285694
+        },
+        "schedule_strength": {
+          "available": true,
+          "delta": 0.0025431,
+          "group": "context",
+          "source": "Recent opponent win rate before snapshot",
+          "tier": "High",
+          "value": 0.025430641554867517
+        },
+        "season_record": {
+          "available": true,
+          "delta": 0.0143382,
+          "source": "Season record (unchanged baseline)",
+          "tier": "Baseline"
+        },
+        "shooting_efficiency": {
+          "available": true,
+          "delta": 0.0042659,
+          "group": "performance",
+          "source": "Recent effective field-goal percentage",
+          "tier": "Medium",
+          "value": 0.03281433009115453
+        }
+      },
+      "teamIds": {
+        "away": "2083",
+        "home": "2275"
+      },
+      "teams": {
+        "away": "Bucknell Bison",
+        "home": "Hofstra Pride"
+      },
+      "tip": "2026-12-22T00:00Z",
+      "version": "college-weighted-shadow-v1"
+    },
     "401924996": {
       "baselineObservedAt": "2026-12-20T15:51:43.358000+00:00",
       "baselineProbability": 0.43658088235294124,
       "baselineSide": "away",
       "capturedAt": "2026-12-20T15:51:47.981014+00:00",
-      "completed": null,
+      "completed": {
+        "gradedAt": "2026-12-21T19:18:46.022173+00:00",
+        "source": "SportsIQ verified final score",
+        "winner": "home"
+      },
       "date": "2026-12-21",
       "enhancedProbability": 0.39882806361675954,
       "enhancedSide": "away",
@@ -3391,6 +4100,124 @@
         "home": "Incarnate Word Cardinals"
       },
       "tip": "2026-12-21T17:00Z",
+      "version": "college-weighted-shadow-v1"
+    },
+    "401925018": {
+      "baselineObservedAt": "2026-12-21T19:18:45.989000+00:00",
+      "baselineProbability": 0.565625,
+      "baselineSide": "home",
+      "capturedAt": "2026-12-21T19:18:53.291967+00:00",
+      "completed": null,
+      "date": "2026-12-21",
+      "enhancedProbability": 0.6038071921716877,
+      "enhancedSide": "home",
+      "quote": {
+        "book": "DraftKings",
+        "probability": 0.5451883661916846
+      },
+      "signals": {
+        "fatigue": {
+          "available": true,
+          "delta": -0.0002292,
+          "group": "fatigue",
+          "source": "Rest, 72-hour congestion, designated-away games",
+          "tier": "Medium",
+          "value": -0.01041666666666663
+        },
+        "historical_learning": {
+          "available": true,
+          "delta": 0.0013203,
+          "group": "context",
+          "source": "Chronological college Elo fitted on available completed schedules",
+          "tier": "Low",
+          "value": 0.016503994812959832
+        },
+        "home_court": {
+          "available": true,
+          "delta": 0.025,
+          "source": "Home / away, neutral court (unchanged baseline)",
+          "tier": "Baseline"
+        },
+        "injury": {
+          "available": true,
+          "delta": 0.0,
+          "group": "injury",
+          "source": "Reported out players' production (incomplete reporting possible)",
+          "tier": "High",
+          "value": 0.0
+        },
+        "market": {
+          "available": true,
+          "delta": -0.0013284,
+          "group": "context",
+          "source": "Named sportsbook, matched two-sided pregame moneyline",
+          "tier": "Low",
+          "value": -0.020436633808315396
+        },
+        "matchup": {
+          "available": true,
+          "delta": 0.0042672,
+          "group": "interior",
+          "source": "Recent paint, perimeter and rebounding profile vs opponent",
+          "tier": "Low",
+          "value": 2.133590485921669
+        },
+        "net_rating": {
+          "available": true,
+          "delta": 0.0152169,
+          "group": "performance",
+          "source": "Recent score differential per estimated 100 possessions",
+          "tier": "High",
+          "value": 6.340357623741832
+        },
+        "recent_form": {
+          "available": true,
+          "delta": 0.0098537,
+          "group": "performance",
+          "source": "Last five completed games, weighted scoring margins",
+          "tier": "Medium",
+          "value": 6.569109479012862
+        },
+        "rim_size": {
+          "available": true,
+          "delta": 0.0105,
+          "group": "interior",
+          "source": "Listed forwards/centers height; roster proxy, not playing-time estimate",
+          "tier": "Medium",
+          "value": 1.0499999999999972
+        },
+        "schedule_strength": {
+          "available": true,
+          "delta": -0.0005131,
+          "group": "context",
+          "source": "Recent opponent win rate before snapshot",
+          "tier": "High",
+          "value": -0.005130718954248437
+        },
+        "season_record": {
+          "available": true,
+          "delta": 0.040625,
+          "source": "Season record (unchanged baseline)",
+          "tier": "Baseline"
+        },
+        "shooting_efficiency": {
+          "available": true,
+          "delta": -0.0009052,
+          "group": "performance",
+          "source": "Recent effective field-goal percentage",
+          "tier": "Medium",
+          "value": -0.006963162623539965
+        }
+      },
+      "teamIds": {
+        "away": "2320",
+        "home": "292"
+      },
+      "teams": {
+        "away": "Lamar Cardinals",
+        "home": "UT Rio Grande Valley Vaqueros"
+      },
+      "tip": "2026-12-22T00:30Z",
       "version": "college-weighted-shadow-v1"
     },
     "401925735": {
@@ -3736,6 +4563,121 @@
         "home": "Missouri State Bears"
       },
       "tip": "2026-12-21T20:00Z",
+      "version": "college-weighted-shadow-v1"
+    },
+    "401932058": {
+      "baselineObservedAt": "2026-12-21T19:18:45.989000+00:00",
+      "baselineProbability": 0.5361111111111111,
+      "baselineSide": "home",
+      "capturedAt": "2026-12-21T19:18:50.954013+00:00",
+      "completed": null,
+      "date": "2026-12-21",
+      "enhancedProbability": 0.5059148936185244,
+      "enhancedSide": "home",
+      "quote": null,
+      "signals": {
+        "fatigue": {
+          "available": true,
+          "delta": -0.0021129,
+          "group": "fatigue",
+          "source": "Rest, 72-hour congestion, designated-away games",
+          "tier": "Medium",
+          "value": -0.09604166666666666
+        },
+        "historical_learning": {
+          "available": true,
+          "delta": -0.0008534,
+          "group": "context",
+          "source": "Chronological college Elo fitted on available completed schedules",
+          "tier": "Low",
+          "value": -0.010667901051927942
+        },
+        "home_court": {
+          "available": true,
+          "delta": 0,
+          "source": "Home / away, neutral court (unchanged baseline)",
+          "tier": "Baseline"
+        },
+        "injury": {
+          "available": true,
+          "delta": 0.0,
+          "group": "injury",
+          "source": "Reported out players' production (incomplete reporting possible)",
+          "tier": "High",
+          "value": 0.0
+        },
+        "market": {
+          "available": false,
+          "delta": null,
+          "group": "context",
+          "source": "Named sportsbook, matched two-sided pregame moneyline",
+          "tier": "Low",
+          "value": null
+        },
+        "matchup": {
+          "available": true,
+          "delta": -0.0007026,
+          "group": "interior",
+          "source": "Recent paint, perimeter and rebounding profile vs opponent",
+          "tier": "Low",
+          "value": -0.35127706144085974
+        },
+        "net_rating": {
+          "available": true,
+          "delta": -0.0136862,
+          "group": "performance",
+          "source": "Recent score differential per estimated 100 possessions",
+          "tier": "High",
+          "value": -5.7025748319606215
+        },
+        "recent_form": {
+          "available": true,
+          "delta": -0.0004002,
+          "group": "performance",
+          "source": "Last five completed games, weighted scoring margins",
+          "tier": "Medium",
+          "value": -0.2667939048512764
+        },
+        "rim_size": {
+          "available": true,
+          "delta": 0.0025,
+          "group": "interior",
+          "source": "Listed forwards/centers height; roster proxy, not playing-time estimate",
+          "tier": "Medium",
+          "value": 0.25
+        },
+        "schedule_strength": {
+          "available": true,
+          "delta": -0.00525,
+          "group": "context",
+          "source": "Recent opponent win rate before snapshot",
+          "tier": "High",
+          "value": -0.05249999999999999
+        },
+        "season_record": {
+          "available": true,
+          "delta": 0.0361111,
+          "source": "Season record (unchanged baseline)",
+          "tier": "Baseline"
+        },
+        "shooting_efficiency": {
+          "available": true,
+          "delta": -0.0096909,
+          "group": "performance",
+          "source": "Recent effective field-goal percentage",
+          "tier": "Medium",
+          "value": -0.07454572434539791
+        }
+      },
+      "teamIds": {
+        "away": "2437",
+        "home": "47"
+      },
+      "teams": {
+        "away": "Omaha Mavericks",
+        "home": "Howard Bison"
+      },
+      "tip": "2026-12-22T00:00Z",
       "version": "college-weighted-shadow-v1"
     }
   },
