@@ -26,8 +26,8 @@
     "graded": 80,
     "harmed": 5,
     "helped": 0,
-    "pending": 8,
-    "saved": 88,
+    "pending": 9,
+    "saved": 89,
     "target": 100
   },
   "games": {
@@ -7015,6 +7015,124 @@
         "home": "Miami Hurricanes"
       },
       "tip": "2026-12-21T18:00Z",
+      "version": "college-weighted-shadow-v1"
+    },
+    "401921738": {
+      "baselineObservedAt": "2026-12-23T15:53:09.375000+00:00",
+      "baselineProbability": 0.6659926470588236,
+      "baselineSide": "home",
+      "capturedAt": "2026-12-23T15:53:14.911379+00:00",
+      "completed": null,
+      "date": "2026-12-23",
+      "enhancedProbability": 0.706801844207655,
+      "enhancedSide": "home",
+      "quote": {
+        "book": "DraftKings",
+        "probability": 0.9535822401614531
+      },
+      "signals": {
+        "fatigue": {
+          "available": true,
+          "delta": -0.0052708,
+          "group": "fatigue",
+          "source": "Rest, 72-hour congestion, designated-away games",
+          "tier": "Medium",
+          "value": -0.23958333333333337
+        },
+        "historical_learning": {
+          "available": true,
+          "delta": -0.0028574,
+          "group": "context",
+          "source": "Chronological college Elo fitted on available completed schedules",
+          "tier": "Low",
+          "value": -0.035717708900431355
+        },
+        "home_court": {
+          "available": true,
+          "delta": 0.025,
+          "source": "Home / away, neutral court (unchanged baseline)",
+          "tier": "Baseline"
+        },
+        "injury": {
+          "available": true,
+          "delta": 0.0,
+          "group": "injury",
+          "source": "Reported out players' production (incomplete reporting possible)",
+          "tier": "High",
+          "value": 0.0
+        },
+        "market": {
+          "available": true,
+          "delta": 0.018,
+          "group": "context",
+          "source": "Named sportsbook, matched two-sided pregame moneyline",
+          "tier": "Low",
+          "value": 0.28758959310262955
+        },
+        "matchup": {
+          "available": true,
+          "delta": 0.0040421,
+          "group": "interior",
+          "source": "Recent paint, perimeter and rebounding profile vs opponent",
+          "tier": "Low",
+          "value": 2.0210317922717516
+        },
+        "net_rating": {
+          "available": true,
+          "delta": 0.0029429,
+          "group": "performance",
+          "source": "Recent score differential per estimated 100 possessions",
+          "tier": "High",
+          "value": 1.2262011584968668
+        },
+        "recent_form": {
+          "available": true,
+          "delta": -0.0062634,
+          "group": "performance",
+          "source": "Last five completed games, weighted scoring margins",
+          "tier": "Medium",
+          "value": -4.1756219681252205
+        },
+        "rim_size": {
+          "available": true,
+          "delta": 0.03,
+          "group": "interior",
+          "source": "Listed forwards/centers height; roster proxy, not playing-time estimate",
+          "tier": "Medium",
+          "value": 3.0238095238095326
+        },
+        "schedule_strength": {
+          "available": true,
+          "delta": 0.011201,
+          "group": "context",
+          "source": "Recent opponent win rate before snapshot",
+          "tier": "High",
+          "value": 0.11200980392156867
+        },
+        "season_record": {
+          "available": true,
+          "delta": 0.1409926,
+          "source": "Season record (unchanged baseline)",
+          "tier": "Baseline"
+        },
+        "shooting_efficiency": {
+          "available": true,
+          "delta": -0.010985,
+          "group": "performance",
+          "source": "Recent effective field-goal percentage",
+          "tier": "Medium",
+          "value": -0.08450035854388993
+        }
+      },
+      "teamIds": {
+        "away": "70",
+        "home": "9"
+      },
+      "teams": {
+        "away": "Idaho Vandals",
+        "home": "Arizona State Sun Devils"
+      },
+      "tip": "2026-12-24T01:00Z",
       "version": "college-weighted-shadow-v1"
     },
     "401921745": {
