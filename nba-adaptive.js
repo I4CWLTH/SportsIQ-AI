@@ -1,6 +1,6 @@
 // NBA weighted scoring v3: all twelve inputs participate when valid pregame evidence exists; qualification is tracked separately.
 // A metric's tier caps its influence; its observed magnitude and direction determine the actual effect.
-export const MODEL_VERSION = 'nba-impact-weighted-v3';
+export const MODEL_VERSION = 'nba-impact-weighted-v4';
 const finite = Number.isFinite;
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 const bounded = (x, cap) => finite(x) ? clamp(x, -cap, cap) : null;
@@ -54,7 +54,7 @@ export function impactSignals(game, archive, now=Date.now()){
     const contribution=available ? bounded(raw*weight,cap) : null;
     const used=available&&Math.abs(contribution)>=.0005;
     evidence[key]={...validation,validationTier:validation.tier??'Pilot',
-      qualified:[1,2,3].includes(validation.weight),weight,tier:['','Low','Medium','High'][weight],
+      qualified:available,empiricallyQualified:[1,2,3].includes(validation.weight),weight,tier:['','Low','Medium','High'][weight],
       provisional:!([1,2,3].includes(validation.weight)),available,used,
       delta:used?contribution:available?0:null,group,...extra};
   };
