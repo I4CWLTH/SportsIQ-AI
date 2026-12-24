@@ -2454,7 +2454,7 @@
   },
   "Basketball/college/401911194": {
     "recorded": "2026-12-22T10:50:57.797162+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -5501,7 +5501,7 @@
   },
   "Basketball/college/401917589": {
     "recorded": "2026-12-22T10:50:57.797154+00:00",
-    "result": null,
+    "result": "No",
     "side": "home",
     "slate": [
       "Basketball",
@@ -9043,7 +9043,7 @@
   },
   "Basketball/college/401920576": {
     "recorded": "2026-12-22T10:50:57.797147+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Basketball",
@@ -12420,7 +12420,7 @@
   },
   "Basketball/college/401921738": {
     "recorded": "2026-12-22T10:50:57.797174+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -22869,7 +22869,7 @@
     "probability": 0.5543060394815968,
     "qualified_signals": [],
     "recorded": "2026-12-22T10:50:56.622538+00:00",
-    "result": null,
+    "result": "Yes",
     "shadow_weight": 0.05,
     "side": "home",
     "slate": [
@@ -22913,7 +22913,7 @@
     "probability": 0.6322095867918655,
     "qualified_signals": [],
     "recorded": "2026-12-22T10:50:56.622595+00:00",
-    "result": null,
+    "result": "No",
     "shadow_weight": 0.05,
     "side": "home",
     "slate": [
@@ -22957,7 +22957,7 @@
     "probability": 0.46526744076442245,
     "qualified_signals": [],
     "recorded": "2026-12-22T10:50:56.622620+00:00",
-    "result": null,
+    "result": "Yes",
     "shadow_weight": 0.05,
     "side": "away",
     "slate": [
@@ -23070,7 +23070,7 @@
     "probability": 0.3179175708957305,
     "qualified_signals": [],
     "recorded": "2026-12-22T10:50:56.622650+00:00",
-    "result": null,
+    "result": "Yes",
     "shadow_weight": 0.05,
     "side": "away",
     "slate": [
@@ -23124,7 +23124,7 @@
     "probability": 0.784773892928536,
     "qualified_signals": [],
     "recorded": "2026-12-22T10:50:56.622658+00:00",
-    "result": null,
+    "result": "No",
     "shadow_weight": 0.05,
     "side": "home",
     "slate": [
@@ -23183,7 +23183,7 @@
     "probability": 0.5954270311084868,
     "qualified_signals": [],
     "recorded": "2026-12-22T10:50:56.622666+00:00",
-    "result": null,
+    "result": "No",
     "shadow_weight": 0.05,
     "side": "home",
     "slate": [
@@ -23242,7 +23242,7 @@
     "probability": 0.3656060606060606,
     "qualified_signals": [],
     "recorded": "2026-12-22T10:50:56.622673+00:00",
-    "result": null,
+    "result": "Yes",
     "shadow_weight": 0.05,
     "side": "away",
     "slate": [
@@ -26214,7 +26214,7 @@
   },
   "Football/college/401874413": {
     "recorded": "2026-12-13T18:31:04.052014+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Football",
