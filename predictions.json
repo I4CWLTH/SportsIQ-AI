@@ -19091,7 +19091,7 @@
     "probability": 0.2941548516578555,
     "qualified_signals": [],
     "recorded": "2026-12-24T10:28:08.265860+00:00",
-    "result": null,
+    "result": "Yes",
     "shadow_weight": 0.1,
     "side": "away",
     "slate": [
@@ -28170,7 +28170,7 @@
   },
   "Football/pro/401873141": {
     "recorded": "2026-12-24T10:28:08.309829+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Football",
