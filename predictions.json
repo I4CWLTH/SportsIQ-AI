@@ -19145,7 +19145,7 @@
     "probability": 0.6291367226400987,
     "qualified_signals": [],
     "recorded": "2026-12-24T10:28:08.265927+00:00",
-    "result": null,
+    "result": "Yes",
     "shadow_weight": 0.1,
     "side": "home",
     "slate": [
@@ -19194,7 +19194,7 @@
     "probability": 0.7138526146858404,
     "qualified_signals": [],
     "recorded": "2026-12-24T10:28:08.265947+00:00",
-    "result": null,
+    "result": "No",
     "shadow_weight": 0.1,
     "side": "home",
     "slate": [
@@ -28181,7 +28181,7 @@
   },
   "Football/pro/401873142": {
     "recorded": "2026-12-24T10:28:08.309845+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Football",
