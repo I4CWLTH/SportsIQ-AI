@@ -23988,7 +23988,7 @@
       "schedule_strength"
     ],
     "recorded": "2026-12-25T09:32:14.780253+00:00",
-    "result": null,
+    "result": "No",
     "shadow_weight": 0.1,
     "side": "away",
     "slate": [
@@ -24045,7 +24045,7 @@
       "schedule_strength"
     ],
     "recorded": "2026-12-25T09:32:14.780302+00:00",
-    "result": null,
+    "result": "No",
     "shadow_weight": 0.1,
     "side": "home",
     "slate": [
@@ -27760,7 +27760,7 @@
   },
   "Football/college/401874417": {
     "recorded": "2026-12-13T18:31:04.052040+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Football",
@@ -27771,7 +27771,7 @@
   },
   "Football/college/401874418": {
     "recorded": "2026-12-13T18:31:04.052043+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Football",
