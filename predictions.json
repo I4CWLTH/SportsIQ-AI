@@ -15564,6 +15564,17 @@
     ],
     "team": "Duquesne Dukes"
   },
+  "Basketball/college/401925784": {
+    "recorded": "2026-12-26T09:08:28.391111+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-27"
+    ],
+    "team": "Duquesne Dukes"
+  },
   "Basketball/college/401925812": {
     "recorded": "2026-11-14T20:08:19.350992+00:00",
     "result": "Yes",
@@ -17863,6 +17874,17 @@
     ],
     "team": "Omaha Mavericks"
   },
+  "Basketball/college/401928799": {
+    "recorded": "2026-12-26T09:08:28.391146+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-27"
+    ],
+    "team": "Sam Houston Bearkats"
+  },
   "Basketball/college/401928802": {
     "recorded": "2026-11-21T08:17:18.631638+00:00",
     "result": "No",
@@ -19253,7 +19275,7 @@
     "probability": 0.5484899709010904,
     "qualified_signals": [],
     "recorded": "2026-12-24T10:28:08.265961+00:00",
-    "result": null,
+    "result": "No",
     "shadow_weight": 0.1,
     "side": "home",
     "slate": [
@@ -19302,7 +19324,7 @@
     "probability": 0.4096041565289614,
     "qualified_signals": [],
     "recorded": "2026-12-24T10:28:08.265969+00:00",
-    "result": null,
+    "result": "Yes",
     "shadow_weight": 0.1,
     "side": "away",
     "slate": [
@@ -24406,6 +24428,762 @@
       }
     }
   },
+  "Basketball/pro/401910195": {
+    "baseline_probability": 0.6309663865546219,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.6505578342780274,
+    "qualified_signals": [
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency"
+    ],
+    "recorded": "2026-12-26T09:08:26.843667+00:00",
+    "result": null,
+    "shadow_weight": 0.1,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Houston Rockets",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": 0.03934374999999994,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": 0.006370461269373173,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": 0.021464605964925776,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": 0.009629172847542469,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": -0.05362953873062673,
+        "qualified": true,
+        "weight": 3
+      },
+      "shooting_efficiency": {
+        "delta": 0.0026119252838874246,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910196": {
+    "baseline_probability": 0.5807142857142857,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.5885206840421152,
+    "qualified_signals": [
+      "injury_impact_v2",
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency"
+    ],
+    "recorded": "2026-12-26T09:08:26.843714+00:00",
+    "result": null,
+    "shadow_weight": 0.1,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Cleveland Cavaliers",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": -0.010000000000000005,
+        "qualified": true,
+        "weight": 3
+      },
+      "injury_impact_v2": {
+        "delta": 0.0041735141387788605,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": 0.006644917732808245,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": 0.006388787223293416,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": 0.007616812972591273,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": -0.004800240000000184,
+        "qualified": true,
+        "weight": 3
+      },
+      "shooting_efficiency": {
+        "delta": 0.002228648133279821,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910197": {
+    "baseline_probability": 0.6775108225108225,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.5868626855647255,
+    "qualified_signals": [
+      "injury_impact_v2",
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2026-12-26T09:08:26.843730+00:00",
+    "result": null,
+    "shadow_weight": 0.1,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Miami Heat",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": -0.02990625000000001,
+        "qualified": true,
+        "weight": 3
+      },
+      "injury_impact_v2": {
+        "delta": 0.017450286806883368,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": -0.015579147055357194,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": -0.022343075462444073,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": -0.01765692453755593,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": 0.005600280000000024,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": -0.0018836043575754305,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": -0.000948044049787833,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910198": {
+    "baseline_probability": 0.5921848739495799,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.4942033731584239,
+    "qualified_signals": [
+      "injury_impact_v2",
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2026-12-26T09:08:26.843743+00:00",
+    "result": null,
+    "shadow_weight": 0.1,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Brooklyn Nets",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": -0.033843749999999985,
+        "qualified": true,
+        "weight": 3
+      },
+      "injury_impact_v2": {
+        "delta": 0.003677272727272734,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": -0.009634511998287817,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": -0.02632541057861139,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": -0.009446144897139384,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": 0.0006000300000000225,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": -0.006699834030757276,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": -0.000764725323149251,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910199": {
+    "baseline_probability": 0.733459595959596,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.7736068441847226,
+    "qualified_signals": [
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2026-12-26T09:08:26.843768+00:00",
+    "result": null,
+    "shadow_weight": 0.1,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Orlando Magic",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": 0.006687500000000008,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": 0.01745560596636669,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": 0.026394383174227088,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": 0.01360561682577293,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": -0.014800739999999906,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": -0.003883351431043326,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": 0.004113657852479459,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910200": {
+    "baseline_probability": 0.45746753246753247,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.3828566937753689,
+    "qualified_signals": [
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2026-12-26T09:08:26.843781+00:00",
+    "result": null,
+    "shadow_weight": 0.1,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Utah Jazz",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": 0.006281250000000005,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": 0.004636561390299577,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": -0.024035489028346742,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": -0.00849785031414755,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": -0.03600179999999995,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": -0.00459357487155041,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": -0.008766951300655874,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910201": {
+    "baseline_probability": 0.525,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.5290458185126714,
+    "qualified_signals": [
+      "fatigue_v2",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2026-12-26T09:08:26.843793+00:00",
+    "result": null,
+    "shadow_weight": 0.1,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Detroit Pistons",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": -0.009656249999999882,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": -0.00786603232982372,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": 0.013804897380251382,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": 0.001400757716379991,
+        "qualified": true,
+        "weight": 2
+      },
+      "schedule_strength": {
+        "delta": 0.0029291593834418796,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": 0.007254986888930417,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910202": {
+    "baseline_probability": 0.6405200655200656,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.610492087581091,
+    "qualified_signals": [
+      "fatigue_v2",
+      "rim_size",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2026-12-26T09:08:26.843801+00:00",
+    "result": null,
+    "shadow_weight": 0.1,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "San Antonio Spurs",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": -0.05318750000000005,
+        "qualified": true,
+        "weight": 3
+      },
+      "net_rating": {
+        "delta": 0.022976743394921884,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": 0.0014786933381839718,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": 0.026601330000000277,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": -0.009622183378356927,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": -0.005389857727774344,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910203": {
+    "baseline_probability": 0.6124777183600714,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.5305106059655051,
+    "qualified_signals": [
+      "injury_impact_v2",
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2026-12-26T09:08:26.843809+00:00",
+    "result": null,
+    "shadow_weight": 0.1,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Denver Nuggets",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": -0.03403125,
+        "qualified": true,
+        "weight": 3
+      },
+      "injury_impact_v2": {
+        "delta": 0.026628854905154247,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": -0.010872271782597932,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": -0.02824757994185907,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": -0.003559277973869928,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": -0.013600679999999855,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": -0.001739846743295015,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": -0.0019617846766211366,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910204": {
+    "baseline_probability": 0.425436507936508,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.40419939794315507,
+    "qualified_signals": [
+      "injury_impact_v2",
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2026-12-26T09:08:26.843816+00:00",
+    "result": null,
+    "shadow_weight": 0.1,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Minnesota Timberwolves",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": -0.0017187500000000026,
+        "qualified": true,
+        "weight": 3
+      },
+      "injury_impact_v2": {
+        "delta": 0.01576436707469356,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": -0.005162338000313809,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": 0.001188886928336964,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": -0.0015111441099651072,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": -0.033201659999999966,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": 0.0017017236625690394,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": 0.001282713189814645,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910205": {
+    "baseline_probability": 0.27400432900432903,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.3430496383259408,
+    "qualified_signals": [
+      "injury_impact_v2",
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2026-12-26T09:08:26.843822+00:00",
+    "result": null,
+    "shadow_weight": 0.1,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Philadelphia 76ers",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": 0.045218749999999974,
+        "qualified": true,
+        "weight": 3
+      },
+      "injury_impact_v2": {
+        "delta": 0.011892188307612789,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": 0.003418801699742156,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": -0.0065330175099017375,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": -0.006454471797983328,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": 0.009800489999999893,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": -0.0015837484771439084,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": 0.0023409120516705785,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910206": {
+    "baseline_probability": 0.5740079365079366,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.521081622277222,
+    "qualified_signals": [
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2026-12-26T09:08:26.843828+00:00",
+    "result": null,
+    "shadow_weight": 0.1,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Los Angeles Lakers",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": -0.02425,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": -0.007966052407260449,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": -0.01887322812512551,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": -0.014825392657625044,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": 0.02980149000000018,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": -0.001189486474469803,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": 0.0014071421156441443,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
   "Basketball/pro/401937079": {
     "recorded": "2026-12-07T09:51:13.857919+00:00",
     "result": "No",
@@ -28192,7 +28970,7 @@
   },
   "Football/pro/401873143": {
     "recorded": "2026-12-24T10:28:08.309850+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Football",
@@ -28200,6 +28978,17 @@
       "2026-12-25"
     ],
     "team": "Seattle Seahawks"
+  },
+  "Football/pro/401873144": {
+    "recorded": "2026-12-26T09:08:25.297997+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Football",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Pittsburgh Steelers"
   },
   "Football/pro/401873145": {
     "recorded": "2026-12-25T09:32:14.998599+00:00",
@@ -28212,6 +29001,17 @@
     ],
     "team": "Cincinnati Bengals"
   },
+  "Football/pro/401873146": {
+    "recorded": "2026-12-26T09:08:25.297944+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Football",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Tampa Bay Buccaneers"
+  },
   "Football/pro/401873147": {
     "recorded": "2026-12-25T09:32:14.998621+00:00",
     "result": null,
@@ -28222,6 +29022,83 @@
       "2026-12-26"
     ],
     "team": "Minnesota Vikings"
+  },
+  "Football/pro/401873148": {
+    "recorded": "2026-12-26T09:08:25.297985+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Football",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "New Orleans Saints"
+  },
+  "Football/pro/401873149": {
+    "recorded": "2026-12-26T09:08:25.298001+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Football",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Cleveland Browns"
+  },
+  "Football/pro/401873150": {
+    "recorded": "2026-12-26T09:08:25.297977+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Football",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Los Angeles Chargers"
+  },
+  "Football/pro/401873151": {
+    "recorded": "2026-12-26T09:08:25.297994+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Football",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "New England Patriots"
+  },
+  "Football/pro/401873152": {
+    "recorded": "2026-12-26T09:08:25.298004+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Football",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Las Vegas Raiders"
+  },
+  "Football/pro/401873153": {
+    "recorded": "2026-12-26T09:08:25.298006+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Football",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "San Francisco 49ers"
+  },
+  "Football/pro/401873154": {
+    "recorded": "2026-12-26T09:08:25.298010+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Football",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Jacksonville Jaguars"
   },
   "Hockey/college/401904349": {
     "recorded": "2026-11-20T11:42:21.708819+00:00",
@@ -34086,6 +34963,83 @@
     ],
     "team": "Vegas Golden Knights"
   },
+  "Hockey/pro/401893005": {
+    "recorded": "2026-12-26T09:08:26.492080+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Hockey",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Philadelphia Flyers"
+  },
+  "Hockey/pro/401893006": {
+    "recorded": "2026-12-26T09:08:26.492115+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Hockey",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Edmonton Oilers"
+  },
+  "Hockey/pro/401893007": {
+    "recorded": "2026-12-26T09:08:26.492110+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Hockey",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "St. Louis Blues"
+  },
+  "Hockey/pro/401893008": {
+    "recorded": "2026-12-26T09:08:26.492121+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Hockey",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Dallas Stars"
+  },
+  "Hockey/pro/401893009": {
+    "recorded": "2026-12-26T09:08:26.492125+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Hockey",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "New Jersey Devils"
+  },
+  "Hockey/pro/401893010": {
+    "recorded": "2026-12-26T09:08:26.492129+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Hockey",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Ottawa Senators"
+  },
+  "Hockey/pro/401893011": {
+    "recorded": "2026-12-26T09:08:26.492133+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Hockey",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Colorado Avalanche"
+  },
   "Soccer/college/401929687": {
     "recorded": "2026-11-14T20:07:05.761104+00:00",
     "result": null,
@@ -34878,6 +35832,28 @@
     ],
     "team": "Brighton & Hove Albion"
   },
+  "Soccer/pro/401878735": {
+    "recorded": "2026-12-26T09:08:28.712649+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Soccer",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Arsenal"
+  },
+  "Soccer/pro/401878736": {
+    "recorded": "2026-12-26T09:08:28.712620+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Soccer",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Coventry City"
+  },
   "Soccer/pro/401878737": {
     "recorded": "2026-12-25T09:32:15.797465+00:00",
     "result": null,
@@ -35097,6 +36073,17 @@
       "2026-11-21"
     ],
     "team": "Aston Villa"
+  },
+  "Soccer/pro/401879195": {
+    "recorded": "2026-12-26T09:08:28.712645+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Soccer",
+      "pro",
+      "2026-12-27"
+    ],
+    "team": "Nottingham Forest"
   },
   "Soccer/pro/401879196": {
     "recorded": "2026-12-25T09:32:15.797493+00:00",
