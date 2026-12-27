@@ -15786,7 +15786,7 @@
   },
   "Basketball/college/401925784": {
     "recorded": "2026-12-26T09:08:28.391111+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -29615,7 +29615,7 @@
   },
   "Football/pro/401873151": {
     "recorded": "2026-12-26T09:08:25.297994+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Football",
