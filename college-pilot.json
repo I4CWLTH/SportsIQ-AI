@@ -1,32 +1,32 @@
 {
   "evaluation": {
-    "baselineAccuracy": 0.7865168539325843,
-    "baselineBrier": 0.18324106122787842,
-    "baselineCorrect": 70,
+    "baselineAccuracy": 0.8041237113402062,
+    "baselineBrier": 0.1732883904097736,
+    "baselineCorrect": 78,
     "complete": false,
     "coverage": {
-      "fatigue": 89,
-      "historical_learning": 89,
-      "home_court": 89,
-      "injury": 89,
+      "fatigue": 97,
+      "historical_learning": 97,
+      "home_court": 97,
+      "injury": 97,
       "market": 57,
-      "matchup": 89,
-      "net_rating": 89,
-      "recent_form": 89,
-      "rim_size": 89,
-      "schedule_strength": 89,
-      "season_record": 89,
-      "shooting_efficiency": 89
+      "matchup": 97,
+      "net_rating": 97,
+      "recent_form": 97,
+      "rim_size": 97,
+      "schedule_strength": 97,
+      "season_record": 97,
+      "shooting_efficiency": 97
     },
-    "enhancedAccuracy": 0.7078651685393258,
-    "enhancedBrier": 0.17527643664500803,
-    "enhancedCorrect": 63,
+    "enhancedAccuracy": 0.7319587628865979,
+    "enhancedBrier": 0.16424179912996323,
+    "enhancedCorrect": 71,
     "excluded": 0,
     "flipped": 7,
-    "graded": 89,
+    "graded": 97,
     "harmed": 7,
     "helped": 0,
-    "pending": 11,
+    "pending": 3,
     "saved": 100,
     "target": 100
   },
@@ -155,7 +155,11 @@
       "baselineProbability": 0.6397058823529412,
       "baselineSide": "home",
       "capturedAt": "2026-12-27T09:02:05.776159+00:00",
-      "completed": null,
+      "completed": {
+        "gradedAt": "2026-12-29T03:04:16.099634+00:00",
+        "source": "SportsIQ verified final score",
+        "winner": "home"
+      },
       "date": "2026-12-28",
       "enhancedProbability": 0.7170237887000398,
       "enhancedSide": "home",
@@ -270,7 +274,11 @@
       "baselineProbability": 0.726797385620915,
       "baselineSide": "home",
       "capturedAt": "2026-12-27T09:02:08.192699+00:00",
-      "completed": null,
+      "completed": {
+        "gradedAt": "2026-12-29T03:04:16.099667+00:00",
+        "source": "SportsIQ verified final score",
+        "winner": "home"
+      },
       "date": "2026-12-28",
       "enhancedProbability": 0.807180415296659,
       "enhancedSide": "home",
@@ -2675,7 +2683,11 @@
       "baselineProbability": 0.6504385964912281,
       "baselineSide": "home",
       "capturedAt": "2026-12-27T09:02:06.476288+00:00",
-      "completed": null,
+      "completed": {
+        "gradedAt": "2026-12-29T03:04:16.099683+00:00",
+        "source": "Official SportsIQ graded archive",
+        "winner": "home"
+      },
       "date": "2026-12-28",
       "enhancedProbability": 0.628597735743067,
       "enhancedSide": "home",
@@ -2790,7 +2802,11 @@
       "baselineProbability": 0.7671568627450981,
       "baselineSide": "home",
       "capturedAt": "2026-12-27T09:02:08.129183+00:00",
-      "completed": null,
+      "completed": {
+        "gradedAt": "2026-12-29T03:04:16.099687+00:00",
+        "source": "Official SportsIQ graded archive",
+        "winner": "home"
+      },
       "date": "2026-12-28",
       "enhancedProbability": 0.847310155742421,
       "enhancedSide": "home",
@@ -4601,7 +4617,11 @@
       "baselineProbability": 0.7416666666666667,
       "baselineSide": "home",
       "capturedAt": "2026-12-27T09:02:09.418234+00:00",
-      "completed": null,
+      "completed": {
+        "gradedAt": "2026-12-29T03:04:16.099696+00:00",
+        "source": "SportsIQ verified final score",
+        "winner": "home"
+      },
       "date": "2026-12-28",
       "enhancedProbability": 0.7951856431989414,
       "enhancedSide": "home",
@@ -7495,7 +7515,11 @@
       "baselineProbability": 0.9073529411764706,
       "baselineSide": "home",
       "capturedAt": "2026-12-27T09:02:05.658126+00:00",
-      "completed": null,
+      "completed": {
+        "gradedAt": "2026-12-29T03:04:16.099705+00:00",
+        "source": "Official SportsIQ graded archive",
+        "winner": "home"
+      },
       "date": "2026-12-28",
       "enhancedProbability": 0.95,
       "enhancedSide": "home",
@@ -7732,7 +7756,11 @@
       "baselineProbability": 0.8906250000000001,
       "baselineSide": "home",
       "capturedAt": "2026-12-27T09:02:07.472374+00:00",
-      "completed": null,
+      "completed": {
+        "gradedAt": "2026-12-29T03:04:16.099708+00:00",
+        "source": "Official SportsIQ graded archive",
+        "winner": "home"
+      },
       "date": "2026-12-28",
       "enhancedProbability": 0.95,
       "enhancedSide": "home",
@@ -8692,7 +8720,11 @@
       "baselineProbability": 0.8200657894736842,
       "baselineSide": "home",
       "capturedAt": "2026-12-27T09:02:10.702809+00:00",
-      "completed": null,
+      "completed": {
+        "gradedAt": "2026-12-29T03:04:16.099716+00:00",
+        "source": "SportsIQ verified final score",
+        "winner": "home"
+      },
       "date": "2026-12-28",
       "enhancedProbability": 0.9200376675711812,
       "enhancedSide": "home",
