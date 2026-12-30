@@ -1,8 +1,392 @@
 {
-  "games": {},
+  "games": {
+    "401910220": {
+      "away": "New Orleans Pelicans",
+      "early": {
+        "baseline_probability": 0.7331140350877193,
+        "metric_count": 9,
+        "model_version": "nba-impact-weighted-v4",
+        "probability": 0.8105170305390093,
+        "recorded": "2026-12-29T10:02:52.035049+00:00",
+        "shadow_weight": 0.05,
+        "side": "home",
+        "weighted_signals": {
+          "fatigue_v2": {
+            "delta": 0.02484374999999998,
+            "qualified": true,
+            "weight": 3
+          },
+          "matchup_advantage": {
+            "delta": 0.012623249843271359,
+            "qualified": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "delta": 0.02294469059983707,
+            "qualified": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "delta": 0.011011999913352501,
+            "qualified": true,
+            "weight": 2
+          },
+          "schedule_strength": {
+            "delta": 0.005321524012694753,
+            "qualified": true,
+            "weight": 1
+          },
+          "shooting_efficiency": {
+            "delta": 0.008227802375162213,
+            "qualified": true,
+            "weight": 1
+          }
+        }
+      },
+      "home": "Detroit Pistons",
+      "slate": "2026-12-30",
+      "status": "awaiting_refresh",
+      "tip": "2026-12-31T00:00Z"
+    },
+    "401910221": {
+      "away": "Washington Wizards",
+      "early": {
+        "baseline_probability": 0.5498873873873874,
+        "metric_count": 9,
+        "model_version": "nba-impact-weighted-v4",
+        "probability": 0.4523630840814593,
+        "recorded": "2026-12-29T10:02:52.035092+00:00",
+        "shadow_weight": 0.05,
+        "side": "away",
+        "weighted_signals": {
+          "fatigue_v2": {
+            "delta": -0.01953125,
+            "qualified": true,
+            "weight": 3
+          },
+          "injury_impact_v2": {
+            "delta": -0.04736489525743538,
+            "qualified": true,
+            "weight": 3
+          },
+          "matchup_advantage": {
+            "delta": 0.0055572561116695954,
+            "qualified": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "delta": -0.0005247053189225325,
+            "qualified": true,
+            "weight": 2
+          },
+          "rim_size": {
+            "delta": -0.02380118999999995,
+            "qualified": true,
+            "weight": 3
+          },
+          "shooting_efficiency": {
+            "delta": -0.0076195583288646285,
+            "qualified": true,
+            "weight": 1
+          }
+        }
+      },
+      "home": "Toronto Raptors",
+      "slate": "2026-12-30",
+      "status": "awaiting_refresh",
+      "tip": "2026-12-31T00:30Z"
+    },
+    "401910222": {
+      "away": "Boston Celtics",
+      "early": {
+        "baseline_probability": 0.33412698412698416,
+        "metric_count": 10,
+        "model_version": "nba-impact-weighted-v4",
+        "probability": 0.29438822977014634,
+        "recorded": "2026-12-29T10:02:52.035107+00:00",
+        "shadow_weight": 0.05,
+        "side": "away",
+        "weighted_signals": {
+          "fatigue_v2": {
+            "delta": 0.033000000000000015,
+            "qualified": true,
+            "weight": 3
+          },
+          "matchup_advantage": {
+            "delta": -0.012925140710704103,
+            "qualified": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "delta": -0.028189528544173514,
+            "qualified": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "delta": -0.011810471455826508,
+            "qualified": true,
+            "weight": 2
+          },
+          "rim_size": {
+            "delta": -0.025601280000000035,
+            "qualified": true,
+            "weight": 3
+          },
+          "schedule_strength": {
+            "delta": 0.003965253058954389,
+            "qualified": true,
+            "weight": 1
+          },
+          "shooting_efficiency": {
+            "delta": 0.0005858969601288235,
+            "qualified": true,
+            "weight": 1
+          }
+        }
+      },
+      "home": "Chicago Bulls",
+      "slate": "2026-12-30",
+      "status": "awaiting_refresh",
+      "tip": "2026-12-31T01:00Z"
+    },
+    "401910223": {
+      "away": "Philadelphia 76ers",
+      "early": {
+        "baseline_probability": 0.4347222222222223,
+        "metric_count": 11,
+        "model_version": "nba-impact-weighted-v4",
+        "probability": 0.45022942834387714,
+        "recorded": "2026-12-29T10:02:52.035115+00:00",
+        "shadow_weight": 0.05,
+        "side": "away",
+        "weighted_signals": {
+          "fatigue_v2": {
+            "delta": -0.0024999999999999996,
+            "qualified": true,
+            "weight": 3
+          },
+          "injury_impact_v2": {
+            "delta": -0.015588490566037743,
+            "qualified": true,
+            "weight": 3
+          },
+          "matchup_advantage": {
+            "delta": 0.008248546923733186,
+            "qualified": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "delta": 0.023298139742161588,
+            "qualified": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "delta": 0.004203110746952439,
+            "qualified": true,
+            "weight": 2
+          },
+          "rim_size": {
+            "delta": -0.005400269999999924,
+            "qualified": true,
+            "weight": 3
+          },
+          "schedule_strength": {
+            "delta": -0.0008937927061814681,
+            "qualified": true,
+            "weight": 1
+          },
+          "shooting_efficiency": {
+            "delta": 0.003083623478112837,
+            "qualified": true,
+            "weight": 1
+          }
+        }
+      },
+      "home": "Phoenix Suns",
+      "slate": "2026-12-30",
+      "status": "awaiting_refresh",
+      "tip": "2026-12-31T02:00Z"
+    },
+    "401910224": {
+      "away": "New York Knicks",
+      "early": {
+        "baseline_probability": 0.3932432432432433,
+        "metric_count": 10,
+        "model_version": "nba-impact-weighted-v4",
+        "probability": 0.40690882637080295,
+        "recorded": "2026-12-29T10:02:52.035121+00:00",
+        "shadow_weight": 0.05,
+        "side": "away",
+        "weighted_signals": {
+          "fatigue_v2": {
+            "delta": -0.01000000000000001,
+            "qualified": true,
+            "weight": 3
+          },
+          "matchup_advantage": {
+            "delta": -0.002126141706680953,
+            "qualified": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "delta": -0.008672948071070873,
+            "qualified": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "delta": -0.0023469288859543757,
+            "qualified": true,
+            "weight": 2
+          },
+          "rim_size": {
+            "delta": 0.027401370000000123,
+            "qualified": true,
+            "weight": 3
+          },
+          "schedule_strength": {
+            "delta": 0.0013977457233272498,
+            "qualified": true,
+            "weight": 1
+          },
+          "shooting_efficiency": {
+            "delta": 0.005962891904290902,
+            "qualified": true,
+            "weight": 1
+          }
+        }
+      },
+      "home": "Utah Jazz",
+      "slate": "2026-12-30",
+      "status": "awaiting_refresh",
+      "tip": "2026-12-31T02:00Z"
+    },
+    "401910225": {
+      "away": "Houston Rockets",
+      "early": {
+        "baseline_probability": 0.3955019305019305,
+        "metric_count": 11,
+        "model_version": "nba-impact-weighted-v4",
+        "probability": 0.2755019305019305,
+        "recorded": "2026-12-29T10:02:52.035126+00:00",
+        "shadow_weight": 0.05,
+        "side": "away",
+        "weighted_signals": {
+          "fatigue_v2": {
+            "delta": -0.016415404502336823,
+            "qualified": true,
+            "weight": 3
+          },
+          "injury_impact_v2": {
+            "delta": -0.035227997516774655,
+            "qualified": true,
+            "weight": 3
+          },
+          "matchup_advantage": {
+            "delta": -0.004770380030119945,
+            "qualified": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "delta": -0.024677039579520443,
+            "qualified": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "delta": -0.007698488560681607,
+            "qualified": true,
+            "weight": 2
+          },
+          "rim_size": {
+            "delta": -0.02784434634828378,
+            "qualified": true,
+            "weight": 3
+          },
+          "schedule_strength": {
+            "delta": 0.0005091280738709081,
+            "qualified": true,
+            "weight": 1
+          },
+          "shooting_efficiency": {
+            "delta": -0.0010479332956829788,
+            "qualified": true,
+            "weight": 1
+          }
+        }
+      },
+      "home": "Golden State Warriors",
+      "slate": "2026-12-30",
+      "status": "awaiting_refresh",
+      "tip": "2026-12-31T03:00Z"
+    }
+  },
   "schema_version": 1,
   "summary": {
-    "by_date": {},
+    "by_date": {
+      "2026-12-30": {
+        "captured": 0,
+        "comparison": {
+          "accuracy_pp": null,
+          "average_metrics_delta": null,
+          "changed_picks": 0,
+          "common_late_quote_pnl_delta": 0.0,
+          "fixed_pnl_delta": 0
+        },
+        "early": {
+          "accuracy": null,
+          "all_12": 0,
+          "average_metrics": null,
+          "common_late_quote_pnl": 0.0,
+          "common_late_quote_roi": null,
+          "fixed_pnl": 0,
+          "input_participation": {
+            "ai_model": 0,
+            "fatigue_v2": 0,
+            "home_court": 0,
+            "injury_impact_v2": 0,
+            "market": 0,
+            "matchup_advantage": 0,
+            "net_rating": 0,
+            "recent_form_v2": 0,
+            "rim_size": 0,
+            "schedule_strength": 0,
+            "shooting_efficiency": 0,
+            "team_strength": 0
+          },
+          "losses": 0,
+          "wins": 0
+        },
+        "eligible": 6,
+        "excluded": 0,
+        "late": {
+          "accuracy": null,
+          "all_12": 0,
+          "average_metrics": null,
+          "common_late_quote_pnl": 0.0,
+          "common_late_quote_roi": null,
+          "fixed_pnl": 0,
+          "input_participation": {
+            "ai_model": 0,
+            "fatigue_v2": 0,
+            "home_court": 0,
+            "injury_impact_v2": 0,
+            "market": 0,
+            "matchup_advantage": 0,
+            "net_rating": 0,
+            "recent_form_v2": 0,
+            "rim_size": 0,
+            "schedule_strength": 0,
+            "shooting_efficiency": 0,
+            "team_strength": 0
+          },
+          "losses": 0,
+          "wins": 0
+        },
+        "missed_refresh": 0,
+        "paired_settled": 0,
+        "pending": 6,
+        "quoted_paired": 0
+      }
+    },
     "overall": {
       "captured": 0,
       "comparison": {
@@ -36,7 +420,7 @@
         "losses": 0,
         "wins": 0
       },
-      "eligible": 0,
+      "eligible": 6,
       "excluded": 0,
       "late": {
         "accuracy": null,
@@ -64,8 +448,9 @@
       },
       "missed_refresh": 0,
       "paired_settled": 0,
-      "pending": 0,
+      "pending": 6,
       "quoted_paired": 0
     }
-  }
+  },
+  "updated_at": "2026-12-30T15:01:13.448210+00:00"
 }
