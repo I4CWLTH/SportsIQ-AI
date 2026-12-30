@@ -87,6 +87,105 @@
     ],
     "team": "Butler Bulldogs"
   },
+  "Basketball/college/401905211": {
+    "recorded": "2026-12-30T11:19:54.012950+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Charleston Cougars"
+  },
+  "Basketball/college/401905212": {
+    "recorded": "2026-12-30T11:19:54.012847+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Stony Brook Seawolves"
+  },
+  "Basketball/college/401905213": {
+    "recorded": "2026-12-30T11:19:54.012885+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "William & Mary Tribe"
+  },
+  "Basketball/college/401905214": {
+    "recorded": "2026-12-30T11:19:54.012881+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Elon Phoenix"
+  },
+  "Basketball/college/401905215": {
+    "recorded": "2026-12-30T11:19:54.012876+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "UNC Wilmington Seahawks"
+  },
+  "Basketball/college/401905603": {
+    "recorded": "2026-12-30T11:19:54.012946+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Florida International Panthers"
+  },
+  "Basketball/college/401905604": {
+    "recorded": "2026-12-30T11:19:54.012977+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Middle Tennessee Blue Raiders"
+  },
+  "Basketball/college/401905605": {
+    "recorded": "2026-12-30T11:19:54.012992+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Kennesaw State Owls"
+  },
+  "Basketball/college/401905606": {
+    "recorded": "2026-12-30T11:19:54.012916+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Sam Houston Bearkats"
+  },
   "Basketball/college/401906761": {
     "recorded": "2026-11-16T16:28:17.718024+00:00",
     "result": "Yes",
@@ -166,7 +265,7 @@
   },
   "Basketball/college/401906768": {
     "recorded": "2026-12-28T08:07:22.745947+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -3312,7 +3411,7 @@
   },
   "Basketball/college/401911344": {
     "recorded": "2026-12-28T08:07:22.745944+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "away",
     "slate": [
       "Basketball",
@@ -3697,7 +3796,7 @@
   },
   "Basketball/college/401911464": {
     "recorded": "2026-12-28T08:07:22.745942+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -3904,6 +4003,17 @@
     ],
     "team": "UTEP Miners"
   },
+  "Basketball/college/401911547": {
+    "recorded": "2026-12-30T11:19:54.012954+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Southeast Missouri State Redhawks"
+  },
   "Basketball/college/401911563": {
     "recorded": "2026-12-29T10:03:00.579850+00:00",
     "result": null,
@@ -3956,6 +4066,17 @@
       "Basketball",
       "college",
       "2026-12-11"
+    ],
+    "team": "Tennessee State Tigers"
+  },
+  "Basketball/college/401911711": {
+    "recorded": "2026-12-30T11:19:54.013006+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
     ],
     "team": "Tennessee State Tigers"
   },
@@ -4322,6 +4443,83 @@
     ],
     "team": "Old Dominion Monarchs"
   },
+  "Basketball/college/401911957": {
+    "recorded": "2026-12-30T11:19:54.012842+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "App State Mountaineers"
+  },
+  "Basketball/college/401911958": {
+    "recorded": "2026-12-30T11:19:54.012900+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Louisiana Tech Bulldogs"
+  },
+  "Basketball/college/401911959": {
+    "recorded": "2026-12-30T11:19:54.012896+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Georgia Southern Eagles"
+  },
+  "Basketball/college/401911960": {
+    "recorded": "2026-12-30T11:19:54.012836+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Georgia State Panthers"
+  },
+  "Basketball/college/401911961": {
+    "recorded": "2026-12-30T11:19:54.012872+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Arkansas State Red Wolves"
+  },
+  "Basketball/college/401911962": {
+    "recorded": "2026-12-30T11:19:54.012943+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Marshall Thundering Herd"
+  },
+  "Basketball/college/401911963": {
+    "recorded": "2026-12-30T11:19:54.012868+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Old Dominion Monarchs"
+  },
   "Basketball/college/401912210": {
     "recorded": "2026-11-14T20:08:19.350979+00:00",
     "result": "No",
@@ -4651,6 +4849,61 @@
       "2026-12-05"
     ],
     "team": "Portland State Vikings"
+  },
+  "Basketball/college/401913426": {
+    "recorded": "2026-12-30T11:19:54.012974+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Eastern Washington Eagles"
+  },
+  "Basketball/college/401913427": {
+    "recorded": "2026-12-30T11:19:54.013016+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Utah Tech Trailblazers"
+  },
+  "Basketball/college/401913428": {
+    "recorded": "2026-12-30T11:19:54.012988+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Montana Grizzlies"
+  },
+  "Basketball/college/401913429": {
+    "recorded": "2026-12-30T11:19:54.012939+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Portland State Vikings"
+  },
+  "Basketball/college/401913430": {
+    "recorded": "2026-12-30T11:19:54.012935+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Northern Arizona Lumberjacks"
   },
   "Basketball/college/401913529": {
     "recorded": "2026-11-19T13:55:32.295730+00:00",
@@ -5245,6 +5498,72 @@
       "2026-12-05"
     ],
     "team": "Cal State Bakersfield Roadrunners"
+  },
+  "Basketball/college/401917386": {
+    "recorded": "2026-12-30T11:19:54.012970+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "UC Riverside Highlanders"
+  },
+  "Basketball/college/401917387": {
+    "recorded": "2026-12-30T11:19:54.012966+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Cal State Fullerton Titans"
+  },
+  "Basketball/college/401917388": {
+    "recorded": "2026-12-30T11:19:54.012985+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "UC Irvine Anteaters"
+  },
+  "Basketball/college/401917389": {
+    "recorded": "2026-12-30T11:19:54.013012+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "UC Santa Barbara Gauchos"
+  },
+  "Basketball/college/401917390": {
+    "recorded": "2026-12-30T11:19:54.012932+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Utah Valley Wolverines"
+  },
+  "Basketball/college/401917391": {
+    "recorded": "2026-12-30T11:19:54.012928+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Cal State Northridge Matadors"
   },
   "Basketball/college/401917528": {
     "recorded": "2026-11-15T19:58:37.782384+00:00",
@@ -5875,7 +6194,7 @@
   },
   "Basketball/college/401917591": {
     "recorded": "2026-12-28T08:07:22.745939+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -5886,7 +6205,7 @@
   },
   "Basketball/college/401917592": {
     "recorded": "2026-12-28T08:07:22.745911+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -5897,7 +6216,7 @@
   },
   "Basketball/college/401917594": {
     "recorded": "2026-12-28T08:07:22.745935+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Basketball",
@@ -5993,6 +6312,17 @@
       "2026-12-21"
     ],
     "team": "Queens University Royals"
+  },
+  "Basketball/college/401917911": {
+    "recorded": "2026-12-30T11:19:54.012893+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "West Georgia Wolves"
   },
   "Basketball/college/401917917": {
     "recorded": "2026-11-15T14:41:29.346870+00:00",
@@ -6104,6 +6434,17 @@
     ],
     "team": "Central Arkansas Bears"
   },
+  "Basketball/college/401917947": {
+    "recorded": "2026-12-30T11:19:54.012864+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Central Arkansas Bears"
+  },
   "Basketball/college/401917953": {
     "recorded": "2026-11-20T11:42:29.405571+00:00",
     "result": "No",
@@ -6180,6 +6521,17 @@
       "2026-12-28"
     ],
     "team": "Austin Peay Governors"
+  },
+  "Basketball/college/401917960": {
+    "recorded": "2026-12-30T11:19:54.012860+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Queens University Royals"
   },
   "Basketball/college/401917964": {
     "recorded": "2026-11-15T14:41:29.346864+00:00",
@@ -6288,6 +6640,17 @@
       "Basketball",
       "college",
       "2026-12-21"
+    ],
+    "team": "Abilene Christian Wildcats"
+  },
+  "Basketball/college/401917975": {
+    "recorded": "2026-12-30T11:19:54.012924+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
     ],
     "team": "Abilene Christian Wildcats"
   },
@@ -9734,6 +10097,28 @@
     ],
     "team": "St. John's Red Storm"
   },
+  "Basketball/college/401920582": {
+    "recorded": "2026-12-30T11:19:54.012962+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Creighton Bluejays"
+  },
+  "Basketball/college/401920583": {
+    "recorded": "2026-12-30T11:19:54.012996+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "UConn Huskies"
+  },
   "Basketball/college/401920681": {
     "recorded": "2026-11-15T23:58:14.852869+00:00",
     "result": "Yes",
@@ -10944,6 +11329,17 @@
     ],
     "team": "Jacksonville Dolphins"
   },
+  "Basketball/college/401920885": {
+    "recorded": "2026-12-30T11:19:54.012889+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "UT Arlington Mavericks"
+  },
   "Basketball/college/401920888": {
     "recorded": "2026-11-18T08:32:54.666718+00:00",
     "result": "No",
@@ -11342,7 +11738,7 @@
   },
   "Basketball/college/401920958": {
     "recorded": "2026-12-28T08:07:22.745927+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -11870,7 +12266,7 @@
   },
   "Basketball/college/401921070": {
     "recorded": "2026-12-28T08:07:22.745932+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -12063,6 +12459,17 @@
       "Basketball",
       "college",
       "2026-12-16"
+    ],
+    "team": "Bellarmine Knights"
+  },
+  "Basketball/college/401921113": {
+    "recorded": "2026-12-30T11:19:54.012855+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
     ],
     "team": "Bellarmine Knights"
   },
@@ -14530,6 +14937,17 @@
     ],
     "team": "Tarleton State Texans"
   },
+  "Basketball/college/401922259": {
+    "recorded": "2026-12-30T11:19:54.012920+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Eastern Kentucky Colonels"
+  },
   "Basketball/college/401922264": {
     "recorded": "2026-11-26T05:29:03.592503+00:00",
     "result": "No",
@@ -14840,7 +15258,7 @@
   },
   "Basketball/college/401922525": {
     "recorded": "2026-12-28T08:07:22.745924+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Basketball",
@@ -15300,6 +15718,17 @@
     ],
     "team": "Columbia Lions"
   },
+  "Basketball/college/401924709": {
+    "recorded": "2026-12-30T11:19:54.012813+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Columbia Lions"
+  },
   "Basketball/college/401924721": {
     "recorded": "2026-11-17T08:31:15.812430+00:00",
     "result": "Yes",
@@ -15354,6 +15783,17 @@
       "2026-12-28"
     ],
     "team": "Cornell Big Red"
+  },
+  "Basketball/college/401924727": {
+    "recorded": "2026-12-30T11:19:54.013002+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Gonzaga Bulldogs"
   },
   "Basketball/college/401924736": {
     "recorded": "2026-11-19T13:55:32.295668+00:00",
@@ -16072,7 +16512,7 @@
   },
   "Basketball/college/401925019": {
     "recorded": "2026-12-28T08:07:22.745922+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -17744,7 +18184,7 @@
   },
   "Basketball/college/401926140": {
     "recorded": "2026-12-28T08:07:22.745930+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -18897,6 +19337,28 @@
     ],
     "team": "Tulsa Golden Hurricane"
   },
+  "Basketball/college/401927752": {
+    "recorded": "2026-12-30T11:19:54.012981+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Charlotte 49ers"
+  },
+  "Basketball/college/401927753": {
+    "recorded": "2026-12-30T11:19:54.012999+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Wichita State Shockers"
+  },
   "Basketball/college/401927869": {
     "recorded": "2026-12-13T18:31:08.355428+00:00",
     "result": "Yes",
@@ -19700,6 +20162,17 @@
     ],
     "team": "San Diego State Aztecs"
   },
+  "Basketball/college/401929147": {
+    "recorded": "2026-12-30T11:19:54.012958+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "San Diego State Aztecs"
+  },
   "Basketball/college/401929172": {
     "recorded": "2026-11-27T09:06:29.623293+00:00",
     "result": "Yes",
@@ -19768,7 +20241,7 @@
   },
   "Basketball/college/401929183": {
     "recorded": "2026-12-28T08:07:22.745919+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -20417,7 +20890,7 @@
   },
   "Basketball/college/401929618": {
     "recorded": "2026-12-28T08:07:22.745917+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -20604,7 +21077,7 @@
   },
   "Basketball/college/401944365": {
     "recorded": "2026-12-28T08:07:22.745914+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -27145,7 +27618,7 @@
       "schedule_strength"
     ],
     "recorded": "2026-12-28T08:06:59.508984+00:00",
-    "result": null,
+    "result": "Yes",
     "shadow_weight": 0.05,
     "side": "home",
     "slate": [
@@ -27321,7 +27794,7 @@
       "schedule_strength"
     ],
     "recorded": "2026-12-28T08:06:59.509010+00:00",
-    "result": null,
+    "result": "Yes",
     "shadow_weight": 0.05,
     "side": "home",
     "slate": [
@@ -27388,7 +27861,7 @@
       "schedule_strength"
     ],
     "recorded": "2026-12-28T08:06:59.509018+00:00",
-    "result": null,
+    "result": "Yes",
     "shadow_weight": 0.05,
     "side": "away",
     "slate": [
@@ -27451,7 +27924,7 @@
       "schedule_strength"
     ],
     "recorded": "2026-12-28T08:06:59.509026+00:00",
-    "result": null,
+    "result": "No",
     "shadow_weight": 0.05,
     "side": "away",
     "slate": [
@@ -27870,6 +28343,564 @@
       },
       "shooting_efficiency": {
         "delta": -0.0010479332956829788,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910226": {
+    "baseline_probability": 0.2972222222222223,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.29746916313621896,
+    "qualified_signals": [
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2026-12-30T11:19:49.165775+00:00",
+    "result": null,
+    "shadow_weight": 0.05,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2026-12-31"
+    ],
+    "team": "San Antonio Spurs",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": 0.004687500000000148,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": 0.0015110100585308517,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": -0.0008157837585477426,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": -0.002629121657506873,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": -0.024201210000000924,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": 0.006391893770856712,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": 0.009518143221997715,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910227": {
+    "baseline_probability": 0.7844298245614035,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.8200678087366989,
+    "qualified_signals": [
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency"
+    ],
+    "recorded": "2026-12-30T11:19:49.165813+00:00",
+    "result": null,
+    "shadow_weight": 0.05,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2026-12-31"
+    ],
+    "team": "Atlanta Hawks",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": 0.014687499999999987,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": 0.012546977455583964,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": 0.03052643133363066,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": 0.009473568666369307,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": -0.022801139999999994,
+        "qualified": true,
+        "weight": 3
+      },
+      "shooting_efficiency": {
+        "delta": -0.0013425475495526295,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910228": {
+    "baseline_probability": 0.6792042042042042,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.7512486695500806,
+    "qualified_signals": [
+      "injury_impact_v2",
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2026-12-30T11:19:49.165825+00:00",
+    "result": null,
+    "shadow_weight": 0.05,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2026-12-31"
+    ],
+    "team": "Cleveland Cavaliers",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": 0.0158125,
+        "qualified": true,
+        "weight": 3
+      },
+      "injury_impact_v2": {
+        "delta": 0.00881673728813561,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": 0.008165954496737717,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": 0.02851220099639812,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": 0.011487799003601888,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": -0.005200259999999819,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": -0.001970827583232693,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": 0.008660328154304942,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910229": {
+    "baseline_probability": 0.4805930930930931,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.4832522958778974,
+    "qualified_signals": [
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2026-12-30T11:19:49.165834+00:00",
+    "result": null,
+    "shadow_weight": 0.05,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2026-12-31"
+    ],
+    "team": "Orlando Magic",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": -0.0020000000000000118,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": -0.002210217832919893,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": -0.0032554286895692475,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": 0.004400220000000002,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": 0.001108467741935488,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": 0.004505363087671708,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910230": {
+    "baseline_probability": 0.5640977443609023,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.5121982811342136,
+    "qualified_signals": [
+      "injury_impact_v2",
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2026-12-30T11:19:49.165841+00:00",
+    "result": null,
+    "shadow_weight": 0.05,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2026-12-31"
+    ],
+    "team": "Minnesota Timberwolves",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": -0.014000000000000014,
+        "qualified": true,
+        "weight": 3
+      },
+      "injury_impact_v2": {
+        "delta": -0.04220459709169032,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": 0.013481642943286255,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": -0.02350685465020208,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": -0.009639487059875804,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": 0.03520176000000014,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": -0.0032922502275255536,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": -0.0015265172819306629,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910231": {
+    "baseline_probability": 0.39048262548262547,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.3542448880033639,
+    "qualified_signals": [
+      "injury_impact_v2",
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2026-12-30T11:19:49.165848+00:00",
+    "result": null,
+    "shadow_weight": 0.05,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2026-12-31"
+    ],
+    "team": "Brooklyn Nets",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": 0.020000000000000004,
+        "qualified": true,
+        "weight": 3
+      },
+      "injury_impact_v2": {
+        "delta": 0.004021370143149283,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": -0.004838283799967337,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": -0.027893384684930096,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": -0.012106615315069917,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": -0.007400370000000093,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": -0.004274555061179092,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": -0.0028835282657427024,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910232": {
+    "baseline_probability": 0.22172830725462303,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.13419341065722207,
+    "qualified_signals": [
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2026-12-30T11:19:49.165864+00:00",
+    "result": null,
+    "shadow_weight": 0.05,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2026-12-31"
+    ],
+    "team": "Los Angeles Lakers",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": -0.001437499999999998,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": -0.011989222221668676,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": -0.027547354047103408,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": -0.012452645952896604,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": -0.023401170000000037,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": -0.006766977469519504,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": -0.010557204234397852,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910233": {
+    "baseline_probability": 0.5074324324324324,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.6207365106893559,
+    "qualified_signals": [
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency"
+    ],
+    "recorded": "2026-12-30T11:19:49.165876+00:00",
+    "result": null,
+    "shadow_weight": 0.05,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2026-12-31"
+    ],
+    "team": "Oklahoma City Thunder",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": 0.004000000000000002,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": 0.006292384289041545,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": 0.024594952254944867,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": 0.015405047745055148,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": 0.05370761571095849,
+        "qualified": true,
+        "weight": 3
+      },
+      "shooting_efficiency": {
+        "delta": 0.003601020944109325,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910234": {
+    "baseline_probability": 0.525,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.4817530672055873,
+    "qualified_signals": [
+      "injury_impact_v2",
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "schedule_strength"
+    ],
+    "recorded": "2026-12-30T11:19:49.165888+00:00",
+    "result": null,
+    "shadow_weight": 0.05,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2026-12-31"
+    ],
+    "team": "New York Knicks",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": -0.022499999999999992,
+        "qualified": true,
+        "weight": 3
+      },
+      "injury_impact_v2": {
+        "delta": -0.01681445014982419,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": -0.005197835837749574,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": -0.0028446495720194412,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": -0.0006605456253391516,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": 0.00200010000000017,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": 0.005571381154342612,
         "qualified": true,
         "weight": 1
       }
@@ -31813,6 +32844,17 @@
     ],
     "team": "Detroit Lions"
   },
+  "Football/pro/401873156": {
+    "recorded": "2026-12-30T11:19:49.120909+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Football",
+      "pro",
+      "2026-12-31"
+    ],
+    "team": "Cincinnati Bengals"
+  },
   "Hockey/college/401904349": {
     "recorded": "2026-11-20T11:42:21.708819+00:00",
     "result": "Yes",
@@ -32085,6 +33127,17 @@
       "Hockey",
       "college",
       "2026-12-12"
+    ],
+    "team": "Niagara Purple Eagles"
+  },
+  "Hockey/college/401904469": {
+    "recorded": "2026-12-30T11:19:49.911624+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Hockey",
+      "college",
+      "2026-12-31"
     ],
     "team": "Niagara Purple Eagles"
   },
@@ -33243,6 +34296,17 @@
     ],
     "team": "Arizona State Sun Devils"
   },
+  "Hockey/college/401904904": {
+    "recorded": "2026-12-30T11:19:49.911649+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Hockey",
+      "college",
+      "2026-12-31"
+    ],
+    "team": "Colorado College Tigers"
+  },
   "Hockey/college/401904920": {
     "recorded": "2026-11-19T13:55:22.711412+00:00",
     "result": "Yes",
@@ -34257,7 +35321,7 @@
   },
   "Hockey/college/401915717": {
     "recorded": "2026-12-28T08:07:00.450265+00:00",
-    "result": null,
+    "result": "No",
     "side": "home",
     "slate": [
       "Hockey",
@@ -34265,6 +35329,28 @@
       "2026-12-29"
     ],
     "team": "Wisconsin Badgers"
+  },
+  "Hockey/college/401915719": {
+    "recorded": "2026-12-30T11:19:49.920646+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Hockey",
+      "college",
+      "2026-12-30"
+    ],
+    "team": "Wisconsin Badgers"
+  },
+  "Hockey/college/401917153": {
+    "recorded": "2026-12-30T11:19:49.920634+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Hockey",
+      "college",
+      "2026-12-30"
+    ],
+    "team": "Arizona State Sun Devils"
   },
   "Hockey/college/401922268": {
     "recorded": "2026-12-28T08:07:00.450220+00:00",
@@ -34529,6 +35615,17 @@
       "2026-12-20"
     ],
     "team": "Ottawa Senators"
+  },
+  "Hockey/pro/401891812": {
+    "recorded": "2026-12-30T11:19:50.323963+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Hockey",
+      "pro",
+      "2026-12-31"
+    ],
+    "team": "Colorado Avalanche"
   },
   "Hockey/pro/401892708": {
     "recorded": "2026-11-14T20:07:04.853996+00:00",
@@ -38019,7 +39116,7 @@
   },
   "Hockey/pro/401893025": {
     "recorded": "2026-12-28T08:07:01.152657+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Hockey",
@@ -38030,7 +39127,7 @@
   },
   "Hockey/pro/401893026": {
     "recorded": "2026-12-28T08:07:01.152661+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Hockey",
@@ -38041,7 +39138,7 @@
   },
   "Hockey/pro/401893027": {
     "recorded": "2026-12-28T08:07:01.152665+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Hockey",
@@ -38052,7 +39149,7 @@
   },
   "Hockey/pro/401893028": {
     "recorded": "2026-12-28T08:07:01.152668+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Hockey",
@@ -38063,7 +39160,7 @@
   },
   "Hockey/pro/401893029": {
     "recorded": "2026-12-28T08:07:01.152672+00:00",
-    "result": null,
+    "result": "No",
     "side": "home",
     "slate": [
       "Hockey",
@@ -38126,6 +39223,83 @@
       "2026-12-30"
     ],
     "team": "Los Angeles Kings"
+  },
+  "Hockey/pro/401893035": {
+    "recorded": "2026-12-30T11:19:50.323912+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Hockey",
+      "pro",
+      "2026-12-31"
+    ],
+    "team": "Ottawa Senators"
+  },
+  "Hockey/pro/401893036": {
+    "recorded": "2026-12-30T11:19:50.323935+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Hockey",
+      "pro",
+      "2026-12-31"
+    ],
+    "team": "Carolina Hurricanes"
+  },
+  "Hockey/pro/401893037": {
+    "recorded": "2026-12-30T11:19:50.323943+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Hockey",
+      "pro",
+      "2026-12-31"
+    ],
+    "team": "Tampa Bay Lightning"
+  },
+  "Hockey/pro/401893038": {
+    "recorded": "2026-12-30T11:19:50.323951+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Hockey",
+      "pro",
+      "2026-12-31"
+    ],
+    "team": "Washington Capitals"
+  },
+  "Hockey/pro/401893039": {
+    "recorded": "2026-12-30T11:19:50.323957+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Hockey",
+      "pro",
+      "2026-12-31"
+    ],
+    "team": "Vegas Golden Knights"
+  },
+  "Hockey/pro/401893040": {
+    "recorded": "2026-12-30T11:19:50.323969+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Hockey",
+      "pro",
+      "2026-12-31"
+    ],
+    "team": "Winnipeg Jets"
+  },
+  "Hockey/pro/401893041": {
+    "recorded": "2026-12-30T11:19:50.323975+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Hockey",
+      "pro",
+      "2026-12-31"
+    ],
+    "team": "Dallas Stars"
   },
   "Soccer/college/401929687": {
     "recorded": "2026-11-14T20:07:05.761104+00:00",
