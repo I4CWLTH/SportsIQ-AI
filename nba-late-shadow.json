@@ -1,0 +1,71 @@
+{
+  "games": {},
+  "schema_version": 1,
+  "summary": {
+    "by_date": {},
+    "overall": {
+      "captured": 0,
+      "comparison": {
+        "accuracy_pp": null,
+        "average_metrics_delta": null,
+        "changed_picks": 0,
+        "common_late_quote_pnl_delta": 0.0,
+        "fixed_pnl_delta": 0
+      },
+      "early": {
+        "accuracy": null,
+        "all_12": 0,
+        "average_metrics": null,
+        "common_late_quote_pnl": 0.0,
+        "common_late_quote_roi": null,
+        "fixed_pnl": 0,
+        "input_participation": {
+          "ai_model": 0,
+          "fatigue_v2": 0,
+          "home_court": 0,
+          "injury_impact_v2": 0,
+          "market": 0,
+          "matchup_advantage": 0,
+          "net_rating": 0,
+          "recent_form_v2": 0,
+          "rim_size": 0,
+          "schedule_strength": 0,
+          "shooting_efficiency": 0,
+          "team_strength": 0
+        },
+        "losses": 0,
+        "wins": 0
+      },
+      "eligible": 0,
+      "excluded": 0,
+      "late": {
+        "accuracy": null,
+        "all_12": 0,
+        "average_metrics": null,
+        "common_late_quote_pnl": 0.0,
+        "common_late_quote_roi": null,
+        "fixed_pnl": 0,
+        "input_participation": {
+          "ai_model": 0,
+          "fatigue_v2": 0,
+          "home_court": 0,
+          "injury_impact_v2": 0,
+          "market": 0,
+          "matchup_advantage": 0,
+          "net_rating": 0,
+          "recent_form_v2": 0,
+          "rim_size": 0,
+          "schedule_strength": 0,
+          "shooting_efficiency": 0,
+          "team_strength": 0
+        },
+        "losses": 0,
+        "wins": 0
+      },
+      "missed_refresh": 0,
+      "paired_settled": 0,
+      "pending": 0,
+      "quoted_paired": 0
+    }
+  }
+}

@@ -34,3 +34,28 @@ These provisional weights are not validated probabilities or proof of profit.
 The baseline remains the fallback. The
 scheduled job applies the latest local archive before freezing new picks and
 records model provenance; existing saved picks are never rewritten.
+
+
+## NBA late-prediction shadow comparison (practice only)
+
+The independent [NBA late shadow workflow](.github/workflows/nba-late-shadow.yml)
+checks every 15 minutes, aiming to start a fresh capture 3–35 minutes before
+scheduled tipoff. GitHub scheduler delays and data-provider latency can reduce
+coverage; the actual minutes before tip are recorded, and no capture is accepted
+after tip. An initial pick frozen before the window is retained unchanged.
+The experiment refreshes the NBA baseline, injury and height measurements, rest
+and form, quality metrics, and a fresh two-sided market quote where available.
+It applies the existing impact-weighted model, without modifying its weights
+or qualification rules. Missing measurements are never invented; neutral
+signals can legitimately contribute zero.
+
+Results are saved independently in [nba-late-shadow.json](nba-late-shadow.json).
+Daily and cumulative summaries compare only paired settled games: wins/losses,
+accuracy, average contributing inputs (of 12), counts of all 12, participation
+by input, changed picks, fixed payout simulation at 500 units per game, and
+odds-adjusted P&L and ROI using the **same late quote** for both picks where
+available. This last comparison isolates selection changes; it is not a
+claim about what historic early prices would have paid. Missed captures,
+pending games, reschedules, and matched odds coverage are reported separately.
+No new bets or practice tickets are created. The existing production picker,
+early archive, existing practice ledger, and staking behavior are untouched.

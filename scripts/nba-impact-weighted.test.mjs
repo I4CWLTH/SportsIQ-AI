@@ -15,7 +15,8 @@ test('star vs reserve injury impact, provisional high tier active before qualifi
  assert.equal(big.adaptive.version,MODEL_VERSION);
  assert.equal(big.adaptive.signals.injury_impact_v2.weight,3);
  assert.equal(big.adaptive.signals.injury_impact_v2.provisional,true);
- assert.equal(big.adaptive.signals.injury_impact_v2.qualified,false);
+ assert.equal(big.adaptive.signals.injury_impact_v2.qualified,true);
+ assert.equal(big.adaptive.signals.injury_impact_v2.empiricallyQualified,false);
 });
 test('interior height favors taller available interior and shares a cap with matchup',()=>{
  const g=game(),a=fixture({rim_size:{at,matchup:{away:80,home:85}},quality:{matchup_advantage:q(.55)}});
@@ -62,10 +63,12 @@ test('global cap, probability bounds, attribution sum, and archive immutability'
 test('fresh market participates at low weight before qualification; stale markets do not',()=>{
  const a=fixture();a.games[1].latest={...snapshot,features:{market:.3}};
  const g=game();adaptivePick(g,a,cutoff);assert.ok(g.adaptive.signals.market.used);
- assert.equal(g.adaptive.signals.market.qualified,false);
+ assert.equal(g.adaptive.signals.market.qualified,true);
+ assert.equal(g.adaptive.signals.market.empiricallyQualified,false);
  assert.ok(g.adaptive.signals.market.delta<=.01+1e-9);
  a.adaptive_policy.market={weight:1,tier:'Low'};
  adaptivePick(g,a,cutoff);assert.ok(g.adaptive.signals.market.used);assert.equal(g.adaptive.signals.market.qualified,true);
+ assert.equal(g.adaptive.signals.market.empiricallyQualified,true);
  assert.ok(g.adaptive.signals.market.delta<=.01+1e-9);
  const stale=fixture();stale.games[1].latest={...snapshot,at:'2026-12-17T12:00Z',features:{market:.3}};
  const h=game();adaptivePick(h,stale,cutoff);assert.equal(h.adaptive.signals.market.available,false);
@@ -89,3 +92,4 @@ test('all twelve NBA inputs can influence the same pregame selection without qua
  assert.equal(total,12);
  const first=g.probability;adaptivePick(g,a,cutoff);assert.equal(g.probability,first);
 });
+

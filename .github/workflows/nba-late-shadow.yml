@@ -1,0 +1,41 @@
+name: NBA late prediction shadow comparison
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/nba-late-shadow.yml'
+      - 'scripts/nba_late_shadow.py'
+      - 'scripts/apply_nba_late_shadow.mjs'
+      - 'scripts/test_nba_late_shadow.py'
+permissions:
+  contents: write
+concurrency:
+  group: nba-late-shadow
+  cancel-in-progress: false
+jobs:
+  compare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test shadow-only logic
+        run: |
+          python3 -m unittest discover -s scripts -p test_nba_late_shadow.py
+          node --test scripts/nba-impact-weighted.test.mjs
+      - name: Collect or grade practice-only late picks
+        run: |
+          git pull --ff-only origin main
+          python3 scripts/nba_late_shadow.py
+          git add nba-late-shadow.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record NBA late shadow comparison'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
