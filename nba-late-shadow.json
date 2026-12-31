@@ -203,8 +203,128 @@
         }
       },
       "home": "Phoenix Suns",
+      "late": {
+        "baseline_probability": 0.4283783783783784,
+        "metric_count": 12,
+        "metrics": {
+          "fatigue_v2": {
+            "available": true,
+            "delta": 0.054999999999999986,
+            "used": true,
+            "weight": 3
+          },
+          "injury_impact_v2": {
+            "available": true,
+            "delta": 0.027350143605895397,
+            "used": true,
+            "weight": 3
+          },
+          "market": {
+            "available": true,
+            "delta": 0.009999999999999998,
+            "used": true,
+            "weight": 1
+          },
+          "matchup_advantage": {
+            "available": true,
+            "delta": 0.009649957271662533,
+            "used": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "available": true,
+            "delta": 0.012142071431555698,
+            "used": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "available": true,
+            "delta": -0.006136576208838605,
+            "used": true,
+            "weight": 2
+          },
+          "rim_size": {
+            "available": true,
+            "delta": 0.004800240000000181,
+            "used": true,
+            "weight": 3
+          },
+          "schedule_strength": {
+            "available": true,
+            "delta": 0.0022039438502673863,
+            "used": true,
+            "weight": 1
+          },
+          "shooting_efficiency": {
+            "available": true,
+            "delta": 0.0017961298076588634,
+            "used": true,
+            "weight": 1
+          }
+        },
+        "minutes_before_tip": 12.37,
+        "model_version": "nba-impact-weighted-v4",
+        "probability": 0.5460025568698966,
+        "quote": {
+          "at": "2026-12-31T01:47:37.848135+00:00",
+          "away": 140,
+          "book": "DraftKings",
+          "home": -167,
+          "source": "ESPN scoreboard"
+        },
+        "recorded": "2026-12-31T01:47:37.941359+00:00",
+        "shadow_weight": 0.05,
+        "side": "home",
+        "weighted_signals": {
+          "fatigue_v2": {
+            "delta": 0.054999999999999986,
+            "qualified": true,
+            "weight": 3
+          },
+          "injury_impact_v2": {
+            "delta": 0.027350143605895397,
+            "qualified": true,
+            "weight": 3
+          },
+          "market": {
+            "delta": 0.009999999999999998,
+            "qualified": true,
+            "weight": 1
+          },
+          "matchup_advantage": {
+            "delta": 0.009649957271662533,
+            "qualified": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "delta": 0.012142071431555698,
+            "qualified": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "delta": -0.006136576208838605,
+            "qualified": true,
+            "weight": 2
+          },
+          "rim_size": {
+            "delta": 0.004800240000000181,
+            "qualified": true,
+            "weight": 3
+          },
+          "schedule_strength": {
+            "delta": 0.0022039438502673863,
+            "qualified": true,
+            "weight": 1
+          },
+          "shooting_efficiency": {
+            "delta": 0.0017961298076588634,
+            "qualified": true,
+            "weight": 1
+          }
+        }
+      },
       "slate": "2026-12-30",
-      "status": "awaiting_refresh",
+      "status": "pending",
       "tip": "2026-12-31T02:00Z"
     },
     "401910224": {
@@ -256,8 +376,123 @@
         }
       },
       "home": "Utah Jazz",
+      "late": {
+        "baseline_probability": 0.3932432432432433,
+        "metric_count": 11,
+        "metrics": {
+          "fatigue_v2": {
+            "available": true,
+            "delta": -0.009999999999999887,
+            "used": true,
+            "weight": 3
+          },
+          "injury_impact_v2": {
+            "available": true,
+            "delta": 0,
+            "used": false,
+            "weight": 3
+          },
+          "market": {
+            "available": true,
+            "delta": -0.005736664679275329,
+            "used": true,
+            "weight": 1
+          },
+          "matchup_advantage": {
+            "available": true,
+            "delta": -0.0021261417066809267,
+            "used": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "available": true,
+            "delta": -0.008672948071070764,
+            "used": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "available": true,
+            "delta": -0.0023469288859543466,
+            "used": true,
+            "weight": 2
+          },
+          "rim_size": {
+            "available": true,
+            "delta": 0.021201059999999806,
+            "used": true,
+            "weight": 3
+          },
+          "schedule_strength": {
+            "available": true,
+            "delta": 0.0016080493477601194,
+            "used": true,
+            "weight": 1
+          },
+          "shooting_efficiency": {
+            "available": true,
+            "delta": 0.005962891904290828,
+            "used": true,
+            "weight": 1
+          }
+        },
+        "minutes_before_tip": 12.24,
+        "model_version": "nba-impact-weighted-v4",
+        "probability": 0.39522614803384254,
+        "quote": {
+          "at": "2026-12-31T01:47:45.711751+00:00",
+          "away": -224,
+          "book": "DraftKings",
+          "home": 186,
+          "source": "ESPN scoreboard"
+        },
+        "recorded": "2026-12-31T01:47:45.806628+00:00",
+        "shadow_weight": 0.05,
+        "side": "away",
+        "weighted_signals": {
+          "fatigue_v2": {
+            "delta": -0.009999999999999887,
+            "qualified": true,
+            "weight": 3
+          },
+          "market": {
+            "delta": -0.005736664679275329,
+            "qualified": true,
+            "weight": 1
+          },
+          "matchup_advantage": {
+            "delta": -0.0021261417066809267,
+            "qualified": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "delta": -0.008672948071070764,
+            "qualified": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "delta": -0.0023469288859543466,
+            "qualified": true,
+            "weight": 2
+          },
+          "rim_size": {
+            "delta": 0.021201059999999806,
+            "qualified": true,
+            "weight": 3
+          },
+          "schedule_strength": {
+            "delta": 0.0016080493477601194,
+            "qualified": true,
+            "weight": 1
+          },
+          "shooting_efficiency": {
+            "delta": 0.005962891904290828,
+            "qualified": true,
+            "weight": 1
+          }
+        }
+      },
       "slate": "2026-12-30",
-      "status": "awaiting_refresh",
+      "status": "pending",
       "tip": "2026-12-31T02:00Z"
     },
     "401910225": {
@@ -323,7 +558,7 @@
   "summary": {
     "by_date": {
       "2026-12-30": {
-        "captured": 0,
+        "captured": 2,
         "comparison": {
           "accuracy_pp": null,
           "average_metrics_delta": null,
@@ -388,7 +623,7 @@
       }
     },
     "overall": {
-      "captured": 0,
+      "captured": 2,
       "comparison": {
         "accuracy_pp": null,
         "average_metrics_delta": null,
@@ -452,5 +687,5 @@
       "quoted_paired": 0
     }
   },
-  "updated_at": "2026-12-30T15:01:13.448210+00:00"
+  "updated_at": "2026-12-31T01:47:45.807388+00:00"
 }
