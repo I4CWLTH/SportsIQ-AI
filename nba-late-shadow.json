@@ -638,9 +638,15 @@
         }
       },
       "home": "Charlotte Hornets",
+      "scores": [
+        115,
+        93
+      ],
+      "settled_at": "2026-12-31T22:27:25.951541+00:00",
       "slate": "2026-12-31",
-      "status": "awaiting_refresh",
-      "tip": "2026-12-31T18:00Z"
+      "status": "missed_refresh",
+      "tip": "2026-12-31T18:00Z",
+      "winner": "away"
     },
     "401910227": {
       "away": "Milwaukee Bucks",
@@ -686,9 +692,15 @@
         }
       },
       "home": "Atlanta Hawks",
+      "scores": [
+        111,
+        128
+      ],
+      "settled_at": "2026-12-31T22:27:25.951578+00:00",
       "slate": "2026-12-31",
-      "status": "awaiting_refresh",
-      "tip": "2026-12-31T20:00Z"
+      "status": "missed_refresh",
+      "tip": "2026-12-31T20:00Z",
+      "winner": "home"
     },
     "401910228": {
       "away": "LA Clippers",
@@ -744,9 +756,15 @@
         }
       },
       "home": "Cleveland Cavaliers",
+      "scores": [
+        123,
+        135
+      ],
+      "settled_at": "2026-12-31T22:27:25.951587+00:00",
       "slate": "2026-12-31",
-      "status": "awaiting_refresh",
-      "tip": "2026-12-31T20:00Z"
+      "status": "missed_refresh",
+      "tip": "2026-12-31T20:00Z",
+      "winner": "home"
     },
     "401910229": {
       "away": "Orlando Magic",
@@ -792,9 +810,15 @@
         }
       },
       "home": "Indiana Pacers",
+      "scores": [
+        135,
+        110
+      ],
+      "settled_at": "2026-12-31T22:27:25.951591+00:00",
       "slate": "2026-12-31",
-      "status": "awaiting_refresh",
-      "tip": "2026-12-31T20:00Z"
+      "status": "missed_refresh",
+      "tip": "2026-12-31T20:00Z",
+      "winner": "away"
     },
     "401910230": {
       "away": "Denver Nuggets",
@@ -908,8 +932,128 @@
         }
       },
       "home": "Sacramento Kings",
+      "late": {
+        "baseline_probability": 0.39048262548262547,
+        "metric_count": 12,
+        "metrics": {
+          "fatigue_v2": {
+            "available": true,
+            "delta": 0.020000000000000014,
+            "used": true,
+            "weight": 3
+          },
+          "injury_impact_v2": {
+            "available": true,
+            "delta": 0.004021370143149285,
+            "used": true,
+            "weight": 3
+          },
+          "market": {
+            "available": true,
+            "delta": -0.0034843879577150486,
+            "used": true,
+            "weight": 1
+          },
+          "matchup_advantage": {
+            "available": true,
+            "delta": -0.004838283799967339,
+            "used": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "available": true,
+            "delta": -0.027893384684930106,
+            "used": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "available": true,
+            "delta": -0.012106615315069923,
+            "used": true,
+            "weight": 2
+          },
+          "rim_size": {
+            "available": true,
+            "delta": -0.00220010999999999,
+            "used": true,
+            "weight": 3
+          },
+          "schedule_strength": {
+            "available": true,
+            "delta": -0.004649640593925922,
+            "used": true,
+            "weight": 1
+          },
+          "shooting_efficiency": {
+            "available": true,
+            "delta": -0.0028835282657427037,
+            "used": true,
+            "weight": 1
+          }
+        },
+        "minutes_before_tip": 32.37,
+        "model_version": "nba-impact-weighted-v4",
+        "probability": 0.3556234724848839,
+        "quote": {
+          "at": "2026-12-31T22:27:37.423190+00:00",
+          "away": -204,
+          "book": "Draft Kings",
+          "home": 170,
+          "source": "ESPN scoreboard"
+        },
+        "recorded": "2026-12-31T22:27:37.504560+00:00",
+        "shadow_weight": 0.05,
+        "side": "away",
+        "weighted_signals": {
+          "fatigue_v2": {
+            "delta": 0.020000000000000014,
+            "qualified": true,
+            "weight": 3
+          },
+          "injury_impact_v2": {
+            "delta": 0.004021370143149285,
+            "qualified": true,
+            "weight": 3
+          },
+          "market": {
+            "delta": -0.0034843879577150486,
+            "qualified": true,
+            "weight": 1
+          },
+          "matchup_advantage": {
+            "delta": -0.004838283799967339,
+            "qualified": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "delta": -0.027893384684930106,
+            "qualified": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "delta": -0.012106615315069923,
+            "qualified": true,
+            "weight": 2
+          },
+          "rim_size": {
+            "delta": -0.00220010999999999,
+            "qualified": true,
+            "weight": 3
+          },
+          "schedule_strength": {
+            "delta": -0.004649640593925922,
+            "qualified": true,
+            "weight": 1
+          },
+          "shooting_efficiency": {
+            "delta": -0.0028835282657427037,
+            "qualified": true,
+            "weight": 1
+          }
+        }
+      },
       "slate": "2026-12-31",
-      "status": "awaiting_refresh",
+      "status": "pending",
       "tip": "2026-12-31T23:00Z"
     },
     "401910232": {
@@ -1135,7 +1279,7 @@
         "quoted_paired": 2
       },
       "2026-12-31": {
-        "captured": 0,
+        "captured": 1,
         "comparison": {
           "accuracy_pp": null,
           "average_metrics_delta": null,
@@ -1193,14 +1337,14 @@
           "losses": 0,
           "wins": 0
         },
-        "missed_refresh": 0,
+        "missed_refresh": 4,
         "paired_settled": 0,
-        "pending": 9,
+        "pending": 5,
         "quoted_paired": 0
       }
     },
     "overall": {
-      "captured": 2,
+      "captured": 3,
       "comparison": {
         "accuracy_pp": 50.0,
         "average_metrics_delta": 1.0,
@@ -1258,11 +1402,11 @@
         "losses": 0,
         "wins": 2
       },
-      "missed_refresh": 4,
+      "missed_refresh": 8,
       "paired_settled": 2,
-      "pending": 9,
+      "pending": 5,
       "quoted_paired": 2
     }
   },
-  "updated_at": "2026-12-31T08:42:11.839197+00:00"
+  "updated_at": "2026-12-31T22:27:37.505540+00:00"
 }
