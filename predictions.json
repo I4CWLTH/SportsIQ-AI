@@ -9560,7 +9560,7 @@
   },
   "Basketball/college/401920284": {
     "recorded": "2026-12-31T06:19:12.548658+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -13520,7 +13520,7 @@
   },
   "Basketball/college/401921197": {
     "recorded": "2026-12-31T06:19:12.548661+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -16534,7 +16534,7 @@
   },
   "Basketball/college/401924032": {
     "recorded": "2026-12-31T06:19:12.548654+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -16556,7 +16556,7 @@
   },
   "Basketball/college/401924034": {
     "recorded": "2026-12-31T06:19:12.548650+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -16897,7 +16897,7 @@
   },
   "Basketball/college/401924783": {
     "recorded": "2026-12-31T06:19:12.548647+00:00",
-    "result": null,
+    "result": "No",
     "side": "home",
     "slate": [
       "Basketball",
@@ -17029,7 +17029,7 @@
   },
   "Basketball/college/401924849": {
     "recorded": "2026-12-31T06:19:12.548641+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Basketball",
@@ -17117,7 +17117,7 @@
   },
   "Basketball/college/401924865": {
     "recorded": "2026-12-31T06:19:12.548623+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -21627,7 +21627,7 @@
   },
   "Basketball/college/401929294": {
     "recorded": "2026-12-31T06:19:12.548665+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Basketball",
@@ -33508,7 +33508,7 @@
   },
   "Football/college/401874320": {
     "recorded": "2026-12-31T06:19:12.326340+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Football",
@@ -41890,7 +41890,7 @@
   },
   "Hockey/pro/401893042": {
     "recorded": "2026-12-31T06:19:13.226478+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Hockey",
@@ -41901,7 +41901,7 @@
   },
   "Hockey/pro/401893043": {
     "recorded": "2026-12-31T06:19:13.226500+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Hockey",
