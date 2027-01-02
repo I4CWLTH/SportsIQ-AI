@@ -8535,6 +8535,72 @@
     ],
     "team": "Purdue Fort Wayne Mastodons"
   },
+  "Basketball/college/401919220": {
+    "recorded": "2027-01-02T10:52:04.264543+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "Green Bay Phoenix"
+  },
+  "Basketball/college/401919221": {
+    "recorded": "2027-01-02T10:52:04.264583+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "Milwaukee Panthers"
+  },
+  "Basketball/college/401919222": {
+    "recorded": "2027-01-02T10:52:04.264574+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "Northern Illinois Huskies"
+  },
+  "Basketball/college/401919223": {
+    "recorded": "2027-01-02T10:52:04.264572+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "Wright State Raiders"
+  },
+  "Basketball/college/401919224": {
+    "recorded": "2027-01-02T10:52:04.264570+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "Northern Kentucky Norse"
+  },
+  "Basketball/college/401919225": {
+    "recorded": "2027-01-02T10:52:04.264580+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "IU Indianapolis Jaguars"
+  },
   "Basketball/college/401919596": {
     "recorded": "2027-01-01T09:46:29.095417+00:00",
     "result": null,
@@ -9579,6 +9645,17 @@
       "2027-01-01"
     ],
     "team": "Marist Red Foxes"
+  },
+  "Basketball/college/401920285": {
+    "recorded": "2027-01-02T10:52:04.264568+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "Sacred Heart Pioneers"
   },
   "Basketball/college/401920297": {
     "recorded": "2026-11-16T16:28:17.717980+00:00",
@@ -10734,6 +10811,39 @@
       "2027-01-02"
     ],
     "team": "Seton Hall Pirates"
+  },
+  "Basketball/college/401920586": {
+    "recorded": "2027-01-02T10:52:04.264546+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "Creighton Bluejays"
+  },
+  "Basketball/college/401920587": {
+    "recorded": "2027-01-02T10:52:04.264591+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "St. John's Red Storm"
+  },
+  "Basketball/college/401920588": {
+    "recorded": "2027-01-02T10:52:04.264509+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "Georgetown Hoyas"
   },
   "Basketball/college/401920681": {
     "recorded": "2026-11-15T23:58:14.852869+00:00",
@@ -12297,6 +12407,17 @@
     ],
     "team": "Mount St. Mary's Mountaineers"
   },
+  "Basketball/college/401920930": {
+    "recorded": "2027-01-02T10:52:04.264565+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "Manhattan Jaspers"
+  },
   "Basketball/college/401920947": {
     "recorded": "2026-11-17T08:31:15.812302+00:00",
     "result": "Yes",
@@ -13539,6 +13660,17 @@
       "2027-01-01"
     ],
     "team": "Siena Saints"
+  },
+  "Basketball/college/401921198": {
+    "recorded": "2027-01-02T10:52:04.264540+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "Fairfield Stags"
   },
   "Basketball/college/401921205": {
     "recorded": "2026-11-21T08:17:18.631706+00:00",
@@ -15157,6 +15289,17 @@
     ],
     "team": "Rutgers Scarlet Knights"
   },
+  "Basketball/college/401921899": {
+    "recorded": "2027-01-02T10:52:04.264595+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "Minnesota Golden Gophers"
+  },
   "Basketball/college/401922022": {
     "recorded": "2026-11-19T13:55:32.295613+00:00",
     "result": "No",
@@ -16576,6 +16719,50 @@
     ],
     "team": "South Carolina Upstate Spartans"
   },
+  "Basketball/college/401924035": {
+    "recorded": "2027-01-02T10:52:04.264587+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "Radford Highlanders"
+  },
+  "Basketball/college/401924036": {
+    "recorded": "2027-01-02T10:52:04.264563+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "High Point Panthers"
+  },
+  "Basketball/college/401924037": {
+    "recorded": "2027-01-02T10:52:04.264578+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "Longwood Lancers"
+  },
+  "Basketball/college/401924038": {
+    "recorded": "2027-01-02T10:52:04.264560+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "UNC Asheville Bulldogs"
+  },
   "Basketball/college/401924265": {
     "recorded": "2026-11-15T14:41:29.346901+00:00",
     "result": "Yes",
@@ -16939,6 +17126,17 @@
     ],
     "team": "Marist Red Foxes"
   },
+  "Basketball/college/401924799": {
+    "recorded": "2027-01-02T10:52:04.264558+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "Niagara Purple Eagles"
+  },
   "Basketball/college/401924810": {
     "recorded": "2026-11-26T05:29:03.592398+00:00",
     "result": "Yes",
@@ -16982,6 +17180,17 @@
       "2026-12-12"
     ],
     "team": "Michigan State Spartans"
+  },
+  "Basketball/college/401924814": {
+    "recorded": "2027-01-02T10:52:04.264536+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "Merrimack Warriors"
   },
   "Basketball/college/401924823": {
     "recorded": "2026-11-28T10:25:42.592168+00:00",
@@ -17136,6 +17345,17 @@
       "2027-01-01"
     ],
     "team": "Quinnipiac Bobcats"
+  },
+  "Basketball/college/401924871": {
+    "recorded": "2027-01-02T10:52:04.264556+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "Saint Peter's Peacocks"
   },
   "Basketball/college/401924877": {
     "recorded": "2026-11-23T12:36:39.320080+00:00",
@@ -20481,6 +20701,50 @@
     ],
     "team": "Temple Owls"
   },
+  "Basketball/college/401927639": {
+    "recorded": "2027-01-02T10:52:04.264576+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "Charlotte 49ers"
+  },
+  "Basketball/college/401927640": {
+    "recorded": "2027-01-02T10:52:04.264553+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "Tulsa Golden Hurricane"
+  },
+  "Basketball/college/401927641": {
+    "recorded": "2027-01-02T10:52:04.264532+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "South Florida Bulls"
+  },
+  "Basketball/college/401927642": {
+    "recorded": "2027-01-02T10:52:04.264593+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "Rice Owls"
+  },
   "Basketball/college/401927748": {
     "recorded": "2026-12-29T10:03:00.579815+00:00",
     "result": "No",
@@ -20546,6 +20810,17 @@
       "2026-12-31"
     ],
     "team": "Wichita State Shockers"
+  },
+  "Basketball/college/401927754": {
+    "recorded": "2027-01-02T10:52:04.264585+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "Fresno State Bulldogs"
   },
   "Basketball/college/401927869": {
     "recorded": "2026-12-13T18:31:08.355428+00:00",
@@ -30389,7 +30664,7 @@
       "shooting_efficiency"
     ],
     "recorded": "2026-12-31T06:19:11.490350+00:00",
-    "result": null,
+    "result": "Yes",
     "shadow_weight": 0.05,
     "side": "away",
     "slate": [
@@ -30440,7 +30715,7 @@
       "schedule_strength"
     ],
     "recorded": "2026-12-31T06:19:11.490356+00:00",
-    "result": null,
+    "result": "Yes",
     "shadow_weight": 0.05,
     "side": "away",
     "slate": [
@@ -31103,6 +31378,508 @@
       },
       "shooting_efficiency": {
         "delta": -0.00732677877565002,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910251": {
+    "baseline_probability": 0.5107456140350878,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.573841046289043,
+    "qualified_signals": [
+      "injury_impact_v2",
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2027-01-02T10:52:03.852462+00:00",
+    "result": null,
+    "shadow_weight": 0.05,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "Denver Nuggets",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": 0.008906249999999998,
+        "qualified": true,
+        "weight": 3
+      },
+      "injury_impact_v2": {
+        "delta": 0.015619673907562429,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": -0.008396444287344897,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": 0.02714480637890447,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": 0.005401995329555682,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": 0.010600530000000025,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": 0.0017348628601000398,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": 0.0008778279164575077,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910252": {
+    "baseline_probability": 0.35766891891891894,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.27069023059439384,
+    "qualified_signals": [
+      "injury_impact_v2",
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2027-01-02T10:52:03.852507+00:00",
+    "result": null,
+    "shadow_weight": 0.05,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "Charlotte Hornets",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": -0.0333125,
+        "qualified": true,
+        "weight": 3
+      },
+      "injury_impact_v2": {
+        "delta": -0.011448230678532338,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": -0.016421315200095155,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": -0.02508048808817778,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": -0.014919511911822222,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": 0.027201359999999987,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": 0.0027024738448125528,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": -0.012384113364171228,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910253": {
+    "baseline_probability": 0.4671052631578947,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.3933534466833596,
+    "qualified_signals": [
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2027-01-02T10:52:03.852519+00:00",
+    "result": null,
+    "shadow_weight": 0.05,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "Memphis Grizzlies",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": -0.05500000000000003,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": -0.0036242482132769834,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": -0.014317851840878333,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": -0.002557323894298007,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": 0.010600530000000028,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": -0.00506072588859591,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": -0.0025353706847764624,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910254": {
+    "baseline_probability": 0.33684210526315794,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.22009133526953673,
+    "qualified_signals": [
+      "injury_impact_v2",
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2027-01-02T10:52:03.852527+00:00",
+    "result": null,
+    "shadow_weight": 0.05,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "Los Angeles Lakers",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": -0.006156250000000002,
+        "qualified": true,
+        "weight": 3
+      },
+      "injury_impact_v2": {
+        "delta": -0.04960952380952384,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": -0.0019823648265942413,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": -0.015229336642523399,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": 0.0006508391859888846,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": -0.03200160000000018,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": -0.0051778109777635365,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": -0.01129058653419895,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910255": {
+    "baseline_probability": 0.6214912280701754,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.6856006375457612,
+    "qualified_signals": [
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2027-01-02T10:52:03.852539+00:00",
+    "result": null,
+    "shadow_weight": 0.05,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "Washington Wizards",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": 0.025718749999999995,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": -0.0014032357696160064,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": 0.025036553144510334,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": 0.008367030294518015,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": 0.0032001599999999302,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": 0.0030047259999347307,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": 0.0033121502026412382,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910256": {
+    "baseline_probability": 0.6276315789473684,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.5768715651452693,
+    "qualified_signals": [
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2027-01-02T10:52:03.852548+00:00",
+    "result": null,
+    "shadow_weight": 0.05,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "Houston Rockets",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": -0.02628124999999997,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": -0.0016015197177925863,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": -0.013169013489858182,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": -0.00793045596103113,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": 0.0132006600000002,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": 0.002546450366556838,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": -0.009469086095866143,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910257": {
+    "baseline_probability": 0.40182926829268295,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.40776704010693565,
+    "qualified_signals": [
+      "fatigue_v2",
+      "rim_size",
+      "matchup_advantage",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency",
+      "schedule_strength"
+    ],
+    "recorded": "2027-01-02T10:52:03.852557+00:00",
+    "result": null,
+    "shadow_weight": 0.05,
+    "side": "away",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "San Antonio Spurs",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": 0.03518750000000016,
+        "qualified": true,
+        "weight": 3
+      },
+      "matchup_advantage": {
+        "delta": 0.0015304664601073787,
+        "qualified": true,
+        "weight": 2
+      },
+      "net_rating": {
+        "delta": -0.025842706093420677,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": -0.014157293906579514,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": 0.002600129999999921,
+        "qualified": true,
+        "weight": 3
+      },
+      "schedule_strength": {
+        "delta": 0.006268796360186337,
+        "qualified": true,
+        "weight": 1
+      },
+      "shooting_efficiency": {
+        "delta": 0.00335202044340293,
+        "qualified": true,
+        "weight": 1
+      }
+    }
+  },
+  "Basketball/pro/401910258": {
+    "baseline_probability": 0.792982456140351,
+    "model": "adaptive",
+    "model_version": "nba-impact-weighted-v4",
+    "probability": 0.8992650476344193,
+    "qualified_signals": [
+      "fatigue_v2",
+      "rim_size",
+      "net_rating",
+      "recent_form_v2",
+      "shooting_efficiency"
+    ],
+    "recorded": "2027-01-02T10:52:03.852566+00:00",
+    "result": null,
+    "shadow_weight": 0.05,
+    "side": "home",
+    "slate": [
+      "Basketball",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "Oklahoma City Thunder",
+    "weighted_signals": {
+      "fatigue_v2": {
+        "delta": -0.0013750000000000025,
+        "qualified": true,
+        "weight": 3
+      },
+      "net_rating": {
+        "delta": 0.024242424242424242,
+        "qualified": true,
+        "weight": 2
+      },
+      "recent_form_v2": {
+        "delta": 0.01575757575757576,
+        "qualified": true,
+        "weight": 2
+      },
+      "rim_size": {
+        "delta": 0.06,
+        "qualified": true,
+        "weight": 3
+      },
+      "shooting_efficiency": {
+        "delta": 0.010100228736154404,
         "qualified": true,
         "weight": 1
       }
@@ -35090,6 +35867,17 @@
     ],
     "team": "Cincinnati Bengals"
   },
+  "Football/pro/401873157": {
+    "recorded": "2027-01-02T10:52:04.964659+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Football",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "Denver Broncos"
+  },
   "Football/pro/401873158": {
     "recorded": "2027-01-01T09:46:27.403348+00:00",
     "result": null,
@@ -35101,6 +35889,17 @@
     ],
     "team": "Kansas City Chiefs"
   },
+  "Football/pro/401873159": {
+    "recorded": "2027-01-02T10:52:04.964642+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Football",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "Los Angeles Rams"
+  },
   "Football/pro/401873160": {
     "recorded": "2027-01-01T09:46:27.403309+00:00",
     "result": null,
@@ -35111,6 +35910,116 @@
       "2027-01-02"
     ],
     "team": "Jacksonville Jaguars"
+  },
+  "Football/pro/401873161": {
+    "recorded": "2027-01-02T10:52:04.964635+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Football",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "Buffalo Bills"
+  },
+  "Football/pro/401873162": {
+    "recorded": "2027-01-02T10:52:04.964621+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Football",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "Cleveland Browns"
+  },
+  "Football/pro/401873163": {
+    "recorded": "2027-01-02T10:52:04.964638+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Football",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "Minnesota Vikings"
+  },
+  "Football/pro/401873164": {
+    "recorded": "2027-01-02T10:52:04.964595+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Football",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "New Orleans Saints"
+  },
+  "Football/pro/401873165": {
+    "recorded": "2027-01-02T10:52:04.964627+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Football",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "New York Giants"
+  },
+  "Football/pro/401873166": {
+    "recorded": "2027-01-02T10:52:04.964631+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Football",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "Pittsburgh Steelers"
+  },
+  "Football/pro/401873167": {
+    "recorded": "2027-01-02T10:52:04.964645+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Football",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "Seattle Seahawks"
+  },
+  "Football/pro/401873168": {
+    "recorded": "2027-01-02T10:52:04.964648+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Football",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "Las Vegas Raiders"
+  },
+  "Football/pro/401873169": {
+    "recorded": "2027-01-02T10:52:04.964651+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Football",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "Chicago Bears"
+  },
+  "Football/pro/401873170": {
+    "recorded": "2027-01-02T10:52:04.964655+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Football",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "San Francisco 49ers"
   },
   "Hockey/college/401904349": {
     "recorded": "2026-11-20T11:42:21.708819+00:00",
@@ -35186,6 +36095,17 @@
       "Hockey",
       "college",
       "2027-01-02"
+    ],
+    "team": "Lake Superior State Lakers"
+  },
+  "Hockey/college/401904356": {
+    "recorded": "2027-01-02T10:52:05.163870+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Hockey",
+      "college",
+      "2027-01-03"
     ],
     "team": "Lake Superior State Lakers"
   },
@@ -35362,6 +36282,17 @@
       "Hockey",
       "college",
       "2027-01-02"
+    ],
+    "team": "Sacred Heart Pioneers"
+  },
+  "Hockey/college/401904422": {
+    "recorded": "2027-01-02T10:52:05.163841+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Hockey",
+      "college",
+      "2027-01-03"
     ],
     "team": "Sacred Heart Pioneers"
   },
@@ -37061,7 +37992,7 @@
   },
   "Hockey/college/401905019": {
     "recorded": "2026-12-31T06:19:12.639824+00:00",
-    "result": null,
+    "result": "Yes",
     "side": "home",
     "slate": [
       "Hockey",
@@ -37169,6 +38100,17 @@
     ],
     "team": "Omaha Mavericks"
   },
+  "Hockey/college/401905056": {
+    "recorded": "2027-01-02T10:52:05.163863+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Hockey",
+      "college",
+      "2027-01-03"
+    ],
+    "team": "Omaha Mavericks"
+  },
   "Hockey/college/401905061": {
     "recorded": "2026-11-26T05:28:55.094793+00:00",
     "result": "Yes",
@@ -37193,7 +38135,7 @@
   },
   "Hockey/college/401905063": {
     "recorded": "2026-12-31T06:19:12.639817+00:00",
-    "result": null,
+    "result": "No",
     "side": "away",
     "slate": [
       "Hockey",
@@ -37716,6 +38658,17 @@
       "Hockey",
       "college",
       "2027-01-02"
+    ],
+    "team": "Robert Morris Colonials"
+  },
+  "Hockey/college/401912416": {
+    "recorded": "2027-01-02T10:52:05.163868+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Hockey",
+      "college",
+      "2027-01-03"
     ],
     "team": "Robert Morris Colonials"
   },
@@ -42108,6 +43061,61 @@
     ],
     "team": "New York Islanders"
   },
+  "Hockey/pro/401893061": {
+    "recorded": "2027-01-02T10:52:05.165007+00:00",
+    "result": null,
+    "side": "away",
+    "slate": [
+      "Hockey",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "Edmonton Oilers"
+  },
+  "Hockey/pro/401893062": {
+    "recorded": "2027-01-02T10:52:05.165017+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Hockey",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "New York Rangers"
+  },
+  "Hockey/pro/401893063": {
+    "recorded": "2027-01-02T10:52:05.165021+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Hockey",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "St. Louis Blues"
+  },
+  "Hockey/pro/401893064": {
+    "recorded": "2027-01-02T10:52:05.165023+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Hockey",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "Anaheim Ducks"
+  },
+  "Hockey/pro/401893065": {
+    "recorded": "2027-01-02T10:52:05.165026+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Hockey",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "Seattle Kraken"
+  },
   "Soccer/college/401929687": {
     "recorded": "2026-11-14T20:07:05.761104+00:00",
     "result": null,
@@ -43197,6 +44205,17 @@
     ],
     "team": "Nottingham Forest"
   },
+  "Soccer/pro/401879180": {
+    "recorded": "2027-01-02T10:52:07.167494+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Soccer",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "Manchester City"
+  },
   "Soccer/pro/401879181": {
     "recorded": "2027-01-01T09:46:29.682821+00:00",
     "result": null,
@@ -43218,6 +44237,17 @@
       "2027-01-01"
     ],
     "team": "Leeds United"
+  },
+  "Soccer/pro/401879183": {
+    "recorded": "2027-01-02T10:52:07.167473+00:00",
+    "result": null,
+    "side": "home",
+    "slate": [
+      "Soccer",
+      "pro",
+      "2027-01-03"
+    ],
+    "team": "Chelsea"
   },
   "Soccer/pro/401879184": {
     "recorded": "2027-01-01T09:46:29.682818+00:00",
