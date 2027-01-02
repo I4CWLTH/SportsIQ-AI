@@ -1348,9 +1348,15 @@
         }
       },
       "home": "Detroit Pistons",
+      "scores": [
+        104,
+        119
+      ],
+      "settled_at": "2027-01-02T07:16:34.819689+00:00",
       "slate": "2027-01-01",
-      "status": "awaiting_refresh",
-      "tip": "2027-01-02T00:30Z"
+      "status": "missed_refresh",
+      "tip": "2027-01-02T00:30Z",
+      "winner": "home"
     },
     "401910237": {
       "away": "LA Clippers",
@@ -1406,9 +1412,15 @@
         }
       },
       "home": "Toronto Raptors",
+      "scores": [
+        95,
+        130
+      ],
+      "settled_at": "2027-01-02T07:16:34.819727+00:00",
       "slate": "2027-01-01",
-      "status": "awaiting_refresh",
-      "tip": "2027-01-02T00:30Z"
+      "status": "missed_refresh",
+      "tip": "2027-01-02T00:30Z",
+      "winner": "home"
     },
     "401910238": {
       "away": "Philadelphia 76ers",
@@ -1584,9 +1596,15 @@
           }
         }
       },
+      "scores": [
+        113,
+        101
+      ],
+      "settled_at": "2027-01-02T07:16:34.819735+00:00",
       "slate": "2027-01-01",
-      "status": "pending",
-      "tip": "2027-01-02T01:00Z"
+      "status": "settled",
+      "tip": "2027-01-02T01:00Z",
+      "winner": "away"
     },
     "401910239": {
       "away": "Dallas Mavericks",
@@ -1627,9 +1645,15 @@
         }
       },
       "home": "Houston Rockets",
+      "scores": [
+        114,
+        104
+      ],
+      "settled_at": "2027-01-02T07:16:34.819740+00:00",
       "slate": "2027-01-01",
-      "status": "awaiting_refresh",
-      "tip": "2027-01-02T01:30Z"
+      "status": "missed_refresh",
+      "tip": "2027-01-02T01:30Z",
+      "winner": "away"
     },
     "401910240": {
       "away": "Boston Celtics",
@@ -1675,9 +1699,550 @@
         }
       },
       "home": "Utah Jazz",
+      "scores": [
+        121,
+        107
+      ],
+      "settled_at": "2027-01-02T07:16:34.819744+00:00",
       "slate": "2027-01-01",
+      "status": "missed_refresh",
+      "tip": "2027-01-02T02:30Z",
+      "winner": "away"
+    },
+    "401910241": {
+      "away": "Cleveland Cavaliers",
+      "early": {
+        "baseline_probability": 0.4981863442389759,
+        "metric_count": 11,
+        "model_version": "nba-impact-weighted-v4",
+        "probability": 0.4917218265670489,
+        "recorded": "2027-01-01T09:46:28.237778+00:00",
+        "shadow_weight": 0.1,
+        "side": "away",
+        "weighted_signals": {
+          "fatigue_v2": {
+            "delta": -0.004625000000000021,
+            "qualified": true,
+            "weight": 3
+          },
+          "injury_impact_v2": {
+            "delta": -0.016820195895522458,
+            "qualified": true,
+            "weight": 3
+          },
+          "matchup_advantage": {
+            "delta": 0.004915101438054158,
+            "qualified": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "delta": 0.016072163183519166,
+            "qualified": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "delta": 0.0012909220650592246,
+            "qualified": true,
+            "weight": 2
+          },
+          "rim_size": {
+            "delta": -0.009200460000000197,
+            "qualified": true,
+            "weight": 3
+          },
+          "schedule_strength": {
+            "delta": 0.0038490835777126356,
+            "qualified": true,
+            "weight": 1
+          },
+          "shooting_efficiency": {
+            "delta": -0.0005442941835771675,
+            "qualified": true,
+            "weight": 1
+          }
+        }
+      },
+      "home": "Charlotte Hornets",
+      "slate": "2027-01-02",
       "status": "awaiting_refresh",
-      "tip": "2027-01-02T02:30Z"
+      "tip": "2027-01-02T18:00Z"
+    },
+    "401910242": {
+      "away": "New York Knicks",
+      "early": {
+        "baseline_probability": 0.5791666666666667,
+        "metric_count": 11,
+        "model_version": "nba-impact-weighted-v4",
+        "probability": 0.6255680418992202,
+        "recorded": "2027-01-01T09:46:28.237832+00:00",
+        "shadow_weight": 0.1,
+        "side": "home",
+        "weighted_signals": {
+          "fatigue_v2": {
+            "delta": 0.02003750000000001,
+            "qualified": true,
+            "weight": 3
+          },
+          "injury_impact_v2": {
+            "delta": -0.005083502772643246,
+            "qualified": true,
+            "weight": 3
+          },
+          "matchup_advantage": {
+            "delta": -0.0011566219746310228,
+            "qualified": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "delta": 0.027413816395940902,
+            "qualified": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "delta": 0.012586183604059116,
+            "qualified": true,
+            "weight": 2
+          },
+          "rim_size": {
+            "delta": -0.021001049999999955,
+            "qualified": true,
+            "weight": 3
+          },
+          "schedule_strength": {
+            "delta": 0.005484241027789418,
+            "qualified": true,
+            "weight": 1
+          },
+          "shooting_efficiency": {
+            "delta": 0.005762229322162673,
+            "qualified": true,
+            "weight": 1
+          }
+        }
+      },
+      "home": "Denver Nuggets",
+      "slate": "2027-01-02",
+      "status": "awaiting_refresh",
+      "tip": "2027-01-02T22:00Z"
+    },
+    "401910243": {
+      "away": "Minnesota Timberwolves",
+      "early": {
+        "baseline_probability": 0.41578947368421054,
+        "metric_count": 11,
+        "model_version": "nba-impact-weighted-v4",
+        "probability": 0.42163378826730524,
+        "recorded": "2027-01-01T09:46:28.237853+00:00",
+        "shadow_weight": 0.1,
+        "side": "away",
+        "weighted_signals": {
+          "fatigue_v2": {
+            "delta": 0.00668750000000001,
+            "qualified": true,
+            "weight": 3
+          },
+          "injury_impact_v2": {
+            "delta": 0.01582857217703715,
+            "qualified": true,
+            "weight": 3
+          },
+          "matchup_advantage": {
+            "delta": -0.00905198265610447,
+            "qualified": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "delta": 0.011184772935446376,
+            "qualified": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "delta": -0.003094162417259535,
+            "qualified": true,
+            "weight": 2
+          },
+          "rim_size": {
+            "delta": -0.02240112000000014,
+            "qualified": true,
+            "weight": 3
+          },
+          "schedule_strength": {
+            "delta": -0.0031535557184750825,
+            "qualified": true,
+            "weight": 1
+          },
+          "shooting_efficiency": {
+            "delta": 0.0029204705601956426,
+            "qualified": true,
+            "weight": 1
+          }
+        }
+      },
+      "home": "Indiana Pacers",
+      "slate": "2027-01-02",
+      "status": "awaiting_refresh",
+      "tip": "2027-01-03T00:00Z"
+    },
+    "401910244": {
+      "away": "Miami Heat",
+      "early": {
+        "baseline_probability": 0.3111842105263158,
+        "metric_count": 10,
+        "model_version": "nba-impact-weighted-v4",
+        "probability": 0.3116717160215457,
+        "recorded": "2027-01-01T09:46:28.237867+00:00",
+        "shadow_weight": 0.1,
+        "side": "away",
+        "weighted_signals": {
+          "fatigue_v2": {
+            "delta": 0.001400000000000008,
+            "qualified": true,
+            "weight": 3
+          },
+          "matchup_advantage": {
+            "delta": -0.0006391055711467742,
+            "qualified": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "delta": -0.006690048394529939,
+            "qualified": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "delta": 0.0020371579396874146,
+            "qualified": true,
+            "weight": 2
+          },
+          "rim_size": {
+            "delta": -0.004200209999999905,
+            "qualified": true,
+            "weight": 3
+          },
+          "schedule_strength": {
+            "delta": 0.0052151828999372415,
+            "qualified": true,
+            "weight": 1
+          },
+          "shooting_efficiency": {
+            "delta": -0.0100094618469861,
+            "qualified": true,
+            "weight": 1
+          }
+        }
+      },
+      "home": "New Orleans Pelicans",
+      "slate": "2027-01-02",
+      "status": "awaiting_refresh",
+      "tip": "2027-01-03T00:00Z"
+    },
+    "401910245": {
+      "away": "Dallas Mavericks",
+      "early": {
+        "baseline_probability": 0.502915057915058,
+        "metric_count": 9,
+        "model_version": "nba-impact-weighted-v4",
+        "probability": 0.40375108554054706,
+        "recorded": "2027-01-01T09:46:28.237897+00:00",
+        "shadow_weight": 0.1,
+        "side": "away",
+        "weighted_signals": {
+          "fatigue_v2": {
+            "delta": -0.035562500000000004,
+            "qualified": true,
+            "weight": 3
+          },
+          "matchup_advantage": {
+            "delta": -0.007028547967888923,
+            "qualified": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "delta": -0.029689458180490617,
+            "qualified": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "delta": -0.010310541819509389,
+            "qualified": true,
+            "weight": 2
+          },
+          "schedule_strength": {
+            "delta": 0.003097931401299526,
+            "qualified": true,
+            "weight": 1
+          },
+          "shooting_efficiency": {
+            "delta": -0.00933900292344307,
+            "qualified": true,
+            "weight": 1
+          }
+        }
+      },
+      "home": "Atlanta Hawks",
+      "slate": "2027-01-02",
+      "status": "awaiting_refresh",
+      "tip": "2027-01-03T00:30Z"
+    },
+    "401910246": {
+      "away": "Los Angeles Lakers",
+      "early": {
+        "baseline_probability": 0.30956614509246094,
+        "metric_count": 9,
+        "model_version": "nba-impact-weighted-v4",
+        "probability": 0.3653042570787164,
+        "recorded": "2027-01-01T09:46:28.237922+00:00",
+        "shadow_weight": 0.1,
+        "side": "away",
+        "weighted_signals": {
+          "fatigue_v2": {
+            "delta": 0.020499999999999987,
+            "qualified": true,
+            "weight": 3
+          },
+          "injury_impact_v2": {
+            "delta": 0.026025839390792633,
+            "qualified": true,
+            "weight": 3
+          },
+          "net_rating": {
+            "delta": -0.0014638586512821122,
+            "qualified": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "delta": -0.0032093257687264157,
+            "qualified": true,
+            "weight": 2
+          },
+          "schedule_strength": {
+            "delta": 0.003956875785504819,
+            "qualified": true,
+            "weight": 1
+          },
+          "shooting_efficiency": {
+            "delta": -0.0012697277493508344,
+            "qualified": true,
+            "weight": 1
+          }
+        }
+      },
+      "home": "Chicago Bulls",
+      "slate": "2027-01-02",
+      "status": "awaiting_refresh",
+      "tip": "2027-01-03T01:00Z"
+    },
+    "401910247": {
+      "away": "Utah Jazz",
+      "early": {
+        "baseline_probability": 0.7131578947368421,
+        "metric_count": 9,
+        "model_version": "nba-impact-weighted-v4",
+        "probability": 0.7522913558254936,
+        "recorded": "2027-01-01T09:46:28.237930+00:00",
+        "shadow_weight": 0.1,
+        "side": "home",
+        "weighted_signals": {
+          "fatigue_v2": {
+            "delta": -0.01581250000000001,
+            "qualified": true,
+            "weight": 3
+          },
+          "matchup_advantage": {
+            "delta": 0.0016629794875622228,
+            "qualified": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "delta": 0.029547953268385392,
+            "qualified": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "delta": 0.010452046731614638,
+            "qualified": true,
+            "weight": 2
+          },
+          "rim_size": {
+            "delta": 0.02640131999999988,
+            "qualified": true,
+            "weight": 3
+          },
+          "schedule_strength": {
+            "delta": -0.003992084267724674,
+            "qualified": true,
+            "weight": 1
+          }
+        }
+      },
+      "home": "Oklahoma City Thunder",
+      "slate": "2027-01-02",
+      "status": "awaiting_refresh",
+      "tip": "2027-01-03T01:00Z"
+    },
+    "401910248": {
+      "away": "Brooklyn Nets",
+      "early": {
+        "baseline_probability": 0.593421052631579,
+        "metric_count": 9,
+        "model_version": "nba-impact-weighted-v4",
+        "probability": 0.5750137908897879,
+        "recorded": "2027-01-01T09:46:28.237940+00:00",
+        "shadow_weight": 0.1,
+        "side": "home",
+        "weighted_signals": {
+          "fatigue_v2": {
+            "delta": 0.037749999999999916,
+            "qualified": true,
+            "weight": 3
+          },
+          "injury_impact_v2": {
+            "delta": 0.004021370143149273,
+            "qualified": true,
+            "weight": 3
+          },
+          "matchup_advantage": {
+            "delta": -0.00566774740245116,
+            "qualified": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "delta": -0.02123252154857593,
+            "qualified": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "delta": -0.005736858572594055,
+            "qualified": true,
+            "weight": 2
+          },
+          "rim_size": {
+            "delta": -0.01520075999999978,
+            "qualified": true,
+            "weight": 3
+          }
+        }
+      },
+      "home": "Golden State Warriors",
+      "slate": "2027-01-02",
+      "status": "awaiting_refresh",
+      "tip": "2027-01-03T01:30Z"
+    },
+    "401910249": {
+      "away": "Sacramento Kings",
+      "early": {
+        "baseline_probability": 0.7587719298245614,
+        "metric_count": 11,
+        "model_version": "nba-impact-weighted-v4",
+        "probability": 0.7989841377774665,
+        "recorded": "2027-01-01T09:46:28.237947+00:00",
+        "shadow_weight": 0.1,
+        "side": "home",
+        "weighted_signals": {
+          "fatigue_v2": {
+            "delta": -0.008662500000000002,
+            "qualified": true,
+            "weight": 3
+          },
+          "injury_impact_v2": {
+            "delta": -0.016013463147132638,
+            "qualified": true,
+            "weight": 3
+          },
+          "matchup_advantage": {
+            "delta": 0.003557138831554598,
+            "qualified": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "delta": 0.024242424242424253,
+            "qualified": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "delta": 0.015757575757575765,
+            "qualified": true,
+            "weight": 2
+          },
+          "rim_size": {
+            "delta": 0.014200710000000167,
+            "qualified": true,
+            "weight": 3
+          },
+          "schedule_strength": {
+            "delta": 0.005614627512446981,
+            "qualified": true,
+            "weight": 1
+          },
+          "shooting_efficiency": {
+            "delta": 0.007266841127264082,
+            "qualified": true,
+            "weight": 1
+          }
+        }
+      },
+      "home": "Phoenix Suns",
+      "slate": "2027-01-02",
+      "status": "awaiting_refresh",
+      "tip": "2027-01-03T02:00Z"
+    },
+    "401910250": {
+      "away": "Boston Celtics",
+      "early": {
+        "baseline_probability": 0.4020270270270271,
+        "metric_count": 11,
+        "model_version": "nba-impact-weighted-v4",
+        "probability": 0.35225424273621914,
+        "recorded": "2027-01-01T09:46:28.237954+00:00",
+        "shadow_weight": 0.1,
+        "side": "away",
+        "weighted_signals": {
+          "fatigue_v2": {
+            "delta": 0.019125000000000003,
+            "qualified": true,
+            "weight": 3
+          },
+          "injury_impact_v2": {
+            "delta": -0.008245206611570252,
+            "qualified": true,
+            "weight": 3
+          },
+          "matchup_advantage": {
+            "delta": -0.008591676398803209,
+            "qualified": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "delta": -0.024685627395220303,
+            "qualified": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "delta": -0.015314372604779714,
+            "qualified": true,
+            "weight": 2
+          },
+          "rim_size": {
+            "delta": 0.0018000900000000692,
+            "qualified": true,
+            "weight": 3
+          },
+          "schedule_strength": {
+            "delta": 0.0009118192291579345,
+            "qualified": true,
+            "weight": 1
+          },
+          "shooting_efficiency": {
+            "delta": -0.00732677877565002,
+            "qualified": true,
+            "weight": 1
+          }
+        }
+      },
+      "home": "Portland Trail Blazers",
+      "slate": "2027-01-02",
+      "status": "awaiting_refresh",
+      "tip": "2027-01-03T03:00Z"
     }
   },
   "schema_version": 1,
@@ -1814,6 +2379,70 @@
       "2027-01-01": {
         "captured": 1,
         "comparison": {
+          "accuracy_pp": 0.0,
+          "average_metrics_delta": 1.0,
+          "changed_picks": 0,
+          "common_late_quote_pnl_delta": 0.0,
+          "fixed_pnl_delta": 0
+        },
+        "early": {
+          "accuracy": 100.0,
+          "all_12": 0,
+          "average_metrics": 11.0,
+          "common_late_quote_pnl": 93.98,
+          "common_late_quote_roi": 18.8,
+          "fixed_pnl": 500,
+          "input_participation": {
+            "ai_model": 1,
+            "fatigue_v2": 1,
+            "home_court": 1,
+            "injury_impact_v2": 1,
+            "market": 0,
+            "matchup_advantage": 1,
+            "net_rating": 1,
+            "recent_form_v2": 1,
+            "rim_size": 1,
+            "schedule_strength": 1,
+            "shooting_efficiency": 1,
+            "team_strength": 1
+          },
+          "losses": 0,
+          "wins": 1
+        },
+        "eligible": 6,
+        "excluded": 0,
+        "late": {
+          "accuracy": 100.0,
+          "all_12": 1,
+          "average_metrics": 12.0,
+          "common_late_quote_pnl": 93.98,
+          "common_late_quote_roi": 18.8,
+          "fixed_pnl": 500,
+          "input_participation": {
+            "ai_model": 1,
+            "fatigue_v2": 1,
+            "home_court": 1,
+            "injury_impact_v2": 1,
+            "market": 1,
+            "matchup_advantage": 1,
+            "net_rating": 1,
+            "recent_form_v2": 1,
+            "rim_size": 1,
+            "schedule_strength": 1,
+            "shooting_efficiency": 1,
+            "team_strength": 1
+          },
+          "losses": 0,
+          "wins": 1
+        },
+        "missed_refresh": 5,
+        "paired_settled": 1,
+        "pending": 0,
+        "quoted_paired": 1
+      },
+      "2027-01-02": {
+        "captured": 0,
+        "comparison": {
           "accuracy_pp": null,
           "average_metrics_delta": null,
           "changed_picks": 0,
@@ -1844,7 +2473,7 @@
           "losses": 0,
           "wins": 0
         },
-        "eligible": 6,
+        "eligible": 10,
         "excluded": 0,
         "late": {
           "accuracy": null,
@@ -1870,76 +2499,76 @@
           "losses": 0,
           "wins": 0
         },
-        "missed_refresh": 1,
+        "missed_refresh": 0,
         "paired_settled": 0,
-        "pending": 5,
+        "pending": 10,
         "quoted_paired": 0
       }
     },
     "overall": {
       "captured": 4,
       "comparison": {
-        "accuracy_pp": 33.33,
+        "accuracy_pp": 25.0,
         "average_metrics_delta": 1.0,
         "changed_picks": 1,
         "common_late_quote_pnl_delta": 799.4,
         "fixed_pnl_delta": 1000
       },
       "early": {
-        "accuracy": 66.67,
+        "accuracy": 75.0,
         "all_12": 0,
-        "average_metrics": 10.67,
-        "common_late_quote_pnl": -31.69,
-        "common_late_quote_roi": -2.11,
-        "fixed_pnl": 500,
+        "average_metrics": 10.75,
+        "common_late_quote_pnl": 62.29,
+        "common_late_quote_roi": 3.11,
+        "fixed_pnl": 1000,
         "input_participation": {
-          "ai_model": 3,
-          "fatigue_v2": 3,
-          "home_court": 3,
-          "injury_impact_v2": 2,
+          "ai_model": 4,
+          "fatigue_v2": 4,
+          "home_court": 4,
+          "injury_impact_v2": 3,
           "market": 0,
-          "matchup_advantage": 3,
-          "net_rating": 3,
-          "recent_form_v2": 3,
-          "rim_size": 3,
-          "schedule_strength": 3,
-          "shooting_efficiency": 3,
-          "team_strength": 3
+          "matchup_advantage": 4,
+          "net_rating": 4,
+          "recent_form_v2": 4,
+          "rim_size": 4,
+          "schedule_strength": 4,
+          "shooting_efficiency": 4,
+          "team_strength": 4
         },
         "losses": 1,
-        "wins": 2
+        "wins": 3
       },
-      "eligible": 21,
+      "eligible": 31,
       "excluded": 0,
       "late": {
         "accuracy": 100.0,
-        "all_12": 2,
-        "average_metrics": 11.67,
-        "common_late_quote_pnl": 767.71,
-        "common_late_quote_roi": 51.18,
-        "fixed_pnl": 1500,
+        "all_12": 3,
+        "average_metrics": 11.75,
+        "common_late_quote_pnl": 861.69,
+        "common_late_quote_roi": 43.08,
+        "fixed_pnl": 2000,
         "input_participation": {
-          "ai_model": 3,
-          "fatigue_v2": 3,
-          "home_court": 3,
-          "injury_impact_v2": 2,
-          "market": 3,
-          "matchup_advantage": 3,
-          "net_rating": 3,
-          "recent_form_v2": 3,
-          "rim_size": 3,
-          "schedule_strength": 3,
-          "shooting_efficiency": 3,
-          "team_strength": 3
+          "ai_model": 4,
+          "fatigue_v2": 4,
+          "home_court": 4,
+          "injury_impact_v2": 3,
+          "market": 4,
+          "matchup_advantage": 4,
+          "net_rating": 4,
+          "recent_form_v2": 4,
+          "rim_size": 4,
+          "schedule_strength": 4,
+          "shooting_efficiency": 4,
+          "team_strength": 4
         },
         "losses": 0,
-        "wins": 3
+        "wins": 4
       },
-      "missed_refresh": 13,
-      "paired_settled": 3,
-      "pending": 5,
-      "quoted_paired": 3
+      "missed_refresh": 17,
+      "paired_settled": 4,
+      "pending": 10,
+      "quoted_paired": 4
     }
   },
-  "updated_at": "2027-01-02T00:39:25.066712+00:00"
+  "updated_at": "2027-01-02T07:16:35.022529+00:00"
 }
