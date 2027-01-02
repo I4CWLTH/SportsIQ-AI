@@ -1289,9 +1289,15 @@
         }
       },
       "home": "Washington Wizards",
+      "scores": [
+        120,
+        101
+      ],
+      "settled_at": "2027-01-02T00:39:16.641669+00:00",
       "slate": "2027-01-01",
-      "status": "awaiting_refresh",
-      "tip": "2027-01-01T22:00Z"
+      "status": "missed_refresh",
+      "tip": "2027-01-01T22:00Z",
+      "winner": "away"
     },
     "401910236": {
       "away": "Orlando Magic",
@@ -1458,8 +1464,128 @@
         }
       },
       "home": "Milwaukee Bucks",
+      "late": {
+        "baseline_probability": 0.231140350877193,
+        "metric_count": 12,
+        "metrics": {
+          "fatigue_v2": {
+            "available": true,
+            "delta": -0.025574999999999994,
+            "used": true,
+            "weight": 3
+          },
+          "injury_impact_v2": {
+            "available": true,
+            "delta": -0.02871708542713569,
+            "used": true,
+            "weight": 3
+          },
+          "market": {
+            "available": true,
+            "delta": -0.003977828901153405,
+            "used": true,
+            "weight": 1
+          },
+          "matchup_advantage": {
+            "available": true,
+            "delta": 0.0032011289953896016,
+            "used": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "available": true,
+            "delta": -0.02660686492616422,
+            "used": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "available": true,
+            "delta": -0.013393135073835778,
+            "used": true,
+            "weight": 2
+          },
+          "rim_size": {
+            "available": true,
+            "delta": 0.007200359999999989,
+            "used": true,
+            "weight": 3
+          },
+          "schedule_strength": {
+            "available": true,
+            "delta": 0.006051886751768162,
+            "used": true,
+            "weight": 1
+          },
+          "shooting_efficiency": {
+            "available": true,
+            "delta": -0.00414177879881851,
+            "used": true,
+            "weight": 1
+          }
+        },
+        "minutes_before_tip": 20.58,
+        "model_version": "nba-impact-weighted-v4",
+        "probability": 0.1502840844489276,
+        "quote": {
+          "at": "2027-01-02T00:39:24.983683+00:00",
+          "away": -532,
+          "book": "DraftKings",
+          "home": 402,
+          "source": "ESPN scoreboard"
+        },
+        "recorded": "2027-01-02T00:39:25.065679+00:00",
+        "shadow_weight": 0.1,
+        "side": "away",
+        "weighted_signals": {
+          "fatigue_v2": {
+            "delta": -0.025574999999999994,
+            "qualified": true,
+            "weight": 3
+          },
+          "injury_impact_v2": {
+            "delta": -0.02871708542713569,
+            "qualified": true,
+            "weight": 3
+          },
+          "market": {
+            "delta": -0.003977828901153405,
+            "qualified": true,
+            "weight": 1
+          },
+          "matchup_advantage": {
+            "delta": 0.0032011289953896016,
+            "qualified": true,
+            "weight": 2
+          },
+          "net_rating": {
+            "delta": -0.02660686492616422,
+            "qualified": true,
+            "weight": 2
+          },
+          "recent_form_v2": {
+            "delta": -0.013393135073835778,
+            "qualified": true,
+            "weight": 2
+          },
+          "rim_size": {
+            "delta": 0.007200359999999989,
+            "qualified": true,
+            "weight": 3
+          },
+          "schedule_strength": {
+            "delta": 0.006051886751768162,
+            "qualified": true,
+            "weight": 1
+          },
+          "shooting_efficiency": {
+            "delta": -0.00414177879881851,
+            "qualified": true,
+            "weight": 1
+          }
+        }
+      },
       "slate": "2027-01-01",
-      "status": "awaiting_refresh",
+      "status": "pending",
       "tip": "2027-01-02T01:00Z"
     },
     "401910239": {
@@ -1686,7 +1812,7 @@
         "quoted_paired": 1
       },
       "2027-01-01": {
-        "captured": 0,
+        "captured": 1,
         "comparison": {
           "accuracy_pp": null,
           "average_metrics_delta": null,
@@ -1744,14 +1870,14 @@
           "losses": 0,
           "wins": 0
         },
-        "missed_refresh": 0,
+        "missed_refresh": 1,
         "paired_settled": 0,
-        "pending": 6,
+        "pending": 5,
         "quoted_paired": 0
       }
     },
     "overall": {
-      "captured": 3,
+      "captured": 4,
       "comparison": {
         "accuracy_pp": 33.33,
         "average_metrics_delta": 1.0,
@@ -1809,11 +1935,11 @@
         "losses": 0,
         "wins": 3
       },
-      "missed_refresh": 12,
+      "missed_refresh": 13,
       "paired_settled": 3,
-      "pending": 6,
+      "pending": 5,
       "quoted_paired": 3
     }
   },
-  "updated_at": "2027-01-01T11:30:52.034390+00:00"
+  "updated_at": "2027-01-02T00:39:25.066712+00:00"
 }
